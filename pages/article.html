@@ -313,6 +313,199 @@
             return id || 'heading';
         }
 
+        /* ---------- PDF 内嵌 ----------
+           ![[x.pdf]] 会被 existing 逻辑转成 ![x](../pictures/x.pdf)，marked 输出的是
+           src 指向 .pdf 的 img；这里把这种节点升级成内嵌阅读器，普通链接则走弹层。
+           放在同一段落里、且独占一段的才铺成整块，免得把句子拆烂。 */
+        var PDF_URL_RE = /\.pdf$/i;
+
+        function isPdfUrl(url) {
+            if (!url) return false;
+            var s = String(url).trim();
+            if (!s || /^(data|blob|javascript):/i.test(s)) return false;
+            var pathname = s;
+            try {
+                pathname = new URL(s, location.href).pathname;
+            } catch (e) {
+                pathname = s.split('#')[0].split('?')[0];
+            }
+            try {
+                pathname = decodeURIComponent(pathname);
+            } catch (e) { /* 保持原样 */ }
+            return PDF_URL_RE.test(pathname);
+        }
+
+        function pdfDisplayName(url) {
+            var pathname = String(url || '');
+            try {
+                pathname = new URL(pathname, location.href).pathname;
+            } catch (e) { /* 保持原样 */ }
+            var parts = pathname.split('/').filter(function (part) { return !!part; });
+            var name = parts.length ? parts[parts.length - 1] : pathname;
+            try {
+                name = decodeURIComponent(name);
+            } catch (e) { /* 保持原样 */ }
+            return name || 'PDF 文档';
+        }
+
+        function buildPdfFigure(url, name) {
+            var figure = document.createElement('figure');
+            figure.className = 'pdf-embed';
+            figure.setAttribute('data-pdf-done', '1');
+
+            var iframe = document.createElement('iframe');
+            iframe.src = url;
+            iframe.title = name;
+            iframe.setAttribute('loading', 'lazy');
+            iframe.setAttribute('referrerpolicy', 'no-referrer');
+
+            var caption = document.createElement('figcaption');
+            var label = document.createElement('span');
+            label.className = 'pdf-embed-name';
+            label.textContent = '📄 ' + name;
+            var openLink = document.createElement('a');
+            openLink.className = 'pdf-embed-open';
+            openLink.href = url;
+            openLink.target = '_blank';
+            openLink.rel = 'noopener';
+            openLink.textContent = '在新标签打开 ↗';
+            caption.appendChild(label);
+            caption.appendChild(openLink);
+
+            figure.appendChild(iframe);
+            figure.appendChild(caption);
+            return figure;
+        }
+
+        function pdfChip(url, name, text) {
+            var chip = document.createElement('a');
+            chip.className = 'pdf-chip';
+            chip.href = url;
+            chip.setAttribute('role', 'button');
+            chip.setAttribute('data-pdf-done', '1');
+            chip.textContent = '📄 ' + (text || name);
+            chip.addEventListener('click', function (event) {
+                event.preventDefault();
+                openPdfModal(url, name, chip);
+            });
+            return chip;
+        }
+
+        function embedPdfViewers(root) {
+            if (!root) return;
+            var nodes = root.querySelectorAll('img[src], a[href]');
+            Array.prototype.forEach.call(nodes, function (node) {
+                if (node.hasAttribute('data-pdf-done')) return;
+                var isImg = node.tagName === 'IMG';
+                var url = isImg ? node.getAttribute('src') : node.getAttribute('href');
+                if (!isPdfUrl(url)) return;
+
+                var name = pdfDisplayName(url);
+                var paragraph = node.closest('p');
+                var alone = !!paragraph
+                    && paragraph.children.length === 1
+                    && paragraph.textContent.trim() === (node.textContent || '').trim();
+
+                if (alone) {
+                    paragraph.parentNode.replaceChild(buildPdfFigure(url, name), paragraph);
+                    return;
+                }
+
+                if (isImg) {
+                    node.parentNode.replaceChild(pdfChip(url, name, '查看 PDF'), node);
+                    return;
+                }
+
+                node.setAttribute('data-pdf-done', '1');
+                node.classList.add('pdf-chip');
+                node.textContent = '📄 ' + ((node.textContent || '').trim() || name);
+                node.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openPdfModal(url, name, node);
+                });
+            });
+        }
+
+        var pdfModalEl = null;
+        var pdfModalReturnFocus = null;
+
+        function closePdfModal() {
+            if (!pdfModalEl) return;
+            document.removeEventListener('keydown', onPdfModalKeydown);
+            pdfModalEl.remove();
+            pdfModalEl = null;
+            document.body.classList.remove('pdf-modal-open');
+            if (pdfModalReturnFocus && typeof pdfModalReturnFocus.focus === 'function') {
+                pdfModalReturnFocus.focus();
+            }
+            pdfModalReturnFocus = null;
+        }
+
+        function onPdfModalKeydown(event) {
+            if (event.key === 'Escape') closePdfModal();
+        }
+
+        function openPdfModal(url, name, trigger) {
+            closePdfModal();
+            pdfModalReturnFocus = trigger || document.activeElement;
+
+            var overlay = document.createElement('div');
+            overlay.className = 'pdf-modal';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-label', name);
+
+            var panel = document.createElement('div');
+            panel.className = 'pdf-modal-panel';
+
+            var head = document.createElement('div');
+            head.className = 'pdf-modal-head';
+
+            var title = document.createElement('span');
+            title.className = 'pdf-modal-title';
+            title.textContent = '📄 ' + name;
+
+            var actions = document.createElement('div');
+            actions.className = 'pdf-modal-actions';
+
+            var openLink = document.createElement('a');
+            openLink.className = 'pdf-modal-open';
+            openLink.href = url;
+            openLink.target = '_blank';
+            openLink.rel = 'noopener';
+            openLink.textContent = '在新标签打开 ↗';
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'pdf-modal-close';
+            closeBtn.setAttribute('aria-label', '关闭');
+            closeBtn.textContent = '✕';
+            closeBtn.addEventListener('click', closePdfModal);
+
+            actions.appendChild(openLink);
+            actions.appendChild(closeBtn);
+            head.appendChild(title);
+            head.appendChild(actions);
+
+            var iframe = document.createElement('iframe');
+            iframe.className = 'pdf-modal-frame';
+            iframe.src = url;
+            iframe.title = name;
+
+            panel.appendChild(head);
+            panel.appendChild(iframe);
+            overlay.appendChild(panel);
+            overlay.addEventListener('click', function (event) {
+                if (event.target === overlay) closePdfModal();
+            });
+
+            document.body.appendChild(overlay);
+            document.body.classList.add('pdf-modal-open');
+            pdfModalEl = overlay;
+            document.addEventListener('keydown', onPdfModalKeydown);
+            closeBtn.focus();
+        }
+
         function convertObsidianSyntax(content, currentCategory) {
             // 先处理图片语法 ![[file.png]] 和 ![[file.png|width]]
             content = content.replace(/!\[\[([^\]]+)\]\]/g, (match, inner) => {
@@ -501,6 +694,9 @@
                             // 手机端小岛保留提示文字
                             document.getElementById('mobile-toc-container').innerHTML = '<span class="text-muted">暂无目录</span>';
                         }
+
+                        /* PDF 附件：独占一段的铺成内嵌阅读器，句中的变成弹层按钮 */
+                        embedPdfViewers(document.getElementById('article-content'));
 
                         document.querySelectorAll('#article-content img').forEach(img => {
                             if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
