@@ -74,7 +74,9 @@
             const openLink = document.getElementById('pdf-page-open');
             const downloadLink = document.getElementById('pdf-page-download');
 
-            const safe = /^content\/[^\s]+\.pdf$/i.test(raw) || /^pictures\/[^\s]+\.pdf$/i.test(raw);
+            // 路径里常带空格和中文（如 'XSWCTF系列比赛 2026'），所以用 [\s\S] 而不是 [^\s]
+            const safe = (/^content\/[\s\S]+\.pdf$/i.test(raw) || /^pictures\/[\s\S]+\.pdf$/i.test(raw))
+                && raw.indexOf('..') < 0;
             if (!safe) {
                 titleEl.textContent = '📄 这份资料打不开';
                 document.getElementById('pdf-page-body').innerHTML =
@@ -82,8 +84,8 @@
                 return;
             }
 
-            const url = '../' + raw;
-            const name = title || decodeURIComponent(raw.split('/').pop()).replace(/\.pdf$/i, '');
+            const url = '../' + raw.split('/').map(function (seg) { return encodeURIComponent(seg); }).join('/');
+            const name = title || raw.split('/').pop().replace(/\.pdf$/i, '');
             titleEl.textContent = '📄 ' + name;
             document.title = name + ' - AllKeyboard的小屋';
             openLink.href = url;
