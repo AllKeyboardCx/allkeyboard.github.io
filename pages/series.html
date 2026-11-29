@@ -49,7 +49,7 @@
                         <li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
                         <li class="nav-item"><a class="nav-link" href="search.html">归档</a></li>
                         <li class="nav-item"><a class="nav-link" id="nav-category-link" href="binary.html">分类</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">关于</a></li>
+                        <li class="nav-item"><a class="nav-link" href="resources.html">资料</a></li><li class="nav-item"><a class="nav-link" href="about.html">关于</a></li>
                     </ul>
                 </div>
             </div>
@@ -166,7 +166,17 @@
                     fetch(`../content/${category}/index.json?t=${Date.now()}`).then(r => r.json())
                 ]);
 
-                const series = (Array.isArray(seriesList) ? seriesList : []).find(item => item.slug === slug);
+                const topSeries = Array.isArray(seriesList) ? seriesList : [];
+                function findBySlug(list, target) {
+                    for (const node of list) {
+                        if (!node) continue;
+                        if (node.slug === target) return node;
+                        const hit = findBySlug(node.children || [], target);
+                        if (hit) return hit;
+                    }
+                    return null;
+                }
+                const series = findBySlug(topSeries, slug);
 
                 if (!series) {
                     document.getElementById('series-title').textContent = '专栏不存在';
@@ -203,8 +213,23 @@
                             </div>
                         </a>`;
                 }).join('');
+                /* 子专栏：这一级下面还有专栏时，分区继续列出来 */
+                if (Array.isArray(series.children) && series.children.length) {
+                    listContainer.innerHTML += series.children.map(function (child) {
+                        const childHref = 'series.html?category=' + encodeURIComponent(category) + '&series=' + encodeURIComponent(child.slug);
+                        const items = (child.articles || []).map(function (article) {
+                            return '<a href="article.html?category=' + encodeURIComponent(category) + '&file=' + encodeURIComponent(article.filename) + '" class="list-group-item list-group-item-action bg-dark text-light border-gray">' +
+                                '<div class="d-flex w-100 justify-content-between"><h5 class="mb-1">' + escapeHtml(article.title) + '</h5><small class="text-muted">' + escapeHtml(article.date) + '</small></div>' +
+                                '<p class="mb-1">' + escapeHtml(article.summary || '') + '</p></a>';
+                        }).join('');
+                        return '<div class="series-child">' +
+                            '<a class="series-child-head" href="' + childHref + '">📚 ' + escapeHtml(child.title) + '<span class="text-muted"> · ' + child.count + ' 篇</span></a>' +
+                            (items || '<div class="text-muted small p-3">这一级暂时没有直接放文章</div>') +
+                            '</div>';
+                    }).join('');
+                }
 
-                document.getElementById('series-count').textContent = series.articles.length;
+                document.getElementById('series-count').textContent = series.count || series.articles.length;
                 const totalViews = series.articles.reduce((sum, article) => {
                     return sum + (viewsMap[`${category}/${article.filename}`] || 0);
                 }, 0);

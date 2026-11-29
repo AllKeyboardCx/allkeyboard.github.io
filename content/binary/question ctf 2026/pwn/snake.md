@@ -14,28 +14,28 @@
 
 # 先看程序基本信息
 
-![[Pasted image 20261129135203.png]]
+![Pasted image 20261129135203.png](<../pictures/Pasted image 20261129135203.png>)
 
 - 64位 ELF，可执行，静态链接，保护全关
 
-![[Pasted image 20261129135300.png]]
+![Pasted image 20261129135300.png](<../pictures/Pasted image 20261129135300.png>)
 
 - 运行发现是一个简易的命令行小游戏贪吃蛇
 
 
 # IDA逆向
 
-![[Pasted image 20261129150304.png]]
+![Pasted image 20261129150304.png](<../pictures/Pasted image 20261129150304.png>)
 
 - 这里可以发现程序的主循环，先是读取我们的操作，然后通过函数指针调用移动函数，接着再进行绘制
 
-![[Pasted image 20261129150408.png]]
+![Pasted image 20261129150408.png](<../pictures/Pasted image 20261129150408.png>)
 
-![[Pasted image 20261129150651.png]]
+![Pasted image 20261129150651.png](<../pictures/Pasted image 20261129150651.png>)
 
 通过这里的read函数的第二个参数，可以找到用户输入的部分
 
-![[Pasted image 20261129150730.png]]
+![Pasted image 20261129150730.png](<../pictures/Pasted image 20261129150730.png>)
 
 可以发现这里离我们的函数指针很近，大概率的思路是利用输入的栈溢出来覆盖我们的函数指针，先看看这里read函数的count是多少，这里count的计算依赖几个寄存器：
 
@@ -47,7 +47,7 @@ mov     edx, r8d
 
 所以 `count` = r8d - 0x4004a0 - 1
 
-![[Pasted image 20261129151449.png]]
+![Pasted image 20261129151449.png](<../pictures/Pasted image 20261129151449.png>)
 
 - 经过调试，能输入 0x17 也就是 23 位 的字节，完全可以覆盖函数指针！
 
@@ -55,13 +55,13 @@ mov     edx, r8d
 
 由于 NX 没开启，
 
-![[Pasted image 20261129152803.png]]
+![Pasted image 20261129152803.png](<../pictures/Pasted image 20261129152803.png>)
 
 并且整个空间都是 rwxp 的
 
 我们可以写 shellcode 在 bss 上，然后修改 0x4004a8 值使其跳转到我们的shellcode的其实位置去执行，但是由于我们能输入的数据很少，所以得先自己构造一个 read函数，使其具有充足的count供以我们输入提权shellcode，
 
-![[Pasted image 20261129152656.png]]
+![Pasted image 20261129152656.png](<../pictures/Pasted image 20261129152656.png>)
 
 这里能发现，开始调用 0x4004a8 时我们的rsi的值还是没变，所以我们能用很短的shellcode来构造 read
 
@@ -73,19 +73,19 @@ payload += b'\x90' * 7    # 填满 23 字节，防止缓冲区有残留数据干
 p.send(payload)
 ```
 
-![[Pasted image 20261129153731.png]]
+![Pasted image 20261129153731.png](<../pictures/Pasted image 20261129153731.png>)
 
-![[Pasted image 20261129153801.png]]
+![Pasted image 20261129153801.png](<../pictures/Pasted image 20261129153801.png>)
 
 成功修改，
 
-![[Pasted image 20261129153824.png]]
+![Pasted image 20261129153824.png](<../pictures/Pasted image 20261129153824.png>)
 
 成功执行大输入read
 
 这时候我们就可以输入我们的shellcode了，先填充到 0x4004a8，然后在这里写上我们的shellcode
 
-![[Pasted image 20261129161548.png]]
+![Pasted image 20261129161548.png](<../pictures/Pasted image 20261129161548.png>)
 
 # exp
 
@@ -119,7 +119,7 @@ p.send(payload2)
 p.interactive()
 ```
 
-![[Pasted image 20261129161316.png]]
+![Pasted image 20261129161316.png](<../pictures/Pasted image 20261129161316.png>)
 
 但是打远程的时候，发现不能成功getshell，后来没开gdb，直接打本地的时候，发现也是 BrokenPipe了！！，感觉可能构造破坏了栈，但是调试下来并没有什么破坏的地方啊
 
@@ -157,4 +157,4 @@ p.interactive()
 
 远程靶机：
 
-![[Pasted image 20261129163050.png]]
+![Pasted image 20261129163050.png](<../pictures/Pasted image 20261129163050.png>)

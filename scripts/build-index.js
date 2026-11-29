@@ -2,26 +2,156 @@ const fs = require('fs');
 const path = require('path');
 
 const CONTENT_DIR = path.join(__dirname, '../content');
+const REPO_DIR = path.join(__dirname, '..');
+const MAX_SERIES_DEPTH = 3;
+const MAX_PDF_DEPTH = 4;
 
-function convertObsidianImages(content) {
-    return content.replace(/!\[\[([^\]]+)\]\]/g, (match, inner) => {
-        const parts = inner.split('|');
-        const filename = parts[0].trim();
-        const width = parts[1] ? parts[1].trim() : '';
+const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|bmp)$/i;
+const PDF_EXT = /\.pdf$/i;
+/* 资源目录常见名字：图片 / img / images / assets / 附件 …… 命中就排在前面 */
+const ASSET_NAME_HINT = /(图片|图像|img|image|images|pic|pics|picture|pictures|assets?|附件|素材|资源|photo|photos)/i;
 
-        if (width) {
-            return `<img src="../pictures/${filename}" width="${width}" alt="${filename}" loading="lazy" decoding="async">`;
-        }
-        return `![${filename}](<../pictures/${filename}>)`;
+function toPosix(p) {
+    return p.split(path.sep).join('/');
+}
+
+/* 站内绝对路径：文章页在 pages/ 下，所以统一 ../ 开头 */
+function siteUrl(absPath) {
+    return '../' + toPosix(path.relative(REPO_DIR, absPath));
+}
+
+function readDirSafe(dir) {
+    try {
+        return fs.readdirSync(dir, { withFileTypes: true });
+    } catch (error) {
+        return [];
+    }
+}
+
+function subdirs(dir) {
+    return readDirSafe(dir)
+        .filter(function (entry) { return entry.isDirectory() && !entry.name.startsWith('.'); })
+        .map(function (entry) { return entry.name; })
+        .sort();
+}
+
+/* 资源目录 = 里面装了图片或 pdf，且自身没有 md（md 目录是专栏，不是图库） */
+function isAssetDir(dir) {
+    const entries = readDirSafe(dir);
+    if (!entries.length) return false;
+    if (entries.some(function (entry) { return entry.isFile() && /\.md$/i.test(entry.name); })) return false;
+    return entries.some(function (entry) {
+        return entry.isFile() && (IMG_EXT.test(entry.name) || PDF_EXT.test(entry.name));
     });
 }
 
-function processMarkdownFile(filePath) {
+function assetRank(dir) {
+    const entries = readDirSafe(dir);
+    const assets = entries.filter(function (entry) {
+        return entry.isFile() && (IMG_EXT.test(entry.name) || PDF_EXT.test(entry.name));
+    }).length;
+    return (ASSET_NAME_HINT.test(path.basename(dir)) ? 10000 : 0) + assets;
+}
+
+function findAssetDirs(dir) {
+    return subdirs(dir)
+        .map(function (name) { return path.join(dir, name); })
+        .filter(isAssetDir)
+        .sort(function (a, b) { return assetRank(b) - assetRank(a); });
+}
+
+function walkFiles(dir, maxDepth, matcher, out, depth) {
+    const level = depth || 0;
+    readDirSafe(dir).forEach(function (entry) {
+        if (entry.name.startsWith('.')) return;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            if (level < maxDepth) walkFiles(full, maxDepth, matcher, out, level + 1);
+        } else if (matcher(entry.name)) {
+            out.push(full);
+        }
+    });
+    return out;
+}
+
+/* 找 ![[x.png]] 的真实位置：md 目录 → 它的资源目录 → 专栏根 → 它的资源目录 → 往下 2 层同名兜底 */
+function resolveAsset(ctx, filename) {
+    const base = path.basename(filename);
+    const dirs = [];
+    const push = function (dir) {
+        if (dir && dirs.indexOf(dir) === -1) dirs.push(dir);
+    };
+    push(ctx.mdDir);
+    findAssetDirs(ctx.mdDir).forEach(push);
+    push(ctx.seriesRoot);
+    if (ctx.seriesRoot) findAssetDirs(ctx.seriesRoot).forEach(push);
+
+    for (let i = 0; i < dirs.length; i++) {
+        const candidate = path.join(dirs[i], base);
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+    }
+
+    const hits = walkFiles(ctx.seriesRoot || ctx.mdDir, 2, function (name) { return name === base; }, []);
+    return hits.length ? hits[0] : null;
+}
+
+/* md 里已经写成相对路径的 ![..](图片/x.png) / [..](a.pdf) */
+function resolveRelative(ctx, rel) {
+    const clean = rel.replace(/^\.\//, '');
+    const bases = [ctx.mdDir, ctx.seriesRoot].filter(Boolean);
+    for (let i = 0; i < bases.length; i++) {
+        const candidate = path.join(bases[i], clean);
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return siteUrl(candidate);
+    }
+    const hit = resolveAsset(ctx, path.basename(clean));
+    return hit ? siteUrl(hit) : null;
+}
+
+function convertObsidianImages(content, ctx) {
+    /* 1) Obsidian 双链图片：![[name]] 或 ![[name|600]] */
+    let out = content.replace(/!\[\[([^\]]+)\]\]/g, function (match, inner) {
+        const parts = inner.split('|');
+        const name = parts[0].trim();
+        const width = parts[1] ? parts[1].trim() : '';
+        const base = path.basename(name);
+        const found = resolveAsset(ctx, name);
+
+        if (!found) {
+            /* 没找到就维持老行为：去根目录 pictures/ */
+            if (width && !PDF_EXT.test(base)) {
+                return '<img src="../pictures/' + name + '" width="' + width + '" alt="' + name + '" loading="lazy" decoding="async">';
+            }
+            return '![' + name + '](<../pictures/' + name + '>)';
+        }
+
+        const url = siteUrl(found);
+        if (PDF_EXT.test(base)) return '[' + base + '](<' + url + '>)';
+        if (width) {
+            return '<img src="' + url + '" width="' + width + '" alt="' + base + '" loading="lazy" decoding="async">';
+        }
+        return '![' + base + '](<' + url + '>)';
+    });
+
+    /* 2) 已经是相对路径的图片 / 附件，也纠正到站内绝对路径 */
+    out = out.replace(/(!?)\[([^\]]*)\]\(\s*<?([^)\s>]+)>?\s*\)/g, function (match, bang, text, target) {
+        if (/^(https?:|\/|#|data:|mailto:|javascript:)/i.test(target)) return match;
+        if (target.indexOf('../') === 0) return match;
+        const url = resolveRelative(ctx, target);
+        if (!url) return match;
+        const label = path.basename(target.replace(/^\.\//, ''));
+        if (PDF_EXT.test(label)) return '[' + (text || label) + '](<' + url + '>)';
+        return bang + '[' + (text || label) + '](<' + url + '>)';
+    });
+
+    return out;
+}
+
+function processMarkdownFile(filePath, ctx) {
     const original = fs.readFileSync(filePath, 'utf-8');
-    const converted = convertObsidianImages(original);
+    const converted = convertObsidianImages(original, ctx);
     if (converted !== original) {
         fs.writeFileSync(filePath, converted, 'utf-8');
-        console.log(`Converted Obsidian images in: ${filePath}`);
+        console.log('Converted assets in: ' + toPosix(path.relative(REPO_DIR, filePath)));
         return converted;
     }
     return original;
@@ -52,19 +182,18 @@ function parseMetadata(content) {
             bodyStart = i + 1;
         } else if (line.startsWith('TAG ')) {
             const tagStr = line.substring(4).trim();
-            data.tags = tagStr ? tagStr.split(',').map(t => t.trim()).filter(t => t) : [];
+            data.tags = tagStr ? tagStr.split(',').map(function (t) { return t.trim(); }).filter(Boolean) : [];
             bodyStart = i + 1;
-        } else if (line.startsWith('# ') || line.startsWith('## ') || line.startsWith('### ') || line.startsWith('#### ') || line.startsWith('##### ') || line.startsWith('###### ') || (line && !line.startsWith('TITLE') && !line.startsWith('DATE') && !line.startsWith('SUMMARY') && !line.startsWith('TAG'))) {
+        } else if (line.startsWith('# ') || (line && !line.startsWith('TITLE') && !line.startsWith('DATE') && !line.startsWith('SUMMARY') && !line.startsWith('TAG'))) {
             break;
         }
     }
 
-    return { data, body: lines.slice(bodyStart).join('\n').trim() };
+    return { data: data, body: lines.slice(bodyStart).join('\n').trim() };
 }
 
 /* ---------- 文件名序号 ---------- */
 
-// 中文数字 / 阿拉伯数字 → 整数，认不出返回 null
 const CN_DIGIT = { 零: 0, 〇: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 const CN_UNIT = { 十: 10, 百: 100 };
 
@@ -86,11 +215,9 @@ function cnToInt(str) {
     return total + num;
 }
 
-// 序章类固定词统一当成 0，永远排在最前
 const ORDINAL_ZERO = /^(前言|序言|序|引言|导言|简介|概览|概述)/;
 const ORDINAL_DI = /^第\s*([0-9]+|[零〇一二两三四五六七八九十百]+)\s*(?:部分|关|章|节|课|讲|回|篇|部|期|周|天|幕|话)/;
 
-// 从文件名（不含 .md）里认序号：第X关 / 01-xxx / 一、xxx / 前言
 function ordinalOf(name) {
     if (ORDINAL_ZERO.test(name)) return 0;
 
@@ -112,9 +239,8 @@ function ordinalOf(name) {
     return null;
 }
 
-// 序号升序；认不出序号的排到有序号的后面，同序号再按日期、文件名
 function ordinalSort(posts) {
-    return posts.slice().sort((a, b) => {
+    return posts.slice().sort(function (a, b) {
         const na = a.ordinal;
         const nb = b.ordinal;
         const aHas = na !== null && na !== undefined;
@@ -129,7 +255,6 @@ function ordinalSort(posts) {
 
 /* ---------- 专栏（series）辅助 ---------- */
 
-// 可选 content/<category>/<series>/series.json：{ title, summary, cover, order: [文件名...] }
 function readSeriesMeta(seriesDir) {
     const fallback = {
         title: path.basename(seriesDir),
@@ -147,41 +272,41 @@ function readSeriesMeta(seriesDir) {
             summary: typeof raw.summary === 'string' ? raw.summary.trim() : '',
             cover: typeof raw.cover === 'string' ? raw.cover.trim() : '',
             order: Array.isArray(raw.order)
-                ? raw.order.filter(f => typeof f === 'string').map(f => f.replace(/\.md$/i, ''))
+                ? raw.order.filter(function (f) { return typeof f === 'string'; }).map(function (f) { return f.replace(/\.md$/i, ''); })
                 : []
         };
     } catch (error) {
-        console.warn(`  ! series.json 解析失败，回退到文件夹名: ${metaPath} (${error.message})`);
+        console.warn('  ! series.json 解析失败，回退到文件夹名: ' + metaPath + ' (' + error.message + ')');
         return fallback;
     }
 }
 
-// 读取某个目录下的 md；seriesSlug 为 null 表示分类下的单篇
+/* 读取某个目录下的 md；seriesSlug 为 null 表示分类下的单篇 */
 function collectPosts(dirPath, seriesSlug) {
-    const files = fs.readdirSync(dirPath, { withFileTypes: true })
-        .filter(entry => entry.isFile() && entry.name.toLowerCase().endsWith('.md'))
-        .map(entry => entry.name)
+    const files = readDirSafe(dirPath)
+        .filter(function (entry) { return entry.isFile() && entry.name.toLowerCase().endsWith('.md'); })
+        .map(function (entry) { return entry.name; })
         .sort();
 
     const posts = [];
 
     for (const file of files) {
         const filePath = path.join(dirPath, file);
-        const content = processMarkdownFile(filePath);
-        const { data } = parseMetadata(content);
+        const ctx = { mdDir: dirPath, seriesRoot: dirPath };
+        const content = processMarkdownFile(filePath, ctx);
+        const meta = parseMetadata(content);
 
         const stat = fs.statSync(filePath);
         const defaultDate = stat.mtime.toISOString().split('T')[0];
         const baseName = file.replace(/\.md$/i, '');
 
         const post = {
-            title: data.title || baseName,   // 没写 TITLE 就用文件名（不含 .md）
-            // 专栏文章的 filename 带上目录前缀：所有「用 filename 拼文章 URL / 阅读量 path」的旧代码不用改
-            filename: seriesSlug ? `${seriesSlug}/${baseName}` : baseName,
-            date: data.date || defaultDate,
-            tags: data.tags,
-            summary: data.summary,
-            ordinal: ordinalOf(baseName)       // 只用于排序，写 JSON 前会删掉
+            title: meta.data.title || baseName,
+            filename: seriesSlug ? seriesSlug + '/' + baseName : baseName,
+            date: meta.data.date || defaultDate,
+            tags: meta.data.tags,
+            summary: meta.data.summary,
+            ordinal: ordinalOf(baseName)
         };
 
         if (seriesSlug) post.series = seriesSlug;
@@ -193,10 +318,9 @@ function collectPosts(dirPath, seriesSlug) {
 }
 
 function sortByDateDesc(posts) {
-    return posts.slice().sort((a, b) => {
+    return posts.slice().sort(function (a, b) {
         const d = new Date(b.date) - new Date(a.date);
         if (d) return d;
-        // 同一天的多篇（专栏连载常常是同一天）：按文件名序号升序，不再乱排
         const na = a.ordinal;
         const nb = b.ordinal;
         const aHas = na !== null && na !== undefined;
@@ -207,107 +331,187 @@ function sortByDateDesc(posts) {
     });
 }
 
-// 专栏内顺序：series.json 的 order 优先，其余按 DATE 升序（比赛 WP 按时间读）
 function orderSeriesPosts(posts, order) {
-    const asc = posts.slice().sort((a, b) => new Date(a.date) - new Date(b.date));
-    // 没手写 order 时：文件名带序号就按序号升序（前言这类算 0），认不出的排最后
+    const asc = posts.slice().sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
     if (!order.length) return ordinalSort(posts);
 
-    const rank = new Map(order.map((name, index) => [name, index]));
-    const known = asc.filter(p => rank.has(p.filename.split('/').pop()));
-    const rest = asc.filter(p => !rank.has(p.filename.split('/').pop()));
+    const rank = new Map(order.map(function (name, index) { return [name, index]; }));
+    const tail = function (post) { return post.filename.split('/').pop(); };
+    const known = asc.filter(function (p) { return rank.has(tail(p)); });
+    const rest = asc.filter(function (p) { return !rank.has(tail(p)); });
 
-    known.sort((a, b) => rank.get(a.filename.split('/').pop()) - rank.get(b.filename.split('/').pop()));
+    known.sort(function (a, b) { return rank.get(tail(a)) - rank.get(tail(b)); });
 
     return known.concat(rest);
 }
 
 function pickSummary(posts) {
+    if (!posts || !posts.length) return '';
     const newest = sortByDateDesc(posts)[0];
     return newest && newest.summary ? newest.summary : '';
 }
 
 function pickUpdated(posts) {
+    if (!posts || !posts.length) return '';
     const newest = sortByDateDesc(posts)[0];
     return newest ? newest.date : '';
 }
 
-function listSeries(categoryDir, category) {
-    const seriesDirs = fs.readdirSync(categoryDir, { withFileTypes: true })
-        .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
-        .map(entry => entry.name)
-        .sort();
+function publicArticle(post) {
+    return {
+        filename: post.filename,
+        title: post.title,
+        date: post.date,
+        tags: post.tags,
+        summary: post.summary
+    };
+}
 
-    const seriesList = [];
-    const seriesPosts = [];
+/* 递归收集专栏：目录里有 md 就是专栏，里面有 md 的子目录是子专栏 */
+function listSeries(parentDir, parentSlug, depth) {
+    const level = depth || 1;
+    const results = [];
 
-    for (const slug of seriesDirs) {
-        const seriesDir = path.join(categoryDir, slug);
-        const meta = readSeriesMeta(seriesDir);
-        const posts = collectPosts(seriesDir, slug);
-
-        if (!posts.length) {
-            console.log(`  - ${category}/${slug}: 空专栏，跳过`);
+    for (const name of subdirs(parentDir)) {
+        const dir = path.join(parentDir, name);
+        if (isAssetDir(dir)) {
+            console.log('  - ' + (parentSlug ? parentSlug + '/' : '') + name + ': 资源目录，跳过');
             continue;
         }
 
-        posts.forEach(post => { post.seriesTitle = meta.title; });
+        const slug = parentSlug ? parentSlug + '/' + name : name;
+        const meta = readSeriesMeta(dir);
+        const posts = collectPosts(dir, slug);
+        posts.forEach(function (post) { post.seriesTitle = meta.title; });
+
+        let children = [];
+        if (level < MAX_SERIES_DEPTH) {
+            children = listSeries(dir, slug, level + 1);
+        } else if (subdirs(dir).some(function (child) {
+            return !isAssetDir(path.join(dir, child)) &&
+                readDirSafe(path.join(dir, child)).some(function (entry) { return entry.isFile() && /\.md$/i.test(entry.name); });
+        })) {
+            console.warn('  ! ' + slug + ': 超过 ' + MAX_SERIES_DEPTH + ' 层，更深的部分没收录');
+        }
+
+        if (!posts.length && !children.length) {
+            console.log('  - ' + slug + ': 空专栏，跳过');
+            continue;
+        }
 
         const ordered = orderSeriesPosts(posts, meta.order);
+        const allPosts = ordered.concat.apply(ordered, children.map(function (child) { return child.allPosts; }));
 
-        seriesList.push({
-            slug,
+        results.push({
+            slug: slug,
             title: meta.title,
-            summary: meta.summary || pickSummary(posts),
+            summary: meta.summary || pickSummary(allPosts),
             cover: meta.cover,
-            count: ordered.length,
-            updated: pickUpdated(posts),
-            articles: ordered.map(post => ({
-                filename: post.filename,
-                title: post.title,
-                date: post.date,
-                tags: post.tags,
-                summary: post.summary
-            }))
+            count: ordered.length + children.reduce(function (sum, child) { return sum + child.count; }, 0),
+            updated: pickUpdated(allPosts),
+            articles: ordered.map(publicArticle),
+            children: children.map(function (child) { return child.public; }),
+            allPosts: allPosts
         });
 
-        seriesPosts.push(...posts);
-        console.log(`  - ${category}/${slug}: ${ordered.length} 篇`);
+        console.log('  - ' + slug + ': ' + ordered.length + ' 篇' + (children.length ? ' (+' + children.reduce(function (s, c) { return s + c.count; }, 0) + ' 篇子专栏)' : ''));
     }
 
-    return { seriesList, seriesPosts };
+    return results.map(function (node) {
+        node.public = {
+            slug: node.slug,
+            title: node.title,
+            summary: node.summary,
+            cover: node.cover,
+            count: node.count,
+            updated: node.updated,
+            articles: node.articles,
+            children: node.children
+        };
+        return node;
+    });
+}
+
+/* ---------- PDF 清单 ---------- */
+
+function seriesTitleFor(dir, categoryDir) {
+    let current = dir;
+    while (current && current.indexOf(categoryDir) === 0) {
+        const metaPath = path.join(current, 'series.json');
+        if (fs.existsSync(metaPath)) return readSeriesMeta(current).title;
+        if (current === categoryDir) break;
+        const parent = path.dirname(current);
+        if (parent === current) break;
+        current = parent;
+    }
+    return path.basename(dir) === path.basename(categoryDir) ? '' : path.basename(dir);
+}
+
+function collectPdfs() {
+    const files = walkFiles(CONTENT_DIR, MAX_PDF_DEPTH, function (name) { return PDF_EXT.test(name); }, []);
+    const list = files.map(function (file) {
+        const rel = toPosix(path.relative(REPO_DIR, file));
+        const parts = rel.split('/');            // content / <分类> / ... / x.pdf
+        const category = parts[1] || '';
+        const categoryDir = path.join(CONTENT_DIR, category);
+        const dir = path.dirname(file);
+        const seriesPath = toPosix(path.relative(categoryDir, dir));
+        const stat = fs.statSync(file);
+
+        return {
+            path: rel,
+            url: rel.split('/').map(encodeURIComponent).join('/'),
+            title: path.basename(file).replace(/\.pdf$/i, ''),
+            file: path.basename(file),
+            category: category,
+            series: seriesPath || null,
+            seriesTitle: seriesTitleFor(dir, categoryDir),
+            date: stat.mtime.toISOString().split('T')[0],
+            size: stat.size
+        };
+    });
+
+    list.sort(function (a, b) {
+        if (a.category !== b.category) return a.category < b.category ? -1 : 1;
+        const sa = a.series || '';
+        const sb = b.series || '';
+        if (sa !== sb) return sa < sb ? -1 : 1;
+        return a.file < b.file ? -1 : a.file > b.file ? 1 : 0;
+    });
+
+    return list;
 }
 
 function buildIndex() {
-    const categories = fs.readdirSync(CONTENT_DIR, { withFileTypes: true })
-        .filter(dirent => dirent.isDirectory() && !dirent.name.startsWith('.'))
-        .map(dirent => dirent.name)
-        .sort();
+    const categories = subdirs(CONTENT_DIR);
 
     for (const category of categories) {
         const categoryDir = path.join(CONTENT_DIR, category);
 
-        console.log(`[${category}]`);
+        console.log('[' + category + ']');
 
         const flatPosts = collectPosts(categoryDir, null);
-        const { seriesList, seriesPosts } = listSeries(categoryDir, category);
+        const nodes = listSeries(categoryDir, null, 1);
+        const seriesPosts = nodes.reduce(function (acc, node) { return acc.concat(node.allPosts); }, []);
+        const seriesList = nodes.map(function (node) { return node.public; });
 
         const posts = sortByDateDesc(flatPosts.concat(seriesPosts));
 
-        const publicPosts = posts.map(post => {
+        const publicPosts = posts.map(function (post) {
             const copy = Object.assign({}, post);
             delete copy.ordinal;
             return copy;
         });
 
-        const indexPath = path.join(categoryDir, 'index.json');
-        fs.writeFileSync(indexPath, JSON.stringify(publicPosts, null, 2), 'utf-8');
+        fs.writeFileSync(path.join(categoryDir, 'index.json'), JSON.stringify(publicPosts, null, 2), 'utf-8');
+        fs.writeFileSync(path.join(categoryDir, 'series.json'), JSON.stringify(seriesList, null, 2), 'utf-8');
 
-        const seriesPath = path.join(categoryDir, 'series.json');
-        fs.writeFileSync(seriesPath, JSON.stringify(seriesList, null, 2), 'utf-8');
-
-        console.log(`  => ${posts.length} posts (${flatPosts.length} 单篇 + ${seriesPosts.length} 专栏), ${seriesList.length} 个专栏`);
+        console.log('  => ' + posts.length + ' posts (' + flatPosts.length + ' 单篇 + ' + seriesPosts.length + ' 专栏), ' + seriesList.length + ' 个顶层专栏');
     }
+
+    const pdfs = collectPdfs();
+    fs.writeFileSync(path.join(CONTENT_DIR, 'pdf-index.json'), JSON.stringify(pdfs, null, 2), 'utf-8');
+    console.log('[pdf] ' + pdfs.length + ' 份资料');
 }
 
 buildIndex();

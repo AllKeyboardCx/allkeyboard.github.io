@@ -94,6 +94,62 @@
         ],
         "summary": "通过篡改堆块 size制造堆重叠，结合fastbin劫持伪造链表指向 __malloc_hook 附近，利用unsorted bin泄露libc基址，最终覆盖 __malloc_hook 为 one_gadget 触发 getshell。核心是堆元数据操控和钩子函数劫持"
       }
+    ],
+    "children": []
+  },
+  {
+    "slug": "XSWCTF系列比赛 2026",
+    "title": "XSWCTF系列比赛 2026",
+    "summary": "",
+    "cover": "",
+    "count": 3,
+    "updated": "2026-11-29",
+    "articles": [],
+    "children": [
+      {
+        "slug": "XSWCTF系列比赛 2026/初赛",
+        "title": "初赛",
+        "summary": "",
+        "cover": "",
+        "count": 3,
+        "updated": "2026-11-29",
+        "articles": [
+          {
+            "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
+            "title": "xswctf初赛2026",
+            "date": "2026-11-16",
+            "tags": [],
+            "summary": ""
+          }
+        ],
+        "children": [
+          {
+            "slug": "XSWCTF系列比赛 2026/初赛/pwn",
+            "title": "pwn",
+            "summary": "",
+            "cover": "",
+            "count": 2,
+            "updated": "2026-11-29",
+            "articles": [
+              {
+                "filename": "XSWCTF系列比赛 2026/初赛/pwn/便笺",
+                "title": "便笺",
+                "date": "2026-11-29",
+                "tags": [],
+                "summary": ""
+              },
+              {
+                "filename": "XSWCTF系列比赛 2026/初赛/pwn/！？臂臂？！",
+                "title": "！？臂臂？！",
+                "date": "2026-11-29",
+                "tags": [],
+                "summary": ""
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
     ]
   },
   {
@@ -101,7 +157,7 @@
     "title": "question ctf 2026",
     "summary": "",
     "cover": "",
-    "count": 2,
+    "count": 4,
     "updated": "2026-11-29",
     "articles": [
       {
@@ -117,6 +173,33 @@
         "date": "2026-11-29",
         "tags": [],
         "summary": ""
+      }
+    ],
+    "children": [
+      {
+        "slug": "question ctf 2026/pwn",
+        "title": "pwn",
+        "summary": "",
+        "cover": "",
+        "count": 2,
+        "updated": "2026-11-29",
+        "articles": [
+          {
+            "filename": "question ctf 2026/pwn/SecureVault",
+            "title": "SecureVault",
+            "date": "2026-11-29",
+            "tags": [],
+            "summary": ""
+          },
+          {
+            "filename": "question ctf 2026/pwn/snake",
+            "title": "snake",
+            "date": "2026-11-29",
+            "tags": [],
+            "summary": ""
+          }
+        ],
+        "children": []
       }
     ]
   }

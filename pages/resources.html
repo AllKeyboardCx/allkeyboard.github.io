@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="资料库：全站 PDF 汇总 - AllKeyboard的小屋" />
+    <meta name="author" content="AllKeyboardCx" />
+    <title>资料 - AllKeyboard的小屋</title>
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+    <link href="../css/styles.css" rel="stylesheet" />
+    <link href="../css/sidebar.css" rel="stylesheet" />
+    <link href="../css/design-system.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">📂 分类导航</span>
+            <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="resources.html">📎 资料</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <small>© 2026 AllKeyboardCx</small>
+        </div>
+    </div>
+    <div id="main-content">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center">
+                    <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
+                        ☰ 分类
+                    </button>
+                    <a class="navbar-brand" href="../index.html">AllKeyboard的小屋</a>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li>
+                        <li class="nav-item"><a class="nav-link" href="search.html">归档</a></li>
+                        <li class="nav-item"><a class="nav-link" href="security.html">博客</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="resources.html">资料</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">关于</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section class="py-4">
+            <div class="container">
+                <div class="resource-head">
+                    <h1 class="h3 mb-1">📎 资料库</h1>
+                    <p class="text-muted mb-3">全站 PDF 自动汇总，共 <strong id="resource-count">0</strong> 份。丢进仓库就会自己出现。</p>
+                    <input id="resource-search" type="search" class="form-control resource-search" placeholder="搜文件名 / 专栏 / 分类…" aria-label="搜索资料" />
+                </div>
+                <div id="resource-groups"><div class="text-center text-muted py-5">加载中…</div></div>
+            </div>
+        </section>
+    </div>
+    <script src="../js/sidebar.js"></script>
+    <script>
+        function esc(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+        function sizeText(bytes) {
+            if (!bytes) return '-';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+        }
+        const CATEGORY_LABELS = { security: '🛡️ 安全研究', binary: '💻 二进制/Pwn', 'web-security': '🌐 Web安全' };
+
+        function card(item) {
+            const href = 'pdf.html?src=' + encodeURIComponent(item.path) + '&title=' + encodeURIComponent(item.title);
+            return '<a class="pdf-card" href="' + href + '">' +
+                '<span class="pdf-card-title">📄 ' + esc(item.title) + '</span>' +
+                '<span class="pdf-card-meta">' + esc(item.seriesTitle || '板块根目录') + ' · ' + esc(item.date) + ' · ' + sizeText(item.size) + '</span>' +
+                '</a>';
+        }
+
+        function render(list, keyword) {
+            const kw = (keyword || '').trim().toLowerCase();
+            const filtered = kw ? list.filter(function (item) {
+                return (item.title + ' ' + (item.seriesTitle || '') + ' ' + item.category + ' ' + (item.series || '')).toLowerCase().indexOf(kw) !== -1;
+            }) : list;
+
+            document.getElementById('resource-count').textContent = filtered.length;
+
+            if (!filtered.length) {
+                document.getElementById('resource-groups').innerHTML =
+                    '<div class="text-center text-muted py-5">' + (kw ? '没有匹配的资料' : '还没有 PDF，把文件丢进 content/ 就会自动出现') + '</div>';
+                return;
+            }
+
+            const byCategory = {};
+            filtered.forEach(function (item) {
+                const cat = item.category || '其它';
+                byCategory[cat] = byCategory[cat] || {};
+                const key = item.series || '';
+                byCategory[cat][key] = byCategory[cat][key] || [];
+                byCategory[cat][key].push(item);
+            });
+
+            let html = '';
+            Object.keys(byCategory).sort().forEach(function (cat) {
+                html += '<h2 class="h5 resource-category">' + esc(CATEGORY_LABELS[cat] || cat) + '</h2>';
+                Object.keys(byCategory[cat]).sort().forEach(function (seriesKey) {
+                    const group = byCategory[cat][seriesKey];
+                    const label = seriesKey ? (group[0].seriesTitle || seriesKey) : '（板块根目录）';
+                    html += '<div class="resource-group"><div class="resource-group-head">📚 ' + esc(label) + '<span class="text-muted"> · ' + group.length + ' 份</span></div>' +
+                        '<div class="pdf-grid">' + group.map(card).join('') + '</div></div>';
+                });
+            });
+            document.getElementById('resource-groups').innerHTML = html;
+        }
+
+        let ALL = [];
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../content/pdf-index.json?t=' + Date.now())
+                .then(function (response) { return response.ok ? response.json() : []; })
+                .then(function (list) {
+                    ALL = Array.isArray(list) ? list : [];
+                    render(ALL, '');
+                })
+                .catch(function (error) {
+                    document.getElementById('resource-groups').innerHTML =
+                        '<div class="text-center text-muted py-5">加载资料失败：' + esc(error.message) + '</div>';
+                });
+
+            document.getElementById('resource-search').addEventListener('input', function (event) {
+                render(ALL, event.target.value);
+            });
+        });
+    </script>
+</body>
+</html>

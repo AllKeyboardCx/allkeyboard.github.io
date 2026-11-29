@@ -22,7 +22,7 @@
 
 # 简单的RSA
 
-![](Snipaste_2026-10-27_16-38-01.png)
+![Snipaste_2026-10-27_16-38-01.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-27_16-38-01.png>)
 
 根据RSA的加密原理即可得出解密程序
 

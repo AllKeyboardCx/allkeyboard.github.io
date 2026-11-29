@@ -1,5 +1,23 @@
 [
   {
+    "title": "便笺",
+    "filename": "XSWCTF系列比赛 2026/初赛/pwn/便笺",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "XSWCTF系列比赛 2026/初赛/pwn",
+    "seriesTitle": "pwn"
+  },
+  {
+    "title": "！？臂臂？！",
+    "filename": "XSWCTF系列比赛 2026/初赛/pwn/！？臂臂？！",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "XSWCTF系列比赛 2026/初赛/pwn",
+    "seriesTitle": "pwn"
+  },
+  {
     "title": "crypto",
     "filename": "question ctf 2026/crypto",
     "date": "2026-11-29",
@@ -16,6 +34,33 @@
     "summary": "",
     "series": "question ctf 2026",
     "seriesTitle": "question ctf 2026"
+  },
+  {
+    "title": "SecureVault",
+    "filename": "question ctf 2026/pwn/SecureVault",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "question ctf 2026/pwn",
+    "seriesTitle": "pwn"
+  },
+  {
+    "title": "snake",
+    "filename": "question ctf 2026/pwn/snake",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "question ctf 2026/pwn",
+    "seriesTitle": "pwn"
+  },
+  {
+    "title": "xswctf初赛2026",
+    "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
+    "date": "2026-11-16",
+    "tags": [],
+    "summary": "",
+    "series": "XSWCTF系列比赛 2026/初赛",
+    "seriesTitle": "初赛"
   },
   {
     "title": "babyheap_0ctf_2017 堆利用",

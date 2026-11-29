@@ -1,5 +1,34 @@
 [
   {
+    "slug": "XSWCTF系列比赛 2026",
+    "title": "XSWCTF系列比赛 2026",
+    "summary": "",
+    "cover": "",
+    "count": 1,
+    "updated": "2026-11-29",
+    "articles": [],
+    "children": [
+      {
+        "slug": "XSWCTF系列比赛 2026/web",
+        "title": "web",
+        "summary": "",
+        "cover": "",
+        "count": 1,
+        "updated": "2026-11-29",
+        "articles": [
+          {
+            "filename": "XSWCTF系列比赛 2026/web/ssrfmeta",
+            "title": "ssrfmeta",
+            "date": "2026-11-29",
+            "tags": [],
+            "summary": ""
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  {
     "slug": "xss-lab靶场",
     "title": "xss-lab靶场",
     "summary": "",
@@ -140,6 +169,7 @@
         "tags": [],
         "summary": ""
       }
-    ]
+    ],
+    "children": []
   }
 ]

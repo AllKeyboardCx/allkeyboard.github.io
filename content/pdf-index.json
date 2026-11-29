@@ -1,0 +1,79 @@
+[
+  {
+    "path": "content/binary/XSWCTF系列比赛 2026/初赛/XSWCTF 2026 初赛 · 官方 Writeup.pdf",
+    "url": "content/binary/XSWCTF%E7%B3%BB%E5%88%97%E6%AF%94%E8%B5%9B%202026/%E5%88%9D%E8%B5%9B/XSWCTF%202026%20%E5%88%9D%E8%B5%9B%20%C2%B7%20%E5%AE%98%E6%96%B9%20Writeup.pdf",
+    "title": "XSWCTF 2026 初赛 · 官方 Writeup",
+    "file": "XSWCTF 2026 初赛 · 官方 Writeup.pdf",
+    "category": "binary",
+    "series": "XSWCTF系列比赛 2026/初赛",
+    "seriesTitle": "binary",
+    "date": "2026-11-26",
+    "size": 21158649
+  },
+  {
+    "path": "content/binary/XSWCTF系列比赛 2026/初赛/XSWCTF2026_Writeup.pdf",
+    "url": "content/binary/XSWCTF%E7%B3%BB%E5%88%97%E6%AF%94%E8%B5%9B%202026/%E5%88%9D%E8%B5%9B/XSWCTF2026_Writeup.pdf",
+    "title": "XSWCTF2026_Writeup",
+    "file": "XSWCTF2026_Writeup.pdf",
+    "category": "binary",
+    "series": "XSWCTF系列比赛 2026/初赛",
+    "seriesTitle": "binary",
+    "date": "2026-11-16",
+    "size": 15443036
+  },
+  {
+    "path": "content/binary/question ctf 2026/qctf2026wp/cryptowp.pdf",
+    "url": "content/binary/question%20ctf%202026/qctf2026wp/cryptowp.pdf",
+    "title": "cryptowp",
+    "file": "cryptowp.pdf",
+    "category": "binary",
+    "series": "question ctf 2026/qctf2026wp",
+    "seriesTitle": "binary",
+    "date": "2026-11-25",
+    "size": 1539601
+  },
+  {
+    "path": "content/binary/question ctf 2026/qctf2026wp/miscwp.pdf",
+    "url": "content/binary/question%20ctf%202026/qctf2026wp/miscwp.pdf",
+    "title": "miscwp",
+    "file": "miscwp.pdf",
+    "category": "binary",
+    "series": "question ctf 2026/qctf2026wp",
+    "seriesTitle": "binary",
+    "date": "2026-11-25",
+    "size": 19885902
+  },
+  {
+    "path": "content/binary/question ctf 2026/qctf2026wp/pwnwp.pdf",
+    "url": "content/binary/question%20ctf%202026/qctf2026wp/pwnwp.pdf",
+    "title": "pwnwp",
+    "file": "pwnwp.pdf",
+    "category": "binary",
+    "series": "question ctf 2026/qctf2026wp",
+    "seriesTitle": "binary",
+    "date": "2026-11-29",
+    "size": 13368985
+  },
+  {
+    "path": "content/binary/question ctf 2026/qctf2026wp/reversewp.pdf",
+    "url": "content/binary/question%20ctf%202026/qctf2026wp/reversewp.pdf",
+    "title": "reversewp",
+    "file": "reversewp.pdf",
+    "category": "binary",
+    "series": "question ctf 2026/qctf2026wp",
+    "seriesTitle": "binary",
+    "date": "2026-11-25",
+    "size": 4237996
+  },
+  {
+    "path": "content/binary/question ctf 2026/qctf2026wp/webwp.pdf",
+    "url": "content/binary/question%20ctf%202026/qctf2026wp/webwp.pdf",
+    "title": "webwp",
+    "file": "webwp.pdf",
+    "category": "binary",
+    "series": "question ctf 2026/qctf2026wp",
+    "seriesTitle": "binary",
+    "date": "2026-11-25",
+    "size": 7274255
+  }
+]

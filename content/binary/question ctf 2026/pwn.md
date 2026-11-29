@@ -84,7 +84,7 @@
 
 ## 先查看程序信息
 
-![](CTF库/question%20ctf%202026/图片/1.png)
+![1.png](<../content/binary/question ctf 2026/图片/1.png>)
 
 可以发现程序开启了canary和PIE，但NX没开
 
@@ -407,7 +407,7 @@ int main() {
 }
 ``````
 
-![](CTF库/question%20ctf%202026/图片/2.png)
+![2.png](<../content/binary/question ctf 2026/图片/2.png>)
 
 最后得到1867964279，也就是0x6F56DF77，另一个数则是0x6F56DF78
 
@@ -524,7 +524,7 @@ p.interactive()
 
 # 这里是……后室？
 
-![](CTF库/question%20ctf%202026/图片/3.png)
+![3.png](<../content/binary/question ctf 2026/图片/3.png>)
 
 保护全开
 
@@ -597,7 +597,7 @@ v0在-44h，v5在-30h，而且有DOWRD将v5+v1按照+4h来增加，输入驻留�
 
 然后就成功进入了real函数：
 
-![](CTF库/question%20ctf%202026/图片/4.png)
+![4.png](<../content/binary/question ctf 2026/图片/4.png>)
 
 ## real pwn
 
@@ -636,7 +636,7 @@ void __noreturn real()
 
 一样的利用数组越界即可
 
-![](CTF库/question%20ctf%202026/图片/5.png)
+![5.png](<../content/binary/question ctf 2026/图片/5.png>)
 
 ## 完整的exp
 
@@ -778,7 +778,7 @@ patchelf --set-rpath . ./pwn
 
 然后先gdb调试看一下这个返回地址：
 
-![](CTF库/question%20ctf%202026/图片/6.png)
+![6.png](<../content/binary/question ctf 2026/图片/6.png>)
 
 这里最低位被换行符覆盖了，不过小问题，由于只能覆盖最低位字节，我们先看看在这个范围内有没有什么比较有用的asm，重点关注一切jmp asm 和 call asm
 
@@ -1307,7 +1307,7 @@ Process finished with exit code 0
 
 ```
 
-![](CTF库/question%20ctf%202026/图片/7.png)
+![7.png](<../content/binary/question ctf 2026/图片/7.png>)
 
 
 
@@ -1406,7 +1406,7 @@ LABEL_19:
 
 经过实验验证，方向正确
 
-![](CTF库/question%20ctf%202026/图片/9.png)
+![9.png](<../content/binary/question ctf 2026/图片/9.png>)
 
 
 
@@ -1457,7 +1457,7 @@ def leak(idx: int = 33) -> int:
 
 所以可以得到libc基址
 
-![](CTF库/question%20ctf%202026/图片/8.png)
+![8.png](<../content/binary/question ctf 2026/图片/8.png>)
 
 ```bash
 [+] Starting local process './pwn': pid 1863026
@@ -1901,15 +1901,15 @@ ssize_t play()
 
 这道题有canary，并且gadgets少得可怜
 
-![](CTF库/question%20ctf%202026/图片/10.png)
+![10.png](<../content/binary/question ctf 2026/图片/10.png>)
 
 ## 分析
 
-![](CTF库/question%20ctf%202026/图片/11.png)
+![11.png](<../content/binary/question ctf 2026/图片/11.png>)
 
 由于有canary，所以考虑先泄露canary，由于主函数后续会打印buf也就是用户输入的值，而第一处的read输入恰好能填充buf到rbp-0x0的位置，所以可以利用printf的性质，遇到\x00才停止，先修改canary的最低位为\x0a，也就是换行符，然后就能成功泄露出canary的值，再把最低位改成0x00就可以了，此外，还能额外泄露出canary之后的rbp的值
 
-![](CTF库/question%20ctf%202026/图片/12.png)
+![12.png](<../content/binary/question ctf 2026/图片/12.png>)
 
 然后程序给了第二处的read输入，这里一共可以输入0x40大小的值，可以恰好覆盖到rip，但想要getshell，这点空间是完全不够的，所以考虑栈迁移
 
@@ -1917,11 +1917,11 @@ ssize_t play()
 
 既然上一步已经得到了rbp，我们就可以泄露栈上任意的值，程序提供了libc.so.6和ld链接器，我们就可以完全模拟出远程靶机的环境，用patchelf修改即可
 
-![](Snipaste_2026-10-21_15-27-00.png)
+![Snipaste_2026-10-21_15-27-00.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-27-00.png>)
 
 经过gdb调试，能发现栈上rbp+0xb8的位置有libc的函数，但由于这里的%s打印的是这个地址中存储的内容，
 
-![](Snipaste_2026-10-21_15-31-03.png)
+![Snipaste_2026-10-21_15-31-03.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-31-03.png>)
 
 而rbp这个地址实际存储的是rbp+0x10的内容，所以真正的libc所在的地址为rbp+0xb8-0x10,但是要拿到这个libc地址还需要有一步
 
@@ -1929,11 +1929,11 @@ ssize_t play()
 
 将栈修改到libc_offset+0x30的位置，重新运行play后，就能让buf的地址为libc_offset。
 
-![](Snipaste_2026-10-21_15-36-20.png)
+![Snipaste_2026-10-21_15-36-20.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-36-20.png>)
 
 由于libc每次运行时，其低位的值不会改变，所以最后一个值默认为0x8b，那我们就可以直接发送一个换行符，然后将接收到的%s打印出来的buf地址内的内容加个前缀0x8b，就可以获得libc_start_main+139的地址了
 
-![](Snipaste_2026-10-21_15-38-35.png)
+![Snipaste_2026-10-21_15-38-35.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-38-35.png>)
 
 然后再根据我们从libc.so.6中获得的这个部分的地址从而得到libc基址
 
@@ -1947,7 +1947,7 @@ ssize_t play()
 
 这里没有pop rdi，但是可以从libc.so.6中获取
 
-![](Snipaste_2026-10-21_15-43-36.png)
+![Snipaste_2026-10-21_15-43-36.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-43-36.png>)
 
 
 
@@ -2043,13 +2043,13 @@ p.interactive()
 
 由main函数读取用户输入，然后调用classify_clock函数，
 
-![](Snipaste_2026-10-21_15-59-00.png)
+![Snipaste_2026-10-21_15-59-00.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_15-59-00.png>)
 
 这个函数会对time分成三个状态，分别是，past，wait和near
 
 在main函数中，只会拦截状态为near的，所以我们根据time(0)返回unix当前时间戳，就能卡代码先后顺序，成功让状态为past
 
-![](Snipaste_2026-10-21_16-00-39.png)
+![Snipaste_2026-10-21_16-00-39.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-00-39.png>)
 
 接着会执行dispatch_job函数，
 
@@ -2057,15 +2057,15 @@ p.interactive()
 
 在这个函数中，runner用于执行用户定义的任务，可以发现，clock_past不会调用secommp
 
-![](Snipaste_2026-10-21_16-04-19.png)
+![Snipaste_2026-10-21_16-04-19.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-04-19.png>)
 
 在limit中，可以发现，是没禁用execve的
 
-![](Snipaste_2026-10-21_16-05-39.png)
+![Snipaste_2026-10-21_16-05-39.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-05-39.png>)
 
 紧接着会调用run_record函数
 
-![](Snipaste_2026-10-21_16-07-15.png)
+![Snipaste_2026-10-21_16-07-15.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-07-15.png>)
 
 这里就能成功getshell
 
@@ -2127,39 +2127,39 @@ p.interactive()
 
 先看一下安全机制
 
-![](Snipaste_2026-10-21_16-14-06.png)
+![Snipaste_2026-10-21_16-14-06.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-14-06.png>)
 
 保护全开的，
 
-![](Snipaste_2026-10-21_16-14-47.png)
+![Snipaste_2026-10-21_16-14-47.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-14-47.png>)
 
 根据IDA，有三个选项，在选项3这里可以泄露canary，而选项3可以泄露pie，
 
 ## 泄露pie
 
-![](Snipaste_2026-10-21_16-16-50.png)
+![Snipaste_2026-10-21_16-16-50.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-16-50.png>)
 
 这里可以泄露出do_wakeup函数的地址，从而得到pie基址
 
 ## 泄露canary
 
-![](Snipaste_2026-10-21_16-33-52.png)
+![Snipaste_2026-10-21_16-33-52.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-33-52.png>)
 
 这里一样的可以写到0x18的位置，然后再加上一个换行符就能成功泄露canary了，并且由于程序会自动恢复canary，所以不用担心覆盖了canary导致stack smashing detected的问题
 
 ## 栈溢出+后门 getshell
 
-![](Snipaste_2026-10-21_16-36-04.png)
+![Snipaste_2026-10-21_16-36-04.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-36-04.png>)
 
 这里直接栈溢出，然后跳转到后门函数即可
 
-![](Snipaste_2026-10-21_16-36-34.png)
+![Snipaste_2026-10-21_16-36-34.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-36-34.png>)
 
 这里需要注意的是，直接跳转到执行system部分即可
 
-![](Snipaste_2026-10-21_16-38-58.png)
+![Snipaste_2026-10-21_16-38-58.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-38-58.png>)
 
-![](Snipaste_2026-10-21_16-39-53.png)
+![Snipaste_2026-10-21_16-39-53.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-21_16-39-53.png>)
 
 
 
@@ -2211,25 +2211,25 @@ p.interactive()
 
 ## IDA分析
 
-![](Snipaste_2026-10-24_15-03-34.png)
+![Snipaste_2026-10-24_15-03-34.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-03-34.png>)
 
 这里很明显有个后门函数
 
-![](Snipaste_2026-10-24_15-04-24.png)
+![Snipaste_2026-10-24_15-04-24.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-04-24.png>)
 
 main函数这里会先执行cannotret函数再执行lose函数，这里的话作者很友善，给了我们rbp的值，但其实让我们自己用fmt泄露也是可以的，然后程序会检查retaddr和rbp是否被修改，被修改就直接退出程序，由于retaddr肯定是返回到main的特定地址，且程序没开PIE，所以每次的地址是固定的，直接用gdb调试就能得到retaddr
 
 ## gdb
 
-![](Snipaste_2026-10-24_15-07-10.png)
+![Snipaste_2026-10-24_15-07-10.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-07-10.png>)
 
 可以看到，这里的retaddr为0x401390，然后隔两个位置就是很熟悉的lose函数的地址，推测这里是cannotret执行完后交由main初始化lose函数后执行lose函数的入口地址，buf的长度是0x20，可输入0x40，刚好能覆盖到这个位置。为验证，继续往下走，观察栈的变化
 
-![](Snipaste_2026-10-24_15-09-59.png)
+![Snipaste_2026-10-24_15-09-59.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-09-59.png>)
 
-![](Snipaste_2026-10-24_15-10-20.png)
+![Snipaste_2026-10-24_15-10-20.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-10-20.png>)
 
-![](Snipaste_2026-10-24_15-10-42.png)
+![Snipaste_2026-10-24_15-10-42.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-24_15-10-42.png>)
 
 结合汇编代码以及调用链和寄存器信息，可以判定，覆盖此处位置就能执行任意地址，于是将其覆盖为backdoor即可
 
@@ -2273,13 +2273,13 @@ p.interactive()
 >
 > 通过运行，可以知道程序的大概逻辑，根据大概逻辑去分析程序结构
 
-![](Snipaste_2026-10-25_10-45-14.png)
+![Snipaste_2026-10-25_10-45-14.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-25_10-45-14.png>)
 
-![](Snipaste_2026-10-25_10-45-40.png)
+![Snipaste_2026-10-25_10-45-40.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-25_10-45-40.png>)
 
-![](Snipaste_2026-10-25_10-46-07.png)
+![Snipaste_2026-10-25_10-46-07.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-25_10-46-07.png>)
 
-![](Snipaste_2026-10-25_10-46-25.png)
+![Snipaste_2026-10-25_10-46-25.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-25_10-46-25.png>)
 
 > [!WARNING]
 >
@@ -2369,23 +2369,23 @@ p.interactive()
 
 ## 一样的先看基本信息
 
-![](Snipaste_2026-10-31_08-36-21.png)
+![Snipaste_2026-10-31_08-36-21.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-36-21.png>)
 
 ## 接着看IDA
 
-![](Snipaste_2026-10-31_08-37-01.png)
+![Snipaste_2026-10-31_08-37-01.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-37-01.png>)
 
 可以发现mode是一个bss段上的变量，同时我们经过运行可以发现一开始是先进入render_user函数的，
 
-![](Snipaste_2026-10-31_08-37-53.png)
+![Snipaste_2026-10-31_08-37-53.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-37-53.png>)
 
 这个函数有snprintf，存在fmt，我们可以先泄露栈上地址，结合题目安全保护机制，可以算出pie基址，顺带可以计算出libc基址。然后主函数是一共可以执行三次的，所以第二次我们就可以利用fmt修改mode的值进而进入admin函数
 
-![](Snipaste_2026-10-31_08-39-24.png)
+![Snipaste_2026-10-31_08-39-24.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-39-24.png>)
 
 可以发现这个admin函数存在缓冲区溢出，刚好能覆盖rbp和rip，发现还有一个debug函数，这里刚好有足够的空间给我们进行栈溢出
 
-![](Snipaste_2026-10-31_08-42-28.png)
+![Snipaste_2026-10-31_08-42-28.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-42-28.png>)
 
 接着我们跳转到这个函数上执行栈溢出同时利用题目给的libc就能成功提权了
 
@@ -2473,39 +2473,39 @@ p.interactive()
 
 ## 先看基本信息
 
-![](Snipaste_2026-10-31_08-49-12.png)
+![Snipaste_2026-10-31_08-49-12.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-49-12.png>)
 
 可以发现很奇妙啊，居然其他全开了但就是没开NX，那题目的突破点大概率在这里了
 
 ## 看IDA
 
-![](Snipaste_2026-10-31_08-52-35.png)
+![Snipaste_2026-10-31_08-52-35.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-52-35.png>)
 
 这个s变量是程序的主存储目标，先看第一个函数，
 
-![](Snipaste_2026-10-31_08-53-33.png)
+![Snipaste_2026-10-31_08-53-33.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-53-33.png>)
 
 可以发现会先输入一个route再输入label，这里就会向s数组的+20位移处写入label
 
-![](Snipaste_2026-10-31_08-54-41.png)
+![Snipaste_2026-10-31_08-54-41.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-54-41.png>)
 
 再看下一个函数preview，这里会打印label，并且由于snprintf的存在，会写入格式化字符串，所以当我们输入的是%p类似的fmt攻击语句，就能泄露栈上的地址
 
-![](Snipaste_2026-10-31_08-57-14.png)
+![Snipaste_2026-10-31_08-57-14.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-57-14.png>)
 
 这里成功泄露出了pie基址，canary，rbp地址，由于不知道s[0]后续有没有用，所以干脆一并获取处理了。这样程序的几个大阻碍就被扫平了
 
-![](Snipaste_2026-10-31_08-58-38.png)
+![Snipaste_2026-10-31_08-58-38.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-58-38.png>)
 
 接下来的payload函数会读取最大为0x400的数据，可惜不能栈溢出，因为是存储在0x4060程序偏移处的变量的
 
-![](Snipaste_2026-10-31_08-59-30.png)
+![Snipaste_2026-10-31_08-59-30.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_08-59-30.png>)
 
 但是！我们可以发现这个函数会把刚刚我们输入的payload原封不动地赋给v6数组！而且还是传入的指针，这就意味着可以栈溢出！结合栈的权限为rwxp，所以我们可以构造shellcode然后发到栈上最后跳转到栈上执行，这里就需要v6的地址，结合上面我们泄露的rbp以及调试可以计算出v6的地址
 
 但是这道题是有seccomp的，我们先看一下具体阻止了哪些syscall
 
-![](Snipaste_2026-10-31_09-02-19.png)
+![Snipaste_2026-10-31_09-02-19.png](<../content/binary/question ctf 2026/图片/Snipaste_2026-10-31_09-02-19.png>)
 
 利用seccomp-tools，可以发现execve这些的都是被阻止的，并且实际调试发现open，read，write也是被禁的，所以ORW也用不了，并且其替代品也基本被禁完了(但是openat是可以用的)，但是结合题目提示，管道，我们可以编写shellcode来创建管道
 
