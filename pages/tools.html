@@ -16,17 +16,17 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item active"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item active"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -37,7 +37,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboardCx</a>
                 </div>
@@ -57,15 +57,15 @@
         <div class="container mt-5">
             <div class="row">
                 <div class="col-lg-8">
-                    <h1 class="fw-bolder mb-4">🔧 工具分享</h1>
+                    <div class="ds-eyebrow">~/tools</div>
+                    <h1 class="fw-bolder mb-4">工具分享</h1>
                     <div class="mb-6">
                         <p class="fs-5 text-muted">安全研究与渗透测试常用工具推荐</p>
                     </div>
                     <div class="mb-4">
-                        <h2 class="h4 text-light mb-3">🚀 渗透测试工具</h2>
+                        <h2 class="h4 text-light mb-3">渗透测试工具</h2>
                         <div class="list-group">
                             <a href="https://www.nmap.org" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🌐</span>
                                 <div>
                                     <h5 class="mb-1">Nmap</h5>
                                     <small class="text-muted">网络扫描与端口探测工具</small>
@@ -73,7 +73,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://www.openvas.org" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🛡️</span>
                                 <div>
                                     <h5 class="mb-1">OpenVAS</h5>
                                     <small class="text-muted">开源漏洞扫描器</small>
@@ -81,7 +80,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://github.com/sqlmapproject/sqlmap" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">💉</span>
                                 <div>
                                     <h5 class="mb-1">sqlmap</h5>
                                     <small class="text-muted">自动化SQL注入工具</small>
@@ -89,7 +87,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://github.com/zaproxy/zaproxy" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🐙</span>
                                 <div>
                                     <h5 class="mb-1">OWASP ZAP</h5>
                                     <small class="text-muted">Web应用安全扫描工具</small>
@@ -99,10 +96,9 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <h2 class="h4 text-light mb-3">💻 二进制分析工具</h2>
+                        <h2 class="h4 text-light mb-3">二进制分析工具</h2>
                         <div class="list-group">
                             <a href="https://hex-rays.com/ida-pro/" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🔍</span>
                                 <div>
                                     <h5 class="mb-1">IDA Pro</h5>
                                     <small class="text-muted">专业逆向工程工具</small>
@@ -110,7 +106,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://ghidra-sre.org" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🦅</span>
                                 <div>
                                     <h5 class="mb-1">Ghidra</h5>
                                     <small class="text-muted">NSA开源逆向工程平台</small>
@@ -118,7 +113,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://angr.io" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🐍</span>
                                 <div>
                                     <h5 class="mb-1">angr</h5>
                                     <small class="text-muted">二进制分析框架</small>
@@ -128,10 +122,9 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <h2 class="h4 text-light mb-3">🔗 辅助工具</h2>
+                        <h2 class="h4 text-light mb-3">辅助工具</h2>
                         <div class="list-group">
                             <a href="https://burpsuite.com" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🍺</span>
                                 <div>
                                     <h5 class="mb-1">Burp Suite</h5>
                                     <small class="text-muted">Web应用安全测试平台</small>
@@ -139,7 +132,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://www.wireshark.org" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">🔌</span>
                                 <div>
                                     <h5 class="mb-1">Wireshark</h5>
                                     <small class="text-muted">网络协议分析器</small>
@@ -147,7 +139,6 @@
                                 <span class="ms-auto text-primary">访问 →</span>
                             </a>
                             <a href="https://github.com/ropgadget/ROPgadget" target="_blank" class="list-group-item list-group-item-action bg-dark text-light border-gray d-flex align-items-center">
-                                <span class="me-3">📐</span>
                                 <div>
                                     <h5 class="mb-1">ROPgadget</h5>
                                     <small class="text-muted">ROP链构造工具</small>
@@ -159,7 +150,7 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🔍 搜索工具</div>
+                        <div class="card-header text-light">搜索工具</div>
                         <div class="card-body">
                             <form action="search.html" method="get">
                                 <div class="input-group">
@@ -170,7 +161,7 @@
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🏷️ 工具分类</div>
+                        <div class="card-header text-light">工具分类</div>
                         <div class="card-body">
                             <span class="badge bg-secondary me-1">扫描器</span>
                             <span class="badge bg-secondary me-1">漏洞利用</span>

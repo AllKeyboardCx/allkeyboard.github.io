@@ -16,17 +16,17 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -37,7 +37,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboard的小屋</a>
                 </div>
@@ -57,7 +57,8 @@
         <div class="container mt-5">
             <div class="row">
                 <div class="col-lg-9">
-                    <h1 class="fw-bolder mb-4">🔍 搜索结果</h1>
+                    <div class="ds-eyebrow">~/search</div>
+                    <h1 class="fw-bolder mb-4">搜索结果</h1>
                     <div class="mb-4">
                         <div class="input-group">
                             <input id="search-input" class="form-control bg-gray text-light" type="text" placeholder="输入关键词搜索..." aria-label="搜索" />
@@ -76,13 +77,13 @@
                 </div>
                 <div class="col-lg-3">
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">📊 搜索统计</div>
+                        <div class="card-header text-light">搜索统计</div>
                         <div class="card-body">
                             <p class="text-light">找到 <span class="text-primary" id="result-count">0</span> 篇文章</p>
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🏷️ 热门标签</div>
+                        <div class="card-header text-light">热门标签</div>
                         <div class="card-body" id="hot-tags">
                             <span class="text-muted">加载中...</span>
                         </div>

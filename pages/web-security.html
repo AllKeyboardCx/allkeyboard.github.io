@@ -16,17 +16,17 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item active"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item active"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -37,7 +37,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboardCx</a>
                 </div>
@@ -57,12 +57,13 @@
         <div class="container mt-5">
             <div class="row">
                 <div class="col-lg-9">
-                    <h1 class="fw-bolder mb-4">🌐 Web安全</h1>
+                    <div class="ds-eyebrow">~/web</div>
+                    <h1 class="fw-bolder mb-4">Web安全</h1>
                     <div class="mb-6">
                         <p class="fs-5 text-muted">Web应用安全漏洞分析与防护</p>
                     </div>
                     <div id="series-section" class="mb-4" style="display: none;">
-                        <h2 class="h5 mb-3 text-light">📚 专栏</h2>
+                        <h2 class="h5 mb-3 text-light">专栏</h2>
                         <div class="series-grid" id="series-grid"></div>
                     </div>
                     <div class="scrollable-list-container">
@@ -77,7 +78,7 @@
                 </div>
                 <div class="col-lg-3">
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🔍 搜索</div>
+                        <div class="card-header text-light">搜索</div>
                         <div class="card-body">
                             <form action="search.html" method="get">
                                 <div class="input-group">
@@ -89,13 +90,13 @@
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🏷️ 标签云</div>
+                        <div class="card-header text-light">标签云</div>
                         <div class="card-body" id="tag-cloud">
                             <span class="text-muted">加载中...</span>
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">📊 统计信息</div>
+                        <div class="card-header text-light">统计信息</div>
                         <div class="card-body">
                             <p class="text-light">共 <span class="text-primary" id="article-count">0</span> 篇文章 <span class="text-muted" id="series-count"></span></p>
                             <p class="text-light">总阅读量 <span class="text-primary" id="total-views">0</span></p>
@@ -208,7 +209,7 @@
                     grid.innerHTML = seriesList.map(function(item) {
                         return '<a class="series-card bg-dark text-light border-gray" href="series.html?category=web-security&series=' + encodeURIComponent(item.slug) + '">' +
                             '<div class="series-card-head">' +
-                                '<span class="series-card-title">📚 ' + esc(item.title) + '</span>' +
+                                '<span class="series-card-title">' + esc(item.title) + '</span>' +
                                 '<span class="series-card-count">' + item.count + ' 篇</span>' +
                             '</div>' +
                             '<p class="series-card-summary">' + esc(item.summary || '') + '</p>' +
@@ -242,7 +243,7 @@
                     if (!mine.length) return;
                     const section = document.createElement('section');
                     section.className = 'py-3';
-                    section.innerHTML = '<div class="container"><h2 class="h5 mb-3">📎 资料 · PDF</h2><div class="pdf-grid" id="pdf-grid"></div></div>';
+                    section.innerHTML = '<div class="container"><h2 class="h5 mb-3">资料 · PDF</h2><div class="pdf-grid" id="pdf-grid"></div></div>';
                     const host = document.getElementById('series-section') || document.querySelector('footer');
                     if (!host || !host.parentNode) return;
                     if (host.tagName === 'FOOTER') {
@@ -252,7 +253,7 @@
                     }
                     document.getElementById('pdf-grid').innerHTML = mine.map(function (item) {
                         return '<a class="pdf-card" href="pdf.html?src=' + encodeURIComponent(item.path) + '&title=' + encodeURIComponent(item.title) + '">' +
-                            '<span class="pdf-card-title">📄 ' + esc(item.title) + '</span>' +
+                            '<span class="pdf-card-title">' + esc(item.title) + '</span>' +
                             '<span class="pdf-card-meta">' + esc(item.seriesTitle || '板块根目录') + ' · ' + esc(item.date) + ' · ' + sizeText(item.size) + '</span>' +
                             '</a>';
                     }).join('');

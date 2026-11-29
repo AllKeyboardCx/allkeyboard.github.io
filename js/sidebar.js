@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 回到顶部按钮
     const backToTopBtn = document.createElement('button');
     backToTopBtn.id = 'back-to-top';
-    backToTopBtn.innerHTML = '⬆';
+    backToTopBtn.innerHTML = '↑';
     backToTopBtn.setAttribute('aria-label', '回到顶部');
     backToTopBtn.title = '回到顶部';
     document.body.appendChild(backToTopBtn);
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     const hasHover = window.matchMedia('(hover: hover)').matches;
     if (isFinePointer && hasHover) {
-        const emojis = ['🎉', '🎊', '✨', '💥', '💫', '⭐', '🌟', '🔥', '💖', '💝', '🥳', '😎', '🤩', '😋', '🚀', '💎', '🌈', '🎈', '🎁', '⚡'];
+        const emojis = ['+', '*', '#', '>', '$', '%', '&', '@', '=', '~', '!', '?', '/', '|', '^', ':'];
 
         document.addEventListener('click', function(e) {
             // 忽略表单元素、按钮、链接的点击（避免影响交互）

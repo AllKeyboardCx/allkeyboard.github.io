@@ -14,18 +14,18 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="resources.html">📎 资料</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="resources.html">资料</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -36,7 +36,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboard的小屋</a>
                 </div>
@@ -54,7 +54,8 @@
         <section class="py-4">
             <div class="container">
                 <div class="resource-head">
-                    <h1 class="h3 mb-1">📎 资料库</h1>
+                    <div class="ds-eyebrow">~/resources</div>
+                    <h1 class="h3 mb-1">资料库</h1>
                     <p class="text-muted mb-3">全站 PDF 自动汇总，共 <strong id="resource-count">0</strong> 份。丢进仓库就会自己出现。</p>
                     <input id="resource-search" type="search" class="form-control resource-search" placeholder="搜文件名 / 专栏 / 分类…" aria-label="搜索资料" />
                 </div>
@@ -75,12 +76,12 @@
             if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
             return (bytes / 1024 / 1024).toFixed(1) + ' MB';
         }
-        const CATEGORY_LABELS = { security: '🛡️ 安全研究', binary: '💻 二进制/Pwn', 'web-security': '🌐 Web安全' };
+        const CATEGORY_LABELS = { security: '安全研究', binary: '二进制/Pwn', 'web-security': 'Web安全' };
 
         function card(item) {
             const href = 'pdf.html?src=' + encodeURIComponent(item.path) + '&title=' + encodeURIComponent(item.title);
             return '<a class="pdf-card" href="' + href + '">' +
-                '<span class="pdf-card-title">📄 ' + esc(item.title) + '</span>' +
+                '<span class="pdf-card-title">' + esc(item.title) + '</span>' +
                 '<span class="pdf-card-meta">' + esc(item.seriesTitle || '板块根目录') + ' · ' + esc(item.date) + ' · ' + sizeText(item.size) + '</span>' +
                 '</a>';
         }
@@ -114,7 +115,7 @@
                 Object.keys(byCategory[cat]).sort().forEach(function (seriesKey) {
                     const group = byCategory[cat][seriesKey];
                     const label = seriesKey ? (group[0].seriesTitle || seriesKey) : '（板块根目录）';
-                    html += '<div class="resource-group"><div class="resource-group-head">📚 ' + esc(label) + '<span class="text-muted"> · ' + group.length + ' 份</span></div>' +
+                    html += '<div class="resource-group"><div class="resource-group-head">' + esc(label) + '<span class="text-muted"> · ' + group.length + ' 份</span></div>' +
                         '<div class="pdf-grid">' + group.map(card).join('') + '</div></div>';
                 });
             });

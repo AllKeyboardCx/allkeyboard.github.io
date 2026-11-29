@@ -53,17 +53,17 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item active"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item active"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -74,7 +74,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboardCx</a>
                 </div>
@@ -94,7 +94,8 @@
         <div class="container mt-5">
             <div class="row">
                 <div class="col-lg-8">
-                    <h1 class="fw-bolder mb-4">📝 学习笔记</h1>
+                    <div class="ds-eyebrow">~/notes</div>
+                    <h1 class="fw-bolder mb-4">学习笔记</h1>
                     <div class="mb-6">
                         <p class="fs-5 text-muted">记录学习过程中的要点与心得</p>
                     </div>
@@ -102,7 +103,7 @@
                     <div class="card mb-4">
                         <div class="card-header">
                             <div class="d-flex justify-content-between align-items-center">
-                                <h3 class="h4 text-light">✏️ 新建笔记</h3>
+                                <h3 class="h4 text-light">新建笔记</h3>
                                 <button class="btn btn-primary btn-sm" onclick="saveNote()">发布笔记</button>
                             </div>
                         </div>
@@ -127,19 +128,19 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="card mb-4">
-                        <div class="card-header text-light">🔍 搜索笔记</div>
+                        <div class="card-header text-light">搜索笔记</div>
                         <div class="card-body">
                             <input class="form-control" type="text" id="search-input" placeholder="搜索学习笔记..." oninput="searchNotes()" />
                         </div>
                     </div>
                     <div class="card mb-4">
-                        <div class="card-header text-light">🏷️ 笔记标签</div>
+                        <div class="card-header text-light">笔记标签</div>
                         <div class="card-body" id="note-tags">
                             <span class="text-muted">加载中...</span>
                         </div>
                     </div>
                     <div class="card mb-4">
-                        <div class="card-header text-light">📊 笔记统计</div>
+                        <div class="card-header text-light">笔记统计</div>
                         <div class="card-body">
                             <div class="row text-center">
                                 <div class="col-6">
@@ -322,12 +323,8 @@
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="small text-muted">${formatDate(note.created_at)}</span>
-                                <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation(); openEditModal(${note.id})" title="编辑笔记">
-                                    ✏️
-                                </button>
-                                <button class="btn btn-outline-danger btn-sm" onclick="event.stopPropagation(); confirmDelete(${note.id})" title="删除笔记">
-                                    🗑️
-                                </button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation(); openEditModal(${note.id})" title="编辑笔记">编辑</button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="event.stopPropagation(); confirmDelete(${note.id})" title="删除笔记">删除</button>
                             </div>
                         </div>
                     </div>
@@ -335,7 +332,7 @@
                         ${marked.parse(note.content)}
                     </div>
                     <div class="card-footer text-muted" id="note-footer-${note.id}" style="display: none;">
-                        <span>👁️ 浏览量: <span id="views-${note.id}">${note.views || 0}</span></span>
+                        <span>浏览量: <span id="views-${note.id}">${note.views || 0}</span></span>
                     </div>
                 </div>
             `).join('');
@@ -533,7 +530,7 @@
                     <div class="modal-dialog">
                         <div class="modal-content bg-dark border-gray">
                             <div class="modal-header">
-                                <h5 class="modal-title text-light" id="deleteModalLabel">⚠️ 确认删除</h5>
+                                <h5 class="modal-title text-light" id="deleteModalLabel">确认删除</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
@@ -625,7 +622,7 @@
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content bg-dark border-gray">
                                 <div class="modal-header">
-                                    <h5 class="modal-title text-light" id="editModalLabel">✏️ 编辑笔记</h5>
+                                    <h5 class="modal-title text-light" id="editModalLabel">编辑笔记</h5>
                                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">

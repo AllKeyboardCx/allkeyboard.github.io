@@ -14,18 +14,18 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="resources.html">📎 资料</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="resources.html">资料</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -36,7 +36,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboard的小屋</a>
                 </div>
@@ -52,7 +52,7 @@
             </div>
         </nav>
         <div class="pdf-page-bar">
-            <span id="pdf-page-title" class="pdf-page-title">📄 加载中…</span>
+            <span id="pdf-page-title" class="pdf-page-title">PDF · 加载中…</span>
             <span class="pdf-page-actions">
                 <a id="pdf-page-open" class="pdf-page-btn" href="#" target="_blank" rel="noopener">在新标签打开 ↗</a>
                 <a id="pdf-page-download" class="pdf-page-btn" href="#" download>下载 ⤓</a>
@@ -78,7 +78,7 @@
             const safe = (/^content\/[\s\S]+\.pdf$/i.test(raw) || /^pictures\/[\s\S]+\.pdf$/i.test(raw))
                 && raw.indexOf('..') < 0;
             if (!safe) {
-                titleEl.textContent = '📄 这份资料打不开';
+                titleEl.textContent = '这份资料打不开';
                 document.getElementById('pdf-page-body').innerHTML =
                     '<div class="text-center text-muted py-5">参数不对，可能链接被改过。回去看看<a href="resources.html">全部资料</a>。</div>';
                 return;
@@ -86,7 +86,7 @@
 
             const url = '../' + raw.split('/').map(function (seg) { return encodeURIComponent(seg); }).join('/');
             const name = title || raw.split('/').pop().replace(/\.pdf$/i, '');
-            titleEl.textContent = '📄 ' + name;
+            titleEl.textContent = name;
             document.title = name + ' - AllKeyboard的小屋';
             openLink.href = url;
             downloadLink.href = url;

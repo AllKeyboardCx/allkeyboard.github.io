@@ -17,17 +17,17 @@
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-title">📂 分类导航</span>
+            <span class="sidebar-title">分类导航</span>
             <button id="close-sidebar-btn" class="btn-close btn-close-white" aria-label="关闭侧边栏"></button>
         </div>
         <ul class="sidebar-nav">
-            <li class="sidebar-nav-item"><a href="../index.html">🏠 首页</a></li>
-            <li class="sidebar-nav-item"><a href="security.html">🛡️ 安全研究</a></li>
-            <li class="sidebar-nav-item"><a href="binary.html">💻 二进制/Pwn</a></li>
-            <li class="sidebar-nav-item"><a href="web-security.html">🌐 Web安全</a></li>
-            <li class="sidebar-nav-item"><a href="tools.html">🔧 工具分享</a></li>
-            <li class="sidebar-nav-item"><a href="notes.html">📝 学习笔记</a></li>
-            <li class="sidebar-nav-item"><a href="about.html">📬 关于我</a></li>
+            <li class="sidebar-nav-item"><a href="../index.html">首页</a></li>
+            <li class="sidebar-nav-item"><a href="security.html">安全研究</a></li>
+            <li class="sidebar-nav-item"><a href="binary.html">二进制/Pwn</a></li>
+            <li class="sidebar-nav-item"><a href="web-security.html">Web安全</a></li>
+            <li class="sidebar-nav-item"><a href="tools.html">工具分享</a></li>
+            <li class="sidebar-nav-item"><a href="notes.html">学习笔记</a></li>
+            <li class="sidebar-nav-item"><a href="about.html">关于我</a></li>
         </ul>
         <div class="sidebar-footer">
             <small>© 2026 AllKeyboardCx</small>
@@ -38,7 +38,7 @@
             <div class="container-fluid">
                 <div class="d-flex align-items-center">
                     <button id="open-sidebar-btn" class="btn btn-outline-light me-3" aria-label="打开分类侧边栏">
-                        ☰ 分类
+                        ≡ 分类
                     </button>
                     <a class="navbar-brand" href="../index.html">AllKeyboardCx</a>
                 </div>
@@ -58,7 +58,7 @@
         <div class="container mt-5">
             <div class="mobile-toc-island" id="mobile-toc-island">
                 <button class="mobile-toc-pill" id="mobile-toc-toggle" type="button" aria-expanded="false">
-                    <span class="mobile-toc-icon">📑</span>
+                    <span class="mobile-toc-icon">≡</span>
                     <span class="mobile-toc-label">文章目录</span>
                     <span class="mobile-toc-arrow">▾</span>
                 </button>
@@ -81,7 +81,7 @@
                     <section class="mb-5 mt-5">
                         <div class="card">
                             <div class="card-body">
-                                <p class="text-muted text-sm mb-4">💡 请友善发言，网络并非法外之地。</p>
+                                <p class="text-muted text-sm mb-4">请友善发言，网络并非法外之地。</p>
                                 <form id="comment-form" class="mb-4">
                                     <div class="mb-3">
                                         <input type="text" class="form-control" id="comment-username" placeholder="请输入您的昵称" required />
@@ -100,7 +100,7 @@
                 </div>
                 <div class="col-lg-3">
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🔍 搜索</div>
+                        <div class="card-header text-light">搜索</div>
                         <div class="card-body">
                             <form action="search.html" method="get">
                                 <div class="input-group">
@@ -111,15 +111,15 @@
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
-                        <div class="card-header text-light">🏷️ 标签云</div>
+                        <div class="card-header text-light">标签云</div>
                         <div class="card-body" id="tag-cloud">
                             <span class="text-muted">加载中...</span>
                         </div>
                     </div>
                     <div id="toc-float" class="card mb-4 bg-dark border-gray sticky-toc d-none d-lg-block">
                         <div class="card-header text-light toc-float-head">
-                            <span>📑 文章目录</span>
-                            <button type="button" id="toc-close" class="toc-close" aria-label="收起目录" title="收起目录">✕</button>
+                            <span>文章目录</span>
+                            <button type="button" id="toc-close" class="toc-close" aria-label="收起目录" title="收起目录"></button>
                         </div>
                         <div class="card-body">
                             <div class="scrollable-list-container" id="article-toc-container">
@@ -128,7 +128,7 @@
                         </div>
                     </div>
                     <button type="button" id="toc-tab" class="toc-tab" aria-label="展开文章目录" title="展开目录">
-                        <span>📑</span><span>目录</span>
+                        <span>≡</span><span>目录</span>
                     </button>
                 </div>
             </div>
@@ -221,18 +221,18 @@
         }
 
         const CALLOUT_TYPES = {
-            note: { icon: '📝', title: '备注', color: '#58a6ff' },
-            tip: { icon: '💡', title: '提示', color: '#3fb950' },
-            important: { icon: '❗', title: '重要', color: '#a371f7' },
-            warning: { icon: '⚠️', title: '警告', color: '#d29922' },
-            caution: { icon: '🔴', title: '注意', color: '#f85149' },
-            danger: { icon: '🔥', title: '危险', color: '#f85149' },
-            info: { icon: 'ℹ️', title: '信息', color: '#58a6ff' },
-            success: { icon: '✅', title: '成功', color: '#3fb950' },
-            question: { icon: '❓', title: '疑问', color: '#d29922' },
-            abstract: { icon: '📋', title: '摘要', color: '#a371f7' },
-            example: { icon: '📌', title: '示例', color: '#58a6ff' },
-            quote: { icon: '💬', title: '引用', color: '#6e7681' }
+            note: { label: 'NOTE', title: '备注', color: '#58a6ff' },
+            tip: { label: 'TIP', title: '提示', color: '#3fb950' },
+            important: { label: 'IMPORTANT', title: '重要', color: '#a371f7' },
+            warning: { label: 'WARNING', title: '警告', color: '#d29922' },
+            caution: { label: 'CAUTION', title: '注意', color: '#f85149' },
+            danger: { label: 'DANGER', title: '危险', color: '#f85149' },
+            info: { label: 'INFO', title: '信息', color: '#58a6ff' },
+            success: { label: 'SUCCESS', title: '成功', color: '#3fb950' },
+            question: { label: 'Q', title: '疑问', color: '#d29922' },
+            abstract: { label: 'ABSTRACT', title: '摘要', color: '#a371f7' },
+            example: { label: 'EXAMPLE', title: '示例', color: '#58a6ff' },
+            quote: { label: 'QUOTE', title: '引用', color: '#6e7681' }
         };
 
         function renderCallouts(htmlString) {
@@ -265,7 +265,7 @@
 
                 const headerDiv = document.createElement('div');
                 headerDiv.className = 'callout-header';
-                headerDiv.innerHTML = `<span class="callout-icon">${config.icon}</span> <span class="callout-title">${escapeHtml(titleText || config.title)}</span>`;
+                headerDiv.innerHTML = `<span class="callout-label">${config.label}</span> <span class="callout-title">${escapeHtml(titleText || config.title)}</span>`;
                 headerDiv.style.color = config.color;
                 calloutDiv.appendChild(headerDiv);
 
@@ -362,7 +362,7 @@
             var caption = document.createElement('figcaption');
             var label = document.createElement('span');
             label.className = 'pdf-embed-name';
-            label.textContent = '📄 ' + name;
+            label.textContent = name;
             var openLink = document.createElement('a');
             openLink.className = 'pdf-embed-open';
             openLink.href = url;
@@ -383,7 +383,7 @@
             chip.href = url;
             chip.setAttribute('role', 'button');
             chip.setAttribute('data-pdf-done', '1');
-            chip.textContent = '📄 ' + (text || name);
+            chip.textContent = (text || name);
             chip.addEventListener('click', function (event) {
                 event.preventDefault();
                 openPdfModal(url, name, chip);
@@ -418,7 +418,7 @@
 
                 node.setAttribute('data-pdf-done', '1');
                 node.classList.add('pdf-chip');
-                node.textContent = '📄 ' + ((node.textContent || '').trim() || name);
+                node.textContent = ((node.textContent || '').trim() || name);
                 node.addEventListener('click', function (event) {
                     event.preventDefault();
                     openPdfModal(url, name, node);
@@ -463,7 +463,7 @@
 
             var title = document.createElement('span');
             title.className = 'pdf-modal-title';
-            title.textContent = '📄 ' + name;
+            title.textContent = name;
 
             var actions = document.createElement('div');
             actions.className = 'pdf-modal-actions';
@@ -479,7 +479,7 @@
             closeBtn.type = 'button';
             closeBtn.className = 'pdf-modal-close';
             closeBtn.setAttribute('aria-label', '关闭');
-            closeBtn.textContent = '✕';
+            closeBtn.textContent = '';
             closeBtn.addEventListener('click', closePdfModal);
 
             actions.appendChild(openLink);
@@ -737,7 +737,7 @@
                     const metaEl = document.querySelector('#article-content .article-meta');
                     if (metaEl) {
                         metaEl.insertAdjacentHTML('beforeend',
-                            `<a class="badge bg-secondary text-decoration-none" href="series.html?category=${encodeURIComponent(category)}&series=${encodeURIComponent(currentPost.series)}">📚 专栏：${currentPost.seriesTitle || currentPost.series}</a>`);
+                            `<a class="badge bg-secondary text-decoration-none" href="series.html?category=${encodeURIComponent(category)}&series=${encodeURIComponent(currentPost.series)}">专栏：${currentPost.seriesTitle || currentPost.series}</a>`);
                     }
                 }
                 const allTags = allPosts.reduce((tags, post) => [...tags, ...post.tags], []);
@@ -796,7 +796,7 @@
                 closeMobileToc();
             });
 
-            /* 桌面目录浮窗：默认展开，✕ 收起，右边缘标签再展开，Esc 也能收起 */
+            /* 桌面目录浮窗：默认展开，收起，右边缘标签再展开，Esc 也能收起 */
             const tocFloat = document.getElementById('toc-float');
             const tocTab = document.getElementById('toc-tab');
             const tocClose = document.getElementById('toc-close');
@@ -926,7 +926,7 @@
                                 </div>
                                 <p class="mt-1 mb-1">${escapeHtml(comment.content)}</p>
                                 <button class="btn btn-sm btn-link reply-btn" onclick="toggleReplyForm('${comment.id}', '${escapeHtml(comment.username)}')">
-                                    💬 回复
+                                    回复
                                 </button>
                                 <div class="reply-form-container" id="reply-form-${comment.id}" style="display: none; margin-top: 10px;">
                                     <form class="reply-form" data-parent-id="${comment.id}" data-reply-to="${escapeHtml(comment.username)}">
