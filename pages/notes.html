@@ -164,7 +164,119 @@
     <script>
         const SUPABASE_URL = 'https://dgwuzhngmrksrtdrmjvm.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_fMMt5IGPP8ub6Ys-QfRD4Q_OEse9xv1';
-        const PASSWORD = 'allkeyboard314';
+
+        // ── 口令校验：仓库里不再保存明文口令，只保存 SHA-256(盐 + 口令) 的十六进制 ──
+        // 换口令后重算哈希（见 README「笔记口令与 Supabase 安全」），把下面这一行换掉即可。
+        const PASS_SALT = 'allkeyboardcx::notes::v1';
+        const PASS_HASH = 'b274c752169f5e20cedd045e505e5dfb2449954fe2d125ee4a09ca73cb756afa';
+        const UNLOCK_KEY = 'notes_unlocked_until';
+        const UNLOCK_TTL = 12 * 60 * 60 * 1000;
+        const FAIL_KEY = 'notes_fail_count';
+        const LOCK_KEY = 'notes_lock_until';
+        const MAX_FAILS = 5;
+        const LOCK_MS = 60 * 1000;
+
+        // 想让口令真正拦得住人（而不只是拦手滑）：在 Supabase 建一个账号，把邮箱填到
+        // AUTH_EMAIL，并按 README 里的 SQL 打开 RLS。留空则沿用上面的哈希口令。
+        const AUTH_EMAIL = '';
+
+        function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+        function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* 隐私模式下仅本页有效 */ } }
+
+        function lockRemainMs() {
+            const until = parseInt(ssGet(LOCK_KEY) || '0', 10);
+            return Math.max(0, until - Date.now());
+        }
+
+        function isUnlocked() {
+            return parseInt(ssGet(UNLOCK_KEY) || '0', 10) > Date.now();
+        }
+
+        async function sha256Hex(text) {
+            if (!window.crypto || !window.crypto.subtle) return null;
+            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+
+        function addFail() {
+            const n = parseInt(ssGet(FAIL_KEY) || '0', 10) + 1;
+            if (n >= MAX_FAILS) {
+                ssSet(LOCK_KEY, String(Date.now() + LOCK_MS));
+                ssSet(FAIL_KEY, '0');
+            } else {
+                ssSet(FAIL_KEY, String(n));
+            }
+            return n;
+        }
+
+        async function signInAuth(password) {
+            try {
+                const resp = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+                    method: 'POST',
+                    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: AUTH_EMAIL, password: password })
+                });
+                if (!resp.ok) {
+                    console.error('登录失败:', await resp.text());
+                    return false;
+                }
+                const data = await resp.json();
+                if (!data.access_token) return false;
+                ssSet('notes_access_token', data.access_token);
+                ssSet('notes_access_exp', String(Date.now() + (data.expires_in || 3600) * 1000));
+                return true;
+            } catch (e) {
+                console.error('登录失败:', e);
+                return false;
+            }
+        }
+
+        // 请求凭据：登录过用 access_token，否则退回 publishable key（AUTH_EMAIL 为空时恒为后者）
+        function authToken() {
+            if (!AUTH_EMAIL) return SUPABASE_KEY;
+            const token = ssGet('notes_access_token');
+            const exp = parseInt(ssGet('notes_access_exp') || '0', 10);
+            if (token && exp > Date.now() + 30000) return token;
+            return SUPABASE_KEY;
+        }
+
+        // 发布 / 编辑 / 删除三处共用：已解锁直接放行；否则校验口令，成功后本标签页 12 小时内免输
+        async function ensureUnlocked(input) {
+            if (isUnlocked()) return true;
+            if (!input) { alert('请输入口令'); return false; }
+
+            const remain = lockRemainMs();
+            if (remain > 0) {
+                alert('尝试次数过多，请 ' + Math.ceil(remain / 1000) + ' 秒后再试');
+                return false;
+            }
+
+            if (AUTH_EMAIL) {
+                if (await signInAuth(input)) {
+                    ssSet(UNLOCK_KEY, String(Date.now() + UNLOCK_TTL));
+                    ssSet(FAIL_KEY, '0');
+                    return true;
+                }
+                addFail();
+                alert('登录失败：邮箱或口令不正确');
+                return false;
+            }
+
+            const hash = await sha256Hex(PASS_SALT + input);
+            if (hash === null) {
+                alert('当前环境无法进行安全校验（需要 https 或 localhost），已拒绝操作');
+                return false;
+            }
+            if (hash !== PASS_HASH) {
+                const n = addFail();
+                alert(n >= MAX_FAILS ? ('口令错误！已连续错误 ' + MAX_FAILS + ' 次，锁定 ' + (LOCK_MS / 1000) + ' 秒') : '口令错误！');
+                return false;
+            }
+
+            ssSet(UNLOCK_KEY, String(Date.now() + UNLOCK_TTL));
+            ssSet(FAIL_KEY, '0');
+            return true;
+        }
         let allNotes = [];
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -176,7 +288,7 @@
                 const response = await fetch(`${SUPABASE_URL}/rest/v1/notes?order=created_at.desc`, {
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`
+                        'Authorization': 'Bearer ' + authToken()
                     }
                 });
                 if (!response.ok) {
@@ -239,8 +351,7 @@
                 return;
             }
 
-            if (password !== PASSWORD) {
-                alert('口令错误！');
+            if (!(await ensureUnlocked(password))) {
                 return;
             }
 
@@ -249,7 +360,7 @@
                     method: 'POST',
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Authorization': 'Bearer ' + authToken(),
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
@@ -320,7 +431,7 @@
                     method: 'PATCH',
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Authorization': 'Bearer ' + authToken(),
                         'Content-Type': 'application/json',
                         'Prefer': 'return=representation'
                     },
@@ -452,8 +563,7 @@
         async function deleteNote() {
             const password = document.getElementById('delete-password').value.trim();
 
-            if (password !== PASSWORD) {
-                alert('口令错误！');
+            if (!(await ensureUnlocked(password))) {
                 return;
             }
 
@@ -464,7 +574,7 @@
                     method: 'DELETE',
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Authorization': 'Bearer ' + authToken(),
                         'Content-Type': 'application/json',
                         'Prefer': 'return=representation'
                     }
@@ -480,7 +590,7 @@
                 const data = await response.json();
 
                 if (!data || data.length === 0) {
-                    alert('删除失败：Supabase RLS 策略阻止了删除操作。\n\n请在 Supabase SQL Editor 中执行以下 SQL：\n\nCREATE POLICY "Allow public delete" ON notes FOR DELETE USING (true);');
+                    alert('删除失败：Supabase RLS 策略阻止了删除操作。\n\n请确认已在 Supabase 按 README 配置好 RLS（写操作限定登录用户），并已正确登录。');
                     return;
                 }
 
@@ -562,8 +672,7 @@
                 return;
             }
 
-            if (password !== PASSWORD) {
-                alert('口令错误！');
+            if (!(await ensureUnlocked(password))) {
                 return;
             }
 
@@ -574,7 +683,7 @@
                     method: 'PATCH',
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Authorization': 'Bearer ' + authToken(),
                         'Content-Type': 'application/json',
                         'Prefer': 'return=representation'
                     },

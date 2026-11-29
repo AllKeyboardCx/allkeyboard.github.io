@@ -443,6 +443,59 @@ content/binary/xctf/
 文章的浏览量和评论走 Supabase，每篇文章的 key 是 `分类/文件名`，专栏文章是 `分类/专栏/文件名`。
 这部分全自动，你不用管；改用文件名才会导致老数据接不上（所以改名要谨慎）。
 
+## 笔记口令与 Supabase 安全
+
+`pages/notes.html` 的「记笔记」页，口令**不再以明文写在页面里**（以前是 `const PASSWORD = '…'`，任何人 F12 就能看到）。
+现在页面只存 `SHA-256(盐 + 口令)` 的十六进制常量，校验时把输入算成哈希再比对；输对一次存进 `sessionStorage`，本标签页 12 小时内不用再输，连错 5 次锁 60 秒。
+
+### 换口令
+
+1. 算新哈希（仓库根目录跑，`新口令` 换成你的）：
+
+   ```
+   node -e "console.log(require('crypto').createHash('sha256').update('allkeyboardcx::notes::v1' + process.argv[1]).digest('hex'))" 新口令
+   ```
+
+2. 把输出整行替换 `pages/notes.html` 里的 `const PASS_HASH = '…';`，push 即可。盐（`PASS_SALT`）别改，除非你同时重算哈希。
+
+### 为什么还要配 RLS（重要）
+
+上面的哈希只挡住「打开页面随手一改」，**挡不住人**：写请求带的是公开的 publishable key，谁拿到它都能直接 POST / DELETE 到 `/rest/v1/notes`。
+真正生效的授权必须在 Supabase 端做。到 Supabase → SQL Editor 执行：
+
+```sql
+-- 1) 打开行级安全（不开等于全开）
+alter table public.notes enable row level security;
+
+-- 2) 读：保持公开（笔记内容本来就是公开可读的；想变私有就把 anon 换成 authenticated，并在页面里先登录）
+create policy "notes readable" on public.notes
+  for select using (true);
+
+-- 3) 写：只允许登录用户
+create policy "notes writable by auth" on public.notes
+  for insert to authenticated with check (true);
+create policy "notes updatable by auth" on public.notes
+  for update to authenticated using (true);
+create policy "notes deletable by auth" on public.notes
+  for delete to authenticated using (true);
+```
+
+然后：
+
+1. Supabase → Authentication 里建一个账号（邮箱 + 密码）；
+2. 把邮箱填进 `pages/notes.html` 的 `const AUTH_EMAIL = '';`——填了就自动切到真登录，口令框里输的是账号密码，写请求改带 `access_token`；
+3. push。
+
+顺序别反：**先建账号、填邮箱、push，再执行第 3 组策略**。反过来会让页面在切到登录之前就写不进去。
+在执行第 3 组策略之前，任何拿到 publishable key 的人仍然能直接写库——这点没法在前端补。
+
+### 安全边界（不粉饰）
+
+- `sb_publishable_…` 是设计给浏览器用的公开键，露出来正常，不用藏。
+- 前端哈希挡的是「打开页面的人随手输」，挡不住「绕过页面直接打 API」。要挡后者只有 RLS。
+- 旧明文口令进过 git 历史和线上页面，删掉也清不掉历史；**若它和别处用的口令相同，务必换掉**。
+- 笔记内容是公开可读的（`loadNotes()` 一加载就拉全表），别往里放不该公开的东西。
+
 ## 成就与荣誉怎么更新
 
 关于页那块「🏆 成就与荣誉」是纯数据驱动：**丢图片 + 改 JSON，push 就生效**，不用碰 HTML，也不用跑 `scripts/build-index.js`。
