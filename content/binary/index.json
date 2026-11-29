@@ -1,5 +1,23 @@
 [
   {
+    "title": "crypto",
+    "filename": "question ctf 2026/crypto",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "question ctf 2026",
+    "seriesTitle": "question ctf 2026"
+  },
+  {
+    "title": "pwn",
+    "filename": "question ctf 2026/pwn",
+    "date": "2026-11-02",
+    "tags": [],
+    "summary": "",
+    "series": "question ctf 2026",
+    "seriesTitle": "question ctf 2026"
+  },
+  {
     "title": "babyheap_0ctf_2017 堆利用",
     "filename": "TheOldestWP/babyheap_0ctf_2017",
     "date": "2026-07-11",
