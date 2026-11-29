@@ -18,6 +18,15 @@
     "seriesTitle": "pwn"
   },
   {
+    "title": "xswctf初赛2026",
+    "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
+    "date": "2026-11-29",
+    "tags": [],
+    "summary": "",
+    "series": "XSWCTF系列比赛 2026/初赛",
+    "seriesTitle": "初赛"
+  },
+  {
     "title": "crypto",
     "filename": "question ctf 2026/crypto",
     "date": "2026-11-29",
@@ -52,15 +61,6 @@
     "summary": "",
     "series": "question ctf 2026/pwn",
     "seriesTitle": "pwn"
-  },
-  {
-    "title": "xswctf初赛2026",
-    "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
-    "date": "2026-11-16",
-    "tags": [],
-    "summary": "",
-    "series": "XSWCTF系列比赛 2026/初赛",
-    "seriesTitle": "初赛"
   },
   {
     "title": "babyheap_0ctf_2017 堆利用",
