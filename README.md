@@ -416,27 +416,35 @@ content/binary/xctf/
 | `content/<分类>/series.json` | 脚本生成的**专栏列表**（注意：和专栏文件夹里的同名文件不是一回事，那个才是你手写的） |
 | `css/styles.css`、`css/sidebar.css` | 上游模板样式，改了就再也对不齐 |
 
-## 友情链接怎么改
+## 友情链接怎么加
 
-首页和关于页各有一份，**两处都要改**：
+**只改一个文件：`data/friends.json`。** 首页和关于页都由 `js/friends.js` 从它渲染，不用改 HTML，也不用跑脚本 —— 存盘、push，完事。
 
-| 文件 | 行号 |
-| --- | --- |
-| `index.html` | 429–440 |
-| `pages/about.html` | 184–195 |
+加一条：在数组里复制一段，改名字和链接。
 
-每条由四个部件组成：
-
-```html
-<li class="friend-link-item"><a href="https://github.com/allkeyboardcx" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><span class="friend-icon">🐙</span><span>GitHub</span></a></li>
+```json
+{
+  "name": "HACKED",
+  "url": "https://blog.ss0t-hacked.top",
+  "avatar": "",
+  "desc": ""
+}
 ```
 
-- 改链接：`<a href="...">`
-- 改显示名：最后一个 `<span>`
-- 改图标：`friend-icon` 里那个 emoji；头像图那条是 `<img src="assets/H4J1M1.jpg">`（关于页写 `../assets/...`）
-- 加一条：复制一整行 `<li>` 粘到 `</ul>` 前面
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` | 是 | 显示名 |
+| `url` | 是 | 要写完整协议（`https://…`），不带协议的条目会被跳过 |
+| `avatar` | 否 | 头像。本地图写 `assets/文件名`（图放 `assets/`）；外链直接写 `https://…`；留空则显示首字母方块 |
+| `desc` | 否 | 一行小字说明，留空不显示 |
 
-注意：卡片底色是 `css/sidebar.css` 里按 `nth-child(1)…(5)` 配好的五种渐变色，**顺序即颜色**；加到第 6 条会掉回默认样式，真要加就在 `css/design-system.css` 末尾补一条 `:nth-child(6)`。
+注意几点：
+
+- 本地头像路径**相对仓库根目录**写（`assets/xxx.jpg`），`/pages/` 下的页面由脚本自己补 `../`，不要手写。
+- `http://` 的头像会被浏览器按混合内容拦掉（站点是 https），脚本会直接退回首字母方块。
+- 头像 404 也会自动退回首字母方块，不会破版。
+- 顺序就是数组顺序，想调位置直接挪；条数没有上限（已经不是按 `nth-child` 配色的写法了）。
+- 本地预览得起 http 服务器：双击打开 `file://` 时 `fetch` 受限，会显示「友链加载失败」。
 
 ## 阅读量与评论
 

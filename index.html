@@ -429,12 +429,9 @@
                         <div class="card mb-4">
                             <div class="card-header">友情链接</div>
                             <div class="card-body">
-                                <ul class="list-unstyled friend-links">
-                                    <li class="friend-link-item"><a href="https://github.com/allkeyboardcx" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><span class="friend-icon"></span><span>GitHub</span></a></li>
-                                    <li class="friend-link-item"><a href="https://blog.csdn.net/qq_54958662" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><span class="friend-icon"></span><span>CSDN</span></a></li>
-                                    <li class="friend-link-item"><a href="https://www.seebug.org/" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><span class="friend-icon"></span><span>Seebug</span></a></li>
-                                    <li class="friend-link-item"><a href="https://www.ctfhub.com/" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><span class="friend-icon"></span><span>CTFHub</span></a></li>
-                                    <li class="friend-link-item"><a href="https://blog.csdn.net/2401_86572133" target="_blank" class="text-light text-decoration-none d-flex align-items-center"><img src="assets/H4J1M1.jpg" alt="H4J1M1" width="36" height="36" class="rounded-circle friend-avatar"><span>H4J1M1</span></a></li>
+                                <!-- 友链数据在 data/friends.json，改那一个文件即可，不要写死在这里 -->
+                                <ul class="list-unstyled friend-links" id="friend-links">
+                                    <li class="text-muted small py-1">加载中...</li>
                                 </ul>
                             </div>
                         </div>
@@ -576,6 +573,7 @@
     <!-- Live2D CDN -->
     <!-- 侧边栏交互 JavaScript -->
     <script src="js/sidebar.js"></script>
+    <script src="js/friends.js" defer></script>
     <!-- Core theme JS -->
     <script src="js/scripts.js"></script>
     <script>
