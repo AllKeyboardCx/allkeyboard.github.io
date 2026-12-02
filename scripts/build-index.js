@@ -74,37 +74,96 @@ function walkFiles(dir, maxDepth, matcher, out, depth) {
     return out;
 }
 
-/* 找 ![[x.png]] 的真实位置：md 目录 → 它的资源目录 → 专栏根 → 它的资源目录 → 往下 2 层同名兜底 */
+function isFile(p) {
+    try {
+        return fs.statSync(p).isFile();
+    } catch (error) {
+        return false;
+    }
+}
+
+/* md 所在目录一路向上到 content/，最近的排前面 */
+function ancestorDirs(dirPath) {
+    const chain = [];
+    const stop = path.resolve(CONTENT_DIR);
+    let dir = path.resolve(dirPath);
+    while (dir.indexOf(stop) === 0) {
+        chain.push(dir);
+        if (dir === stop) break;
+        const parent = path.dirname(dir);
+        if (parent === dir) break;
+        dir = parent;
+    }
+    return chain;
+}
+
+/* content/ 下所有文件按文件名建索引：只有祖先目录都找不到时才用它兜底 */
+let contentFileIndexCache = null;
+function contentFileIndex() {
+    if (contentFileIndexCache) return contentFileIndexCache;
+    contentFileIndexCache = new Map();
+    walkFiles(CONTENT_DIR, 8, function () { return true; }, []).forEach(function (file) {
+        const base = path.basename(file);
+        if (!contentFileIndexCache.has(base)) contentFileIndexCache.set(base, []);
+        contentFileIndexCache.get(base).push(file);
+    });
+    return contentFileIndexCache;
+}
+
+/* 文件所在目录离 md 目录有几层，用来在同名文件里挑最近的 */
+function dirDistance(fromDir, file) {
+    return path.relative(fromDir, path.dirname(file)).split(path.sep).filter(Boolean).length;
+}
+
+/* 找图片 / 附件真实位置：md 目录 → 各级上层目录（含其中的 img、图片 等资源目录）→ content/ 内按文件名兜底 */
 function resolveAsset(ctx, filename) {
     const base = path.basename(filename);
+    const ancestors = (ctx.ancestors && ctx.ancestors.length) ? ctx.ancestors : [ctx.mdDir];
     const dirs = [];
     const push = function (dir) {
         if (dir && dirs.indexOf(dir) === -1) dirs.push(dir);
     };
-    push(ctx.mdDir);
-    findAssetDirs(ctx.mdDir).forEach(push);
-    push(ctx.seriesRoot);
-    if (ctx.seriesRoot) findAssetDirs(ctx.seriesRoot).forEach(push);
+    ancestors.forEach(function (dir) {
+        push(dir);
+        findAssetDirs(dir).forEach(push);
+    });
 
     for (let i = 0; i < dirs.length; i++) {
         const candidate = path.join(dirs[i], base);
-        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+        if (isFile(candidate)) return candidate;
     }
 
-    const hits = walkFiles(ctx.seriesRoot || ctx.mdDir, 2, function (name) { return name === base; }, []);
-    return hits.length ? hits[0] : null;
+    const hits = contentFileIndex().get(base) || [];
+    if (!hits.length) return null;
+
+    return hits.slice().sort(function (a, b) {
+        return dirDistance(ancestors[0], a) - dirDistance(ancestors[0], b);
+    })[0];
 }
 
 /* md 里已经写成相对路径的 ![..](图片/x.png) / [..](a.pdf) */
 function resolveRelative(ctx, rel) {
     const clean = rel.replace(/^\.\//, '');
-    const bases = [ctx.mdDir, ctx.seriesRoot].filter(Boolean);
+    const bases = (ctx.ancestors && ctx.ancestors.length) ? ctx.ancestors : [ctx.mdDir];
     for (let i = 0; i < bases.length; i++) {
         const candidate = path.join(bases[i], clean);
-        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return siteUrl(candidate);
+        if (isFile(candidate)) return siteUrl(candidate);
     }
     const hit = resolveAsset(ctx, path.basename(clean));
     return hit ? siteUrl(hit) : null;
+}
+
+/* 判断 md 里写的目标是否已经指向真实文件；返回 null 表示不用改，否则返回纠正后的站内路径 */
+function resolveLinkTarget(ctx, clean) {
+    const repoRel = clean.replace(/^(\.\.\/)+/, '');
+    if (isFile(path.join(REPO_DIR, repoRel))) return null;
+    if (clean.indexOf('../') !== 0 && isFile(path.join(ctx.mdDir, clean))) return null;
+    const hit = resolveAsset(ctx, path.basename(clean));
+    if (hit) return siteUrl(hit);
+
+    /* 老文章还在用仓库根目录的 pictures/，那里找到了就指过去 */
+    const legacy = path.join(REPO_DIR, 'pictures', path.basename(clean));
+    return isFile(legacy) ? siteUrl(legacy) : null;
 }
 
 function convertObsidianImages(content, ctx) {
@@ -132,15 +191,29 @@ function convertObsidianImages(content, ctx) {
         return '![' + base + '](<' + url + '>)';
     });
 
-    /* 2) 已经是相对路径的图片 / 附件，也纠正到站内绝对路径 */
-    out = out.replace(/(!?)\[([^\]]*)\]\(\s*<?([^)\s>]+)>?\s*\)/g, function (match, bang, text, target) {
+    /* 2) 已经是相对路径的图片 / 附件：只有指向的文件真不存在时才纠正（幂等，正确的路径不动） */
+    out = out.replace(/(!?)\[([^\]]*)\]\(\s*(?:<([^>]*)>|([^)\s]+))\s*\)/g, function (match, bang, text, angle, plain) {
+        const target = (angle !== undefined ? angle : plain).trim();
+        if (!target) return match;
         if (/^(https?:|\/|#|data:|mailto:|javascript:)/i.test(target)) return match;
-        if (target.indexOf('../') === 0) return match;
-        const url = resolveRelative(ctx, target);
+        const clean = target.replace(/^\.\//, '');
+        const url = resolveLinkTarget(ctx, clean);
         if (!url) return match;
-        const label = path.basename(target.replace(/^\.\//, ''));
+        const label = path.basename(clean);
         if (PDF_EXT.test(label)) return '[' + (text || label) + '](<' + url + '>)';
         return bang + '[' + (text || label) + '](<' + url + '>)';
+    });
+
+    /* 3) 直接写在 md 里的 <img src> / <a href> 照同样规则纠正（带引号、不带引号都认） */
+    out = out.replace(/(<(?:img|a)\b[^>]*?\b(?:src|href)\s*=\s*)("([^"]*)"|'([^']*)'|([^\s>]+))/gi, function (match, head, raw, dq, sq, bare) {
+        const target = (dq !== undefined ? dq : sq !== undefined ? sq : bare).trim();
+        if (!target) return match;
+        if (/^(https?:|\/|#|data:|mailto:|javascript:)/i.test(target)) return match;
+        const url = resolveLinkTarget(ctx, target.replace(/^\.\//, ''));
+        if (!url) return match;
+        if (dq !== undefined) return head + '"' + url + '"';
+        if (sq !== undefined) return head + "'" + url + "'";
+        return head + url;
     });
 
     return out;
@@ -292,7 +365,7 @@ function collectPosts(dirPath, seriesSlug) {
 
     for (const file of files) {
         const filePath = path.join(dirPath, file);
-        const ctx = { mdDir: dirPath, seriesRoot: dirPath };
+        const ctx = { mdDir: dirPath, ancestors: ancestorDirs(dirPath) };
         const content = processMarkdownFile(filePath, ctx);
         const meta = parseMetadata(content);
 

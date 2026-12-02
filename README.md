@@ -408,6 +408,34 @@ content/binary/xctf/
 | `pages/article.html` | 531–533 行 | 文章页读各分类索引，用来找当前文章 |
 | `pages/search.html` | 140–142 行 | 搜索页读各分类索引 |
 
+## 文章里的图片怎么放
+
+图**放进文章所在专栏的目录里**就行，文件夹名字随便（`img/`、`图片/`、`assets/` 都认，脚本只看里面有没有图，不看名字）：
+
+```
+content/binary/question ctf 2026/
+├── img/                     ← 图片丢这里
+│   └── Pasted image xxx.png
+└── pwn/
+    └── Floating-Star.md     ← 文章在这里，引用时只写文件名
+```
+
+md 里两种写法都行，**不用写路径**：
+
+```md
+![[Pasted image 20261130141236.png]]
+![](Pasted image 20261130141236.png)
+```
+
+push 之后 `Build Index` 那个 Action 会自动把链接改写成真实路径（`../content/binary/question ctf 2026/img/…`）并提交，你不用手动改。
+
+几点：
+
+- 脚本只在 `content/` 里真有同名文件时才改写；真丢了的图保持原样、页面显示裂图，不会被瞎猜成别的图。
+- 老文章写在根目录 `pictures/` 的图照旧有效，不用动。
+- 同名文件优先看文章本专栏的目录，再按目录距离取最近的。
+- 想确认有没有漏，本地跑 `node scripts/build-index.js`，它会打印 `Converted assets in: …`。
+
 ## 不要手改的文件
 
 | 文件 | 为什么 |

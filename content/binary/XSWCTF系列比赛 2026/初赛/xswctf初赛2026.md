@@ -68,25 +68,25 @@ p.interactive()
 
 # F1 player
 
-![](Snipaste_2026-11-13_23-01-45.png)
+![Snipaste_2026-11-13_23-01-45.png](<../pictures/Snipaste_2026-11-13_23-01-45.png>)
 
 ## 先分析一下main函数
 
 第一个是用于输入姓名的，主函数在mainFunc中
 
-![](Snipaste_2026-11-13_23-03-20.png)
+![Snipaste_2026-11-13_23-03-20.png](<../pictures/Snipaste_2026-11-13_23-03-20.png>)
 
 可以发现，选项5中的read函数存在栈溢出：
 
-![](Snipaste_2026-11-13_23-04-32.png)
+![Snipaste_2026-11-13_23-04-32.png](<../pictures/Snipaste_2026-11-13_23-04-32.png>)
 
 这里的v0是xmmword_404080 / 100 后的结果，所以我们让这个变量足够大就能栈溢出了，先看看修改这个变量的逻辑在哪儿
 
-![](Snipaste_2026-11-13_23-06-47.png)
+![Snipaste_2026-11-13_23-06-47.png](<../pictures/Snipaste_2026-11-13_23-06-47.png>)
 
 可以发现，修改这个变量主要是在这几个函数中：
 
-![](Snipaste_2026-11-13_23-11-15.png)
+![Snipaste_2026-11-13_23-11-15.png](<../pictures/Snipaste_2026-11-13_23-11-15.png>)
 
 结合这个函数，能知道xmmword_404080这个数字各个位的定义，这大概是个结构体，根据打印的字符串恢复结构体，先按 shift + f1打开Local Types窗口，然后Insert输入结构体定义：
 
@@ -99,31 +99,31 @@ struct Driver {
 };
 ```
 
-![](Snipaste_2026-11-13_23-15-54.png)
+![Snipaste_2026-11-13_23-15-54.png](<../pictures/Snipaste_2026-11-13_23-15-54.png>)
 
 然后按Y修改数据类型
 
-![](Snipaste_2026-11-13_23-18-07.png)
+![Snipaste_2026-11-13_23-18-07.png](<../pictures/Snipaste_2026-11-13_23-18-07.png>)
 
-![](Snipaste_2026-11-13_23-19-37.png)
+![Snipaste_2026-11-13_23-19-37.png](<../pictures/Snipaste_2026-11-13_23-19-37.png>)
 
 可以看到初始状态，同时可以确定修改这个结构体的几个地方：
 
-![](Snipaste_2026-11-13_23-20-38.png)
+![Snipaste_2026-11-13_23-20-38.png](<../pictures/Snipaste_2026-11-13_23-20-38.png>)
 
 同时通过运行程序，逐步搞清楚了每个函数的用处。所以我们现在需要train来获得skill和speed，接着再去race就能得大量的pts，同时每休息一次能获得三次训练的能量或者一次比赛的能量，所以我们大量的进行训练和比赛能得到大量的pts，最后用pts买大量的car parts，升我们的状态，最后再调用telemetry来快速升级状态
 
-![](Snipaste_2026-11-13_23-51-51.png)
+![Snipaste_2026-11-13_23-51-51.png](<../pictures/Snipaste_2026-11-13_23-51-51.png>)
 
 也就是我们在调试过程中发现，消耗的points越多，后来可写的字节数越大，所以我们尽可能多的进行购买，最后就能达到我们需要的一个栈溢出的长度，
 
-![](Snipaste_2026-11-13_23-54-23.png)
+![Snipaste_2026-11-13_23-54-23.png](<../pictures/Snipaste_2026-11-13_23-54-23.png>)
 
-![](Snipaste_2026-11-13_23-56-49.png)
+![Snipaste_2026-11-13_23-56-49.png](<../pictures/Snipaste_2026-11-13_23-56-49.png>)
 
 经过多次对值的调试，可以发现当qty为1000时能写入86字节长度的数据，此外，f12 查找字符串能看到binsh字符串，还有system函数，推测程序内部应该有调用system('/bin/sh')部分的代码，xrefs找到了这个代码，直接栈溢出修改rip为这个即可
 
-![](Snipaste_2026-11-13_23-58-41.png)
+![Snipaste_2026-11-13_23-58-41.png](<../pictures/Snipaste_2026-11-13_23-58-41.png>)
 
 ## exp
 
@@ -204,11 +204,11 @@ p.interactive()
 
 ## 先看一下反汇编后的代码逻辑
 
-![](Snipaste_2026-11-14_10-12-31.png)
+![Snipaste_2026-11-14_10-12-31.png](<../pictures/Snipaste_2026-11-14_10-12-31.png>)
 
 可以看到题目给0x500000的位置给了RWX的权限，后来的输入部分也是输入到这个bss上的code_buffer
 
-![](Snipaste_2026-11-14_10-13-20.png)
+![Snipaste_2026-11-14_10-13-20.png](<../pictures/Snipaste_2026-11-14_10-13-20.png>)
 
 所以我们直接输入shellcode，程序绝对能执行，并且程序会将flag读取到rbp-0x120的位置，结合程序一开始的汇编代码：
 
@@ -223,9 +223,9 @@ jmp  $
 """)
 ```
 
-![](Snipaste_2026-11-14_10-33-04.png)
+![Snipaste_2026-11-14_10-33-04.png](<../pictures/Snipaste_2026-11-14_10-33-04.png>)
 
-![](Snipaste_2026-11-14_10-33-31.png)
+![Snipaste_2026-11-14_10-33-31.png](<../pictures/Snipaste_2026-11-14_10-33-31.png>)
 
 可以看到这个write函数也是被沙箱给禁了的，并且install_filter函数将所有syscall都给禁止了，所以无法用任何常规的shellcode来打印出flag或者其他操作。
 
@@ -253,7 +253,7 @@ select能同时监视多个文件描述符，如果r非空，说明socket有数�
 
 `XSWCTF{m@yB3_DouB4o_iS_Sm4Rt3R_ThAn_c0D3X!_449d5e3dfea4}`
 
-![](Snipaste_2026-11-14_10-11-24.png)
+![Snipaste_2026-11-14_10-11-24.png](<../pictures/Snipaste_2026-11-14_10-11-24.png>)
 
 ## exp
 
@@ -319,36 +319,36 @@ print(flag)
 
 ## 先看一些基本信息：
 
-![](Snipaste_2026-11-14_12-14-13.png)
+![Snipaste_2026-11-14_12-14-13.png](<../pictures/Snipaste_2026-11-14_12-14-13.png>)
 
-![](Snipaste_2026-11-14_13-54-47.png)
+![Snipaste_2026-11-14_13-54-47.png](<../pictures/Snipaste_2026-11-14_13-54-47.png>)
 
-![](Snipaste_2026-11-14_13-56-21.png)
+![Snipaste_2026-11-14_13-56-21.png](<../pictures/Snipaste_2026-11-14_13-56-21.png>)
 
 从DIE信息熵可以判断，程序并没有加壳
 
 尝试运行一下：可以确定是一个flag的校验器
 
-![](Snipaste_2026-11-14_12-20-51.png)
+![Snipaste_2026-11-14_12-20-51.png](<../pictures/Snipaste_2026-11-14_12-20-51.png>)
 
 用readelf读一下程序节头信息：
-![](Snipaste_2026-11-14_12-22-03.png)
+![Snipaste_2026-11-14_12-22-03.png](<../pictures/Snipaste_2026-11-14_12-22-03.png>)
 
 可以发现.gosymtab之类的节头名，结合题目名，和DIE，可以推断这是一个用go语言写的elf文件
 
-![](Snipaste_2026-11-14_12-28-35.png)
+![Snipaste_2026-11-14_12-28-35.png](<../pictures/Snipaste_2026-11-14_12-28-35.png>)
 
 用go来检测一下做最后的定论，确实是go语言写的。go语言会调用runtime.main然后最后调用main.main函数，先f12搜索看看能不能找到对应的程序输出Enter或者Wrong的位置，发现一个都搜不到，可能被加密了或者IDA没反汇编出来
 
-![](Snipaste_2026-11-14_13-23-35.png)
+![Snipaste_2026-11-14_13-23-35.png](<../pictures/Snipaste_2026-11-14_13-23-35.png>)
 
 恢复符号的方法一个都用不了，并且符号表已经被抹除了。
-![](Snipaste_2026-11-14_14-08-59.png)
+![Snipaste_2026-11-14_14-08-59.png](<../pictures/Snipaste_2026-11-14_14-08-59.png>)
 
 在data节找到了很多常量，还有一些类似结构体的数据结构，并且这些量都是指向0x49b2c0的，xrefs跳转到了0x49b2c0
 下断点到0x49B2C0动态调试一下
 
-![](Snipaste_2026-11-14_14-23-34.png)
+![Snipaste_2026-11-14_14-23-34.png](<../pictures/Snipaste_2026-11-14_14-23-34.png>)
 
 结合之前运行程序的结果，大概推断这里就是判断flag对不对后的两个大分支，并且根据 edi=1，大概率是输出函数，
 根据这个反汇编的逻辑，输入函数大概率是jz上面的，所以下断点到049B46C，看一下内存。
@@ -1250,20 +1250,20 @@ AI：https://chat.deepseek.com/share/aj7ecii21ik8a15abj
 
 ## 先阅读ino程序代码
 
-![](Snipaste_2026-11-14_11-36-40.png)
+![Snipaste_2026-11-14_11-36-40.png](<../pictures/Snipaste_2026-11-14_11-36-40.png>)
 
 程序这里建立了一个引脚映射表
 
-![](Snipaste_2026-11-14_11-38-29.png)
+![Snipaste_2026-11-14_11-38-29.png](<../pictures/Snipaste_2026-11-14_11-38-29.png>)
 
 初始化程序这里设置引脚是用于输出的，此外，将其初始状态设置为低电平，就是全部熄灭
 
-![](Snipaste_2026-11-14_11-39-40.png)
+![Snipaste_2026-11-14_11-39-40.png](<../pictures/Snipaste_2026-11-14_11-39-40.png>)
 
 这里是核心代码，会遍历密码本，然后从低位到高位一位位拆开密码值，同时如果该位为0就输出低电平，否则为高电平。最后又全部还原为低电平。这道题根据现有信息，只有密码本有蹊跷
 
 尝试按照题目逻辑来进行一个点灯操作。这里需要注意的是，结合题目给的开发板图
-![](circuit.png)
+![circuit.png](<../pictures/circuit.png>)
 
 LED7在最高位，结合开发板A0到A5和2,3的位置可以确认各个灯的位置，然后按照每个引脚对应的灯的位置进行二进制重排，最后输出chr字符组合起来后就能得到flag了。
 

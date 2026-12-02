@@ -13,21 +13,21 @@
 
 # 基础信息
 
-![Pasted image 20261129164415.png](<../pictures/Pasted image 20261129164415.png>)
+![Pasted image 20261129164415.png](<../content/binary/question ctf 2026/img/Pasted image 20261129164415.png>)
 
 - 64位，动态链接，只开了NX和Partial RELRO
 
 # IDA逆向
 
-![Pasted image 20261129164555.png](<../pictures/Pasted image 20261129164555.png>)
+![Pasted image 20261129164555.png](<../content/binary/question ctf 2026/img/Pasted image 20261129164555.png>)
 
 是一个简单的存储+加密程序，这是一个store函数，全部都用的是 系统调用，感觉在强烈提示我们用 SROP 或者 系统调用
 
 store函数先是读取长度，然后调用read syscall，写入数据到 vault上，
 
-![Pasted image 20261129164741.png](<../pictures/Pasted image 20261129164741.png>)
+![Pasted image 20261129164741.png](<../content/binary/question ctf 2026/img/Pasted image 20261129164741.png>)
 
-![Pasted image 20261129164750.png](<../pictures/Pasted image 20261129164750.png>)
+![Pasted image 20261129164750.png](<../content/binary/question ctf 2026/img/Pasted image 20261129164750.png>)
 
 encrypt函数会读取输入长度，再对 v1 写入数据，v1在栈上，但是我们这里是读取的uint16，并且不能大于0x40，乍一看并不能栈溢出
 
@@ -39,15 +39,15 @@ encrypt函数会读取输入长度，再对 v1 写入数据，v1在栈上，但�
 
 先看看有没有适合SROP的gadgets
 
-![Pasted image 20261129165032.png](<../pictures/Pasted image 20261129165032.png>)
+![Pasted image 20261129165032.png](<../content/binary/question ctf 2026/img/Pasted image 20261129165032.png>)
 
 - 有syscall
 
-![Pasted image 20261129165128.png](<../pictures/Pasted image 20261129165128.png>)
+![Pasted image 20261129165128.png](<../content/binary/question ctf 2026/img/Pasted image 20261129165128.png>)
 
 暂时没发现能修改 rax 的gadgets
 
-![Pasted image 20261129165221.png](<../pictures/Pasted image 20261129165221.png>)
+![Pasted image 20261129165221.png](<../content/binary/question ctf 2026/img/Pasted image 20261129165221.png>)
 
 没有sh
 
@@ -58,7 +58,7 @@ encrypt函数会读取输入长度，再对 v1 写入数据，v1在栈上，但�
 0x00000000004011ed : mov eax, dword ptr [rbp - 4] ; leave ; ret
 0x000000000040112d : syscall
 ```
-![Pasted image 20261129165950.png](<../pictures/Pasted image 20261129165950.png>)
+![Pasted image 20261129165950.png](<../content/binary/question ctf 2026/img/Pasted image 20261129165950.png>)
 
 备注：其实这里默认 ROPgadgets是不会扫描到ret的，因为它一碰到syscall就会直接返回
 要想确实想确认有没有，一个方法是IDA，另一个则是利用 pwntools：
@@ -130,11 +130,11 @@ vault_data = flat({
 
 最后就能成功getshell！
 
-![Pasted image 20261129191641.png](<../pictures/Pasted image 20261129191641.png>)
+![Pasted image 20261129191641.png](<../content/binary/question ctf 2026/img/Pasted image 20261129191641.png>)
 
 远程靶机：
 
-![Pasted image 20261129191758.png](<../pictures/Pasted image 20261129191758.png>)
+![Pasted image 20261129191758.png](<../content/binary/question ctf 2026/img/Pasted image 20261129191758.png>)
 
 > [!WARNING]
 > 这里需要注意的是，打远程最终getshell后，flag并不在程序目录下，
