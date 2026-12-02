@@ -2,7 +2,7 @@
   {
     "title": "便笺",
     "filename": "XSWCTF系列比赛 2026/初赛/pwn/便笺",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛/pwn",
@@ -11,7 +11,7 @@
   {
     "title": "！？臂臂？！",
     "filename": "XSWCTF系列比赛 2026/初赛/pwn/！？臂臂？！",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛/pwn",
@@ -20,7 +20,7 @@
   {
     "title": "xswctf初赛2026",
     "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛",
@@ -29,7 +29,7 @@
   {
     "title": "crypto",
     "filename": "question ctf 2026/crypto",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026",
@@ -38,16 +38,25 @@
   {
     "title": "pwn",
     "filename": "question ctf 2026/pwn",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026",
     "seriesTitle": "question ctf 2026"
   },
   {
+    "title": "Floating-Star",
+    "filename": "question ctf 2026/pwn/Floating-Star",
+    "date": "2026-12-02",
+    "tags": [],
+    "summary": "",
+    "series": "question ctf 2026/pwn",
+    "seriesTitle": "pwn"
+  },
+  {
     "title": "SecureVault",
     "filename": "question ctf 2026/pwn/SecureVault",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026/pwn",
@@ -56,7 +65,7 @@
   {
     "title": "snake",
     "filename": "question ctf 2026/pwn/snake",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026/pwn",

@@ -46,13 +46,13 @@
 
 # 程序基本信息
 
-![[Pasted image 20261130141236.png]]
+![Pasted image 20261130141236.png](<../pictures/Pasted image 20261130141236.png>)
 
 - 64位，动态链接，Partial RELRO，开了canary和NX，符号没被剥离
 
 # IDA逆向
 
-![[Pasted image 20261130141809.png]]
+![Pasted image 20261130141809.png](<../pictures/Pasted image 20261130141809.png>)
 
 符号还是被剥离了，我们来分析一下程序大概的逻辑
 
@@ -211,7 +211,7 @@ LABEL_10:
 
 - 可以发现这是一个进行seccomp沙箱创建的函数，用 `seccomp-tools` 检测一下哪些系统调用被阻止了
 
-![[Pasted image 20261130144735.png]]
+![Pasted image 20261130144735.png](<../pictures/Pasted image 20261130144735.png>)
 
 - 还行吧，被拦截的并不多，并且write(2,....,....)是可以用的，但是总感觉大概 execve 也是被杀的
 ## 逻辑
@@ -285,7 +285,7 @@ p.send(b'%8$p')
 print(p.recv())
 ```
 
-![[Pasted image 20261130150556.png]]
+![Pasted image 20261130150556.png](<../pictures/Pasted image 20261130150556.png>)
 
 经过gdb，调试，能得到canary的偏移为 ： `8`，
 可恶啊，明明偏移10就能拿到 libc 的地址了，可惜我们最多只能输入四个字节，`%10$p` 已经是五字节了
@@ -320,7 +320,7 @@ p.sendline(payload)
 p.interactive()
 ```
 
-![[Pasted image 20261130153429.png]]
+![Pasted image 20261130153429.png](<../pictures/Pasted image 20261130153429.png>)
 
 - 果然，被沙箱给杀死了
 
@@ -334,9 +334,9 @@ p.interactive()
 
 先看看有没有可用的gadgets
 
-![[Pasted image 20261130160404.png]]
+![Pasted image 20261130160404.png](<../pictures/Pasted image 20261130160404.png>)
 
-![[Pasted image 20261130160525.png]]
+![Pasted image 20261130160525.png](<../pictures/Pasted image 20261130160525.png>)
 
 ```
 0x0000000000403e94 : mov ebx, dword ptr [rbp - 8] ; leave ; ret
@@ -348,11 +348,11 @@ p.interactive()
 
 ### 栈迁移
 
-![[Pasted image 20261130161955.png]]
+![Pasted image 20261130161955.png](<../pictures/Pasted image 20261130161955.png>)
 
 使用 `0x406200` 作为我们的栈地址，因为需要足够的空间给程序进行开拓，如果太靠近bss的下界的话，很容易跑到只有r--p的段上，导致程序崩溃，然后调用read
 
-![[Pasted image 20261130162332.png]]
+![Pasted image 20261130162332.png](<../pictures/Pasted image 20261130162332.png>)
 
 ```python
 target_bss=0x406200
@@ -363,7 +363,7 @@ p.sendline(stack_migrate)
 p.send(stack_migrate.ljust(0x90,b'\x00'))
 ```
 
-![[Pasted image 20261130162713.png]]
+![Pasted image 20261130162713.png](<../pictures/Pasted image 20261130162713.png>)
 
 - 栈迁移成功
 
@@ -480,17 +480,17 @@ write -> syscall
 
 由于 ROPgadgets 找到 syscall 后 就不会往下接着找了，导致我们不知道syscall后面是什么，最后调试下来发现后面是jmp，直接破坏了我们的ROP链，
 
-![[Pasted image 20261201201419.png]]
+![Pasted image 20261201201419.png](<../pictures/Pasted image 20261201201419.png>)
 
 所以得用objdump进行查找：
 
-![[Pasted image 20261201202023.png]]
+![Pasted image 20261201202023.png](<../pictures/Pasted image 20261201202023.png>)
 
-![[Pasted image 20261201202035.png]]
+![Pasted image 20261201202035.png](<../pictures/Pasted image 20261201202035.png>)
 
 找到任意相邻的 `syscall; ret;` 后就对地址范围进行命令验证：
 
-![[Pasted image 20261201202055.png]]
+![Pasted image 20261201202055.png](<../pictures/Pasted image 20261201202055.png>)
 
 发现确实是符合我们的要求，所以就用这个syscall
 
@@ -508,11 +508,11 @@ syscall
 
 - 所以就得想办法找到一个能一次性设置两个寄存器的gadgets，使用ROPgadgets >> file 保存为文件后，用 grep 进行查找：
 
-![[Pasted image 20261201201213.png]]
+![Pasted image 20261201201213.png](<../pictures/Pasted image 20261201201213.png>)
 
 - 这里就看有两个或以上高亮存在的命令就行了，这样我们就找到了能一次性设置两个参数并且结尾还是 ret 的 gadgets
 
-![[Pasted image 20261201201228.png]]
+![Pasted image 20261201201228.png](<../pictures/Pasted image 20261201201228.png>)
 
 # 系统调用完成ORW
 
@@ -545,9 +545,9 @@ p.send(pay)
 - 我们在target_bss5 - 0x30 上进行输入，是因为 前面的 leave_ret，会把rsp迁移到 target_bss5上，后来执行我们的read系统调用有一堆gadgets，最后rsp会落在target_bss5 - 某个值的区域上，我们正好把ORW ROP 写在这个上面，就能进而调用我们的ORW
 - 由于这个值不好估算，也很麻烦，我们直接在ORW上用很多个 ret ，这样我们进行一个大概值的估计，最终只要能落在 这 10 个 ret的任一位置，都能成功执行 ORW
 
-![[Pasted image 20261201204329.png]]
+![Pasted image 20261201204329.png](<../pictures/Pasted image 20261201204329.png>)
 
-![[Pasted image 20261201204531.png]]
+![Pasted image 20261201204531.png](<../pictures/Pasted image 20261201204531.png>)
 
 - 可以看到，完美执行
 
@@ -659,4 +659,4 @@ p.send(pay)
 p.interactive()
 ```
 
-![[Pasted image 20261201204652.png]]
+![Pasted image 20261201204652.png](<../pictures/Pasted image 20261201204652.png>)

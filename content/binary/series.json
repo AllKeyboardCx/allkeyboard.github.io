@@ -103,7 +103,7 @@
     "summary": "",
     "cover": "",
     "count": 3,
-    "updated": "2026-11-29",
+    "updated": "2026-12-02",
     "articles": [],
     "children": [
       {
@@ -112,12 +112,12 @@
         "summary": "",
         "cover": "",
         "count": 3,
-        "updated": "2026-11-29",
+        "updated": "2026-12-02",
         "articles": [
           {
             "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
             "title": "xswctf初赛2026",
-            "date": "2026-11-29",
+            "date": "2026-12-02",
             "tags": [],
             "summary": ""
           }
@@ -129,19 +129,19 @@
             "summary": "",
             "cover": "",
             "count": 2,
-            "updated": "2026-11-29",
+            "updated": "2026-12-02",
             "articles": [
               {
                 "filename": "XSWCTF系列比赛 2026/初赛/pwn/便笺",
                 "title": "便笺",
-                "date": "2026-11-29",
+                "date": "2026-12-02",
                 "tags": [],
                 "summary": ""
               },
               {
                 "filename": "XSWCTF系列比赛 2026/初赛/pwn/！？臂臂？！",
                 "title": "！？臂臂？！",
-                "date": "2026-11-29",
+                "date": "2026-12-02",
                 "tags": [],
                 "summary": ""
               }
@@ -157,20 +157,20 @@
     "title": "question ctf 2026",
     "summary": "",
     "cover": "",
-    "count": 4,
-    "updated": "2026-11-29",
+    "count": 5,
+    "updated": "2026-12-02",
     "articles": [
       {
         "filename": "question ctf 2026/crypto",
         "title": "crypto",
-        "date": "2026-11-29",
+        "date": "2026-12-02",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "question ctf 2026/pwn",
         "title": "pwn",
-        "date": "2026-11-29",
+        "date": "2026-12-02",
         "tags": [],
         "summary": ""
       }
@@ -181,20 +181,27 @@
         "title": "pwn",
         "summary": "",
         "cover": "",
-        "count": 2,
-        "updated": "2026-11-29",
+        "count": 3,
+        "updated": "2026-12-02",
         "articles": [
+          {
+            "filename": "question ctf 2026/pwn/Floating-Star",
+            "title": "Floating-Star",
+            "date": "2026-12-02",
+            "tags": [],
+            "summary": ""
+          },
           {
             "filename": "question ctf 2026/pwn/SecureVault",
             "title": "SecureVault",
-            "date": "2026-11-29",
+            "date": "2026-12-02",
             "tags": [],
             "summary": ""
           },
           {
             "filename": "question ctf 2026/pwn/snake",
             "title": "snake",
-            "date": "2026-11-29",
+            "date": "2026-12-02",
             "tags": [],
             "summary": ""
           }
