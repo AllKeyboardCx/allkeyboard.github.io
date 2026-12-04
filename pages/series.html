@@ -112,6 +112,7 @@
         </footer>
     </div>
     <script src="../js/sidebar.js"></script>
+    <script src="../js/views.js"></script>
     <script>
         const SUPABASE_URL = 'https://dgwuzhngmrksrtdrmjvm.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_fMMt5IGPP8ub6Ys-QfRD4Q_OEse9xv1';
@@ -122,25 +123,10 @@
             'web-security': 'Web安全'
         };
 
-        async function getViews(paths) {
-            try {
-                const pathList = paths.map(p => encodeURIComponent(p)).join(',');
-                const response = await fetch(`${SUPABASE_URL}/rest/v1/views?path=in.(${pathList})`, {
-                    headers: {
-                        'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`
-                    }
-                });
-                const data = await response.json();
-                const viewsMap = {};
-                data.forEach(item => {
-                    viewsMap[item.path] = item.count || 0;
-                });
-                return viewsMap;
-            } catch (error) {
-                console.error('获取阅读量失败:', error);
-                return {};
-            }
+        /* 阅读量统一走 js/views.js：一次拉全表 + 缓存，不再把整站路径拼进 URL */
+        async function getViews() {
+            if (!window.Views) return {};
+            return await Views.getMap();
         }
 
         function escapeHtml(text) {

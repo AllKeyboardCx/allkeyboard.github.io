@@ -573,6 +573,7 @@
     <!-- Live2D CDN -->
     <!-- 侧边栏交互 JavaScript -->
     <script src="js/sidebar.js"></script>
+    <script src="js/views.js"></script>
     <script src="js/friends.js" defer></script>
     <!-- Core theme JS -->
     <script src="js/scripts.js"></script>
@@ -952,16 +953,17 @@
                     ...webPosts.map(p => `web-security/${p.filename}`)
                 ];
 
-                const pathList = paths.map(p => encodeURIComponent(p)).join(',');
-                const response = await fetch(`${SUPABASE_URL}/rest/v1/views?path=in.(${pathList})`, {
-                    headers: {
-                        'apikey': SUPABASE_KEY,
-                        'Authorization': `Bearer ${SUPABASE_KEY}`
-                    }
-                });
-                const viewsData = await response.json();
-                const totalViews = viewsData.reduce((sum, item) => sum + (item.count || 0), 0);
-                document.getElementById('home-stat-views').textContent = totalViews.toLocaleString();
+                /* 阅读量：一次拉全表（js/views.js），按当前文章路径求和；取不到就显示 — 而不是假的 0 */
+                const viewsMap = window.Views ? await Views.getMap() : {};
+                const totalViews = paths.reduce((sum, p) => sum + (viewsMap[p] || 0), 0);
+                const viewsBox = document.getElementById('home-stat-views');
+                if (window.Views && Views.lastError()) {
+                    viewsBox.textContent = '—';
+                    viewsBox.title = '阅读量暂时取不到：' + Views.lastError();
+                } else {
+                    viewsBox.textContent = totalViews.toLocaleString();
+                    viewsBox.title = '全站累计阅读 ' + totalViews + ' 次';
+                }
             } catch (error) {
                 console.error('加载统计数据失败:', error);
             }
