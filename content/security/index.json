@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "title": "查找易受攻击的API",
+    "filename": "API攻防 Web API 安全指南/Juice Shop靶场/查找易受攻击的API",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "API攻防 Web API 安全指南/Juice Shop靶场",
+    "seriesTitle": "Juice Shop靶场"
+  },
+  {
+    "title": "为黑盒测试执行主动侦察",
+    "filename": "API攻防 Web API 安全指南/crAPI靶场/为黑盒测试执行主动侦察",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "API攻防 Web API 安全指南/crAPI靶场",
+    "seriesTitle": "crAPI靶场"
+  },
+  {
+    "title": "my",
+    "filename": "EDUSRC/my",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "EDUSRC",
+    "seriesTitle": "EDUSRC"
+  }
+]

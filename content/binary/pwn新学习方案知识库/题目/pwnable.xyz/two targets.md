@@ -1,16 +1,16 @@
 
 
-![[Pasted image 20261104095404.png]]
+![Pasted image 20261104095404.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261104095404.png>)
 
-![[Pasted image 20261104095423.png]]
+![Pasted image 20261104095423.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261104095423.png>)
 
 程序只开了canary，一开始想到的是泄露canary然后栈溢出，可是通过程序源码发现似乎不太现实
 
-![[Pasted image 20261104095459.png]]
+![Pasted image 20261104095459.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261104095459.png>)
 
 但是程序有后门函数，具体看看这个能进入后门函数的判断逻辑：
 
-![[Pasted image 20261104095522.png]]
+![Pasted image 20261104095522.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261104095522.png>)
 
 可以发现是一串二进制操作的移位校验
 

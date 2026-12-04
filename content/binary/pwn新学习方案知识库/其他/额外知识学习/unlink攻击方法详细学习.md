@@ -322,29 +322,29 @@ p.interactive()
 - 先申请三个堆，第一个用于存储fake_chunk，第二个用于删除触发unlink，第三个用于防止堆块合并
 - 然后就是伪造chunk，因为题目没开PIE，所以直接引用存储chunk的数组itemlist，然后利用fd和bk的特性，使得
 
-![[Pasted image 20260828195325.png]]
+![Pasted image 20260828195325.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828195325.png>)
 
-![[Pasted image 20260828195332.png]]
+![Pasted image 20260828195332.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828195332.png>)
 
-![[Pasted image 20260828195336.png]]
+![Pasted image 20260828195336.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828195336.png>)
 
-![[Pasted image 20260828214035.png]]
+![Pasted image 20260828214035.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828214035.png>)
 
 - 经过调试，可以发现需要先填充0x10的偏移才能正确覆盖到itemlist的首地址
 
 然后后续就是获取atoi的got了
 
-![[Pasted image 20260828215156.png]]
+![Pasted image 20260828215156.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828215156.png>)
 
 这里因为打印是从0x6020c8开始的，所以实际上要再加上p64(0)填充偏移才能让show函数正确打印出got值
 
-![[Pasted image 20260828215700.png]]
+![Pasted image 20260828215700.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828215700.png>)
 
-![[Pasted image 20260828215716.png]]
+![Pasted image 20260828215716.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828215716.png>)
 
 这里泄露的是atoi的地址，根据got寻址，可以发现里面存储的内容正是泄露出来的东西
 
-![[Pasted image 20260828215856.png]]
+![Pasted image 20260828215856.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828215856.png>)
 
 这里可以发现change是从0x6020c8开始写的，所以覆盖atoi got地址的时候可以不用加偏移
 

@@ -32,7 +32,7 @@ netdiscover 是一款基于 ARP 协议的**主动/被动网络地址侦察工具
 
 输入 `sudo netdiscover`  （这里需要注意的是，我们得用另一台内网的虚拟机才能扫描到我们当前运行的juice网站）
 
-![[Pasted image 20261129210609.png]]
+![Pasted image 20261129210609.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129210609.png>)
 
 - 此时已经探测到了我们的juice实验室
 
@@ -40,15 +40,15 @@ netdiscover 是一款基于 ARP 协议的**主动/被动网络地址侦察工具
 
 输入 `nmap <ip>`，可以侦查到目标机开放的端口
 
-![[Pasted image 20261129210814.png]]
+![Pasted image 20261129210814.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129210814.png>)
 
 输入 `nmap -sC -sV <ip>`  可以进行服务枚举，看跑的什么服务，什么版本，并顺带做一次基础的安全检查
 
-![[Pasted image 20261129211210.png]]
+![Pasted image 20261129211210.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129211210.png>)
 
 - 这里已经探测到我们的目标机子是 linux 服务器了，不过识别到我们这里的 3000 端口 可能是点对点服务，并且确定了网站的名字是 `OWASP Juice Shop`
 
-![[Pasted image 20261129211630.png]]
+![Pasted image 20261129211630.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129211630.png>)
 
 可以看到这里开发组还留了一个小彩蛋， X-Recruiting 字段这里放上了这个开发组的招聘信息
 
@@ -75,36 +75,36 @@ Nikto 是一款开源的 Web 服务器安全扫描器。它和你之前用的 Nm
 
 ---
 
-![[Pasted image 20261129212448.png]]
+![Pasted image 20261129212448.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129212448.png>)
 
 发现扫描着扫描着，扫描器突然崩了，并且网站也不能访问了
 
-![[Pasted image 20261129212529.png]]
+![Pasted image 20261129212529.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129212529.png>)
 
-![[Pasted image 20261129212521.png]]
+![Pasted image 20261129212521.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261129212521.png>)
 
 - 看一下运行这个网站的服务器这边，发现报了一大堆错误，看来网站被我们的扫描器给扫崩了，引发了拒绝服务攻击
 
 下面是浏览器网站的反应：
 
-![[Pasted image 20261130113424.png]]
+![Pasted image 20261130113424.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130113424.png>)
 
 ---
 ## 我们先来看看 nikto 扫描出来的信息：
 
-![[Pasted image 20261130112021.png]]
+![Pasted image 20261130112021.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130112021.png>)
 
 - 首先也是和用nmap扫的时候一样，扫出了 `x-recruiting` 头，还有，`access-control-allow-origin: *` 代表着跨域资源共享（CORS）配置为允许任意来源，这在安全测试中是一个值得留意的配置点
 
-![[Pasted image 20261130112225.png]]
+![Pasted image 20261130112225.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130112225.png>)
 
-![[Pasted image 20261130112241.png]]
+![Pasted image 20261130112241.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130112241.png>)
 
 - 此外，还探查到了/robots.txt，里面有一条 `Disallow: /ftp/` 规则，就是不让爬虫访问 /ftp/ 这个路径。既然不让访问，往往说明这里有敏感文件，并且 对其访问并返回了 200，代表可以访问
 - /.psql_history 是 PostgreSQL 数据库的历史命令记录文件。如果存在，可能泄露数据库操作历史
 - /public/，是一个公开目录，可能包含不该被直接访问的文件
 
-![[Pasted image 20261130112629.png]]
+![Pasted image 20261130112629.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130112629.png>)
 
 - Nikto提示缺少三个安全头，不过只是属于配置加固层面的问题，真实渗透中用来测试安全规范，一般问题都不是太大，我们不必太关注
 
@@ -137,23 +137,23 @@ Nikto 是一款开源的 Web 服务器安全扫描器。它和你之前用的 Nm
 
 ### 访问 /ftp/
 
-![[Pasted image 20261130114843.png]]
+![Pasted image 20261130114843.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130114843.png>)
 
-![[Pasted image 20261130114937.png]]
+![Pasted image 20261130114937.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130114937.png>)
 
-![[Pasted image 20261130115150.png]]
+![Pasted image 20261130115150.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130115150.png>)
 
 - 访问 /ftp/，发现了好多文件，有一个 legal.md ，打开后发现是机密文件，靶场自动判定我们访问了机密文件，又得一颗星！此外下面的 `Jump to related coding challenge` 是用于挑战如何修补这个漏洞的，由于我们现在主要是攻击，防御留到以后再说
 
 ### 访问 /public/
 
-![[Pasted image 20261130115323.png]]
+![Pasted image 20261130115323.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130115323.png>)
 
 - 就是我们的主界面
 
 ### 访问 /.psql_history
 
-![[Pasted image 20261130115454.png]]
+![Pasted image 20261130115454.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130115454.png>)
 
 - 我们的输入被修改了，估计是不让访问
 
@@ -161,7 +161,7 @@ Nikto 是一款开源的 Web 服务器安全扫描器。它和你之前用的 Nm
 
 - 第二次扫描又把靶场扫崩了！
 
-![[Pasted image 20261130115911.png]]
+![Pasted image 20261130115911.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130115911.png>)
 
 - 可以发现我们的 Nikto 在短短 83 秒内就发送了 6493 次请求，并且包含很多畸形参数，所以我们结束这里的扫描，至少我们得到了一些有用的信息
 
@@ -174,11 +174,11 @@ Nikto 是一款开源的 Web 服务器安全扫描器。它和你之前用的 Nm
 
 - 打开BurpSuite，配置好代理后，刷新 Juice Shop 网页
 
-![[Pasted image 20261130125128.png]]
+![Pasted image 20261130125128.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130125128.png>)
 
 此时并未找到 API，所以我们点击forward，一个个去看
 
-![[Pasted image 20261130125417.png]]
+![Pasted image 20261130125417.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130125417.png>)
 
 这里我们已经抓到了很多api（都是REST风格的API）：
 这里判断是否是api的依据是根据应答报文里的内容，如果都是json的话结合网址名称大概率就能推断出是api了
@@ -194,10 +194,10 @@ Nikto 是一款开源的 Web 服务器安全扫描器。它和你之前用的 Nm
 
 这里我们找到了这个靶场的第二个彩蛋：计分板，我们访问它就能得到我们当前对这个靶场的渗透情况
 
-![[Pasted image 20261130125915.png]]
+![Pasted image 20261130125915.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130125915.png>)
 
 - 通过这个json数据我们知道了这个网站存在隐藏的html，路径附加 `/score-board` 即可前往：
 
-![[Pasted image 20261130130017.png]]
+![Pasted image 20261130130017.png](<../content/security/API攻防 Web API 安全指南/img/Pasted image 20261130130017.png>)
 
 至此，我们完成了对该靶场的易受攻击的API的所有探测步骤

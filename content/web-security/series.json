@@ -1,32 +1,21 @@
 [
   {
-    "slug": "XSWCTF系列比赛 2026",
-    "title": "XSWCTF系列比赛 2026",
+    "slug": "web",
+    "title": "web",
     "summary": "",
     "cover": "",
     "count": 1,
-    "updated": "2026-12-02",
-    "articles": [],
-    "children": [
+    "updated": "2026-12-04",
+    "articles": [
       {
-        "slug": "XSWCTF系列比赛 2026/web",
-        "title": "web",
-        "summary": "",
-        "cover": "",
-        "count": 1,
-        "updated": "2026-12-02",
-        "articles": [
-          {
-            "filename": "XSWCTF系列比赛 2026/web/ssrfmeta",
-            "title": "ssrfmeta",
-            "date": "2026-12-02",
-            "tags": [],
-            "summary": ""
-          }
-        ],
-        "children": []
+        "filename": "web/ssrfmeta",
+        "title": "ssrfmeta",
+        "date": "2026-12-04",
+        "tags": [],
+        "summary": ""
       }
-    ]
+    ],
+    "children": []
   },
   {
     "slug": "xss-lab靶场",
@@ -34,138 +23,138 @@
     "summary": "",
     "cover": "",
     "count": 19,
-    "updated": "2026-12-02",
+    "updated": "2026-12-04",
     "articles": [
       {
         "filename": "xss-lab靶场/前言",
         "title": "前言",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第一关",
         "title": "第一关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第二关",
         "title": "第二关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第三关",
         "title": "第三关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第四关",
         "title": "第四关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第五关",
         "title": "第五关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第六关",
         "title": "第六关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第七关",
         "title": "第七关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第八关",
         "title": "第八关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第九关",
         "title": "第九关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十关",
         "title": "第十关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十一关",
         "title": "第十一关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十二关",
         "title": "第十二关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十三关",
         "title": "第十三关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十四关",
         "title": "第十四关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十五关",
         "title": "第十五关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十六关",
         "title": "第十六关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十七关",
         "title": "第十七关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       },
       {
         "filename": "xss-lab靶场/第十八关",
         "title": "第十八关",
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "tags": [],
         "summary": ""
       }

@@ -78,17 +78,17 @@ sudo docker run -d -p "127.0.0.1:5001:9999" -h "pwn" --name="pwn" pwn
 
 
 
-![[Pasted image 20261003202523.png]]
+![Pasted image 20261003202523.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202523.png>)
 
 
 这里可能是接收的太快或者因为其他原因并没有按照脚本去一位一位的加，导致dump出来时这么个情况
 
 
-![[Pasted image 20261003202534.png]]
+![Pasted image 20261003202534.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202534.png>)
 
 把这个东西拖入ida分析，发现应该是损害的，直接没法分析。这里就算是在脚本上加上sleep也不管用，当然也可能是脚本有些问题，不过下面的脚本在解决带输出字符串的demo是没有问题的
 
-![[Pasted image 20261003202548.png]]
+![Pasted image 20261003202548.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202548.png>)
 
 所以这里我们看一下带输出字符串的demo
 
@@ -96,12 +96,12 @@ sudo docker run -d -p "127.0.0.1:5001:9999" -h "pwn" --name="pwn" pwn
 
 假设我们不太清楚这个blind pwn是什么类型的，所以简单测试一下
 
-![[Pasted image 20261003202606.png]]
+![Pasted image 20261003202606.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202606.png>)
 
 可以看到就是无限使用的格式化字符串漏洞  
 然后我们找到偏移
 
-![[Pasted image 20261003202616.png]]
+![Pasted image 20261003202616.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202616.png>)
 
 可以看到偏移为6  
 然后我们就可以用%7$s去泄露我们在下一个地址处写入的地址储存的内容，就比如  
@@ -109,21 +109,21 @@ sl('%7$sdump'+p64(0x400000))
 这里dump是补齐8字节的  
 所以我们有了这个思路之后，就写出个循环，然后dump程序就行
 
-![[Pasted image 20261003202627.png]]
+![Pasted image 20261003202627.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202627.png>)
 
 可以看出来这里的地址是没有问题的  
 然后我们dump下来一个elf文件
 
 
-![[Pasted image 20261003202636.png]]
+![Pasted image 20261003202636.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202636.png>)
 
 之后直接拖入ida分析就可以
 
-![[Pasted image 20261003202645.png]]
+![Pasted image 20261003202645.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202645.png>)
 
 这里大致可以看出逻辑，直接就是字符串匹配，直接输入'F4atherw1t'即可
 
-![[Pasted image 20261003202657.png]]
+![Pasted image 20261003202657.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202657.png>)
 
 ## dump.py
 

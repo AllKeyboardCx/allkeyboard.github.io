@@ -20,12 +20,12 @@
 　　在确定偏移的过程中,需要小心一个问题  
 　　就是计算偏移的时候,存在一个问题就是,我们要保证偏移量足够,就一定要前面增加一个字节的垃圾数据
 
-![[Pasted image 20261003202342.png]]
+![Pasted image 20261003202342.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202342.png>)
 
 dump下来的程序是没法运行(没有SHT,dump下来的时候是通过EOF来进行判断结尾的,但是SHT的偏移是0x18dc但是程序运行的时候,是不会把这些数据载入到地址上的)
 　　丢进ida中,还是可以直接当成一个二进制文件进行分析的,而64位不可...后面会有64位的打开方法
 
-![[Pasted image 20261003202355.png]]
+![Pasted image 20261003202355.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202355.png>)
 
 第二种做法:--dyn.exp.py
 　　思路不变,但是不dump程序,用dynelf机制进行泄露system地址,getshell  
@@ -58,7 +58,7 @@ dump下来的程序是没法运行(没有SHT,dump下来的时候是通过EOF来�
 　　第一个问题,dump下来的文件ida是无法直接分析  
 　　载入的时候需要设置一下...
 
-![[Pasted image 20261003202416.png]]
+![Pasted image 20261003202416.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202416.png>)
 
 同时第二个问题需要注意的是  
 　　64位的格式化字符串,是无法避免出现\x00的情况的,scanf,printf都默认认为\x00是字符串结尾,所以这里我根据pwntools的源码,进行了修改,自创了一个函数,用来反序覆盖地址  
@@ -145,7 +145,7 @@ dump下来的程序是没法运行(没有SHT,dump下来的时候是通过EOF来�
 　　举个例子:  
 　　这里会发现一个问题,我们的puts_plt = 0x400635 在前面都是正确的,因为代码的确会执行到puts的函数的功能,但是我们在实际查看dump下来的文件的时候,我们会发现这个______
 
-![[Pasted image 20261003202431.png]]
+![Pasted image 20261003202431.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261003202431.png>)
 
 ______很巧的就是这个0x400635是在plt表的开头,然后puts正好是衔接着开头的,所以实际的plt的地址应该是后面那个,不信,可以改掉前面的635->640,是完全都可以运行的  
 **创新题-堆区利用offbyone-blindpwn**　　文件目录为offbyone  

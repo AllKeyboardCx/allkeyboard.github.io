@@ -21,7 +21,7 @@ file命令显示是64位的，动态链接，checksec显示保护全开
 
 # IDA反汇编
 
-![[Pasted image 20261125130704.png]]
+![Pasted image 20261125130704.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261125130704.png>)
 
 可以发现这个就是让我们篡改这个 &s\[1]+7 的位置，让它等于 0x0b000000b5
 

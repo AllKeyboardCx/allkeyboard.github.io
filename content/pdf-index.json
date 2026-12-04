@@ -7,7 +7,7 @@
     "category": "binary",
     "series": "XSWCTF系列比赛 2026/初赛",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 21158649
   },
   {
@@ -18,8 +18,19 @@
     "category": "binary",
     "series": "XSWCTF系列比赛 2026/初赛",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 15443036
+  },
+  {
+    "path": "content/binary/pwn新学习方案知识库/其他/自己的一些文档/php2shell事件复盘.pdf",
+    "url": "content/binary/pwn%E6%96%B0%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%A1%88%E7%9F%A5%E8%AF%86%E5%BA%93/%E5%85%B6%E4%BB%96/%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B8%80%E4%BA%9B%E6%96%87%E6%A1%A3/php2shell%E4%BA%8B%E4%BB%B6%E5%A4%8D%E7%9B%98.pdf",
+    "title": "php2shell事件复盘",
+    "file": "php2shell事件复盘.pdf",
+    "category": "binary",
+    "series": "pwn新学习方案知识库/其他/自己的一些文档",
+    "seriesTitle": "binary",
+    "date": "2026-12-04",
+    "size": 984445
   },
   {
     "path": "content/binary/question ctf 2026/qctf2026wp/cryptowp.pdf",
@@ -29,7 +40,7 @@
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 1539601
   },
   {
@@ -40,7 +51,7 @@
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 19885902
   },
   {
@@ -51,7 +62,7 @@
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 13368985
   },
   {
@@ -62,7 +73,7 @@
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 4237996
   },
   {
@@ -73,7 +84,7 @@
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
     "seriesTitle": "binary",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "size": 7274255
   }
 ]

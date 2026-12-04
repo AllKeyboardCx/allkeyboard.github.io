@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "slug": "API攻防 Web API 安全指南",
+    "title": "API攻防 Web API 安全指南",
+    "summary": "",
+    "cover": "",
+    "count": 2,
+    "updated": "2026-12-04",
+    "articles": [],
+    "children": [
+      {
+        "slug": "API攻防 Web API 安全指南/Juice Shop靶场",
+        "title": "Juice Shop靶场",
+        "summary": "",
+        "cover": "",
+        "count": 1,
+        "updated": "2026-12-04",
+        "articles": [
+          {
+            "filename": "API攻防 Web API 安全指南/Juice Shop靶场/查找易受攻击的API",
+            "title": "查找易受攻击的API",
+            "date": "2026-12-04",
+            "tags": [],
+            "summary": ""
+          }
+        ],
+        "children": []
+      },
+      {
+        "slug": "API攻防 Web API 安全指南/crAPI靶场",
+        "title": "crAPI靶场",
+        "summary": "",
+        "cover": "",
+        "count": 1,
+        "updated": "2026-12-04",
+        "articles": [
+          {
+            "filename": "API攻防 Web API 安全指南/crAPI靶场/为黑盒测试执行主动侦察",
+            "title": "为黑盒测试执行主动侦察",
+            "date": "2026-12-04",
+            "tags": [],
+            "summary": ""
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  {
+    "slug": "EDUSRC",
+    "title": "EDUSRC",
+    "summary": "",
+    "cover": "",
+    "count": 1,
+    "updated": "2026-12-04",
+    "articles": [
+      {
+        "filename": "EDUSRC/my",
+        "title": "my",
+        "date": "2026-12-04",
+        "tags": [],
+        "summary": ""
+      }
+    ],
+    "children": []
+  }
+]

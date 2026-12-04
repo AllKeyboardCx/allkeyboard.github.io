@@ -1,8 +1,17 @@
 [
   {
+    "title": "3x17",
+    "filename": "pwn新学习方案知识库/题目/pwnable.tw/3x17",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/题目/pwnable.tw",
+    "seriesTitle": "pwnable.tw"
+  },
+  {
     "title": "便笺",
     "filename": "XSWCTF系列比赛 2026/初赛/pwn/便笺",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛/pwn",
@@ -11,7 +20,7 @@
   {
     "title": "！？臂臂？！",
     "filename": "XSWCTF系列比赛 2026/初赛/pwn/！？臂臂？！",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛/pwn",
@@ -20,16 +29,493 @@
   {
     "title": "xswctf初赛2026",
     "filename": "XSWCTF系列比赛 2026/初赛/xswctf初赛2026",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "XSWCTF系列比赛 2026/初赛",
     "seriesTitle": "初赛"
   },
   {
+    "title": "网安证书",
+    "filename": "pwn新学习方案知识库/A计算机与网安相关证书了解/网安证书",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/A计算机与网安相关证书了解",
+    "seriesTitle": "A计算机与网安相关证书了解"
+  },
+  {
+    "title": "CVE-2018-1160 pwnable Netatalk",
+    "filename": "pwn新学习方案知识库/CVE研究/CVE/CVE-2018-1160 pwnable Netatalk",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/CVE研究/CVE",
+    "seriesTitle": "CVE"
+  },
+  {
+    "title": "CVE-2023-50965 (Linux服务)",
+    "filename": "pwn新学习方案知识库/CVE研究/CVE/CVE-2023-50965 (Linux服务)",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/CVE研究/CVE",
+    "seriesTitle": "CVE"
+  },
+  {
+    "title": "CVE-2025-60751 (GeographicLib)",
+    "filename": "pwn新学习方案知识库/CVE研究/CVE/CVE-2025-60751 (GeographicLib)",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/CVE研究/CVE",
+    "seriesTitle": "CVE"
+  },
+  {
+    "title": "CVE-2026-21248, CVE-2026-21244 Windows 11 25H2  - Heap Overflow",
+    "filename": "pwn新学习方案知识库/CVE研究/CVE/CVE-2026-21248, CVE-2026-21244 Windows 11 25H2  - Heap Overflow",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/CVE研究/CVE",
+    "seriesTitle": "CVE"
+  },
+  {
+    "title": "目录",
+    "filename": "pwn新学习方案知识库/CVE研究/目录",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/CVE研究",
+    "seriesTitle": "CVE研究"
+  },
+  {
+    "title": "blind pwn学习 2",
+    "filename": "pwn新学习方案知识库/blind pwn/blind pwn学习 2",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/blind pwn",
+    "seriesTitle": "blind pwn"
+  },
+  {
+    "title": "blind pwn学习1",
+    "filename": "pwn新学习方案知识库/blind pwn/blind pwn学习1",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/blind pwn",
+    "seriesTitle": "blind pwn"
+  },
+  {
+    "title": "C库函数（做题时发现不会的）",
+    "filename": "pwn新学习方案知识库/其他/C库函数/C库函数（做题时发现不会的）",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/C库函数",
+    "seriesTitle": "C库函数"
+  },
+  {
+    "title": "Pwn 方向职业发展路径规划",
+    "filename": "pwn新学习方案知识库/其他/Pwn 方向职业发展路径规划",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他",
+    "seriesTitle": "其他"
+  },
+  {
+    "title": "常见助记符",
+    "filename": "pwn新学习方案知识库/其他/asm学习/常见助记符",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/asm学习",
+    "seriesTitle": "asm学习"
+  },
+  {
+    "title": "汇编跳转指令",
+    "filename": "pwn新学习方案知识库/其他/asm学习/汇编跳转指令",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/asm学习",
+    "seriesTitle": "asm学习"
+  },
+  {
+    "title": "实用CTF Linux 命令",
+    "filename": "pwn新学习方案知识库/其他/实用CTF Linux 命令",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他",
+    "seriesTitle": "其他"
+  },
+  {
+    "title": "DynELF使用教程",
+    "filename": "pwn新学习方案知识库/其他/额外知识学习/DynELF使用教程",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/额外知识学习",
+    "seriesTitle": "额外知识学习"
+  },
+  {
+    "title": "pwntools模块学习",
+    "filename": "pwn新学习方案知识库/其他/额外知识学习/pwntools模块学习",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/额外知识学习",
+    "seriesTitle": "额外知识学习"
+  },
+  {
+    "title": "unlink攻击方法详细学习",
+    "filename": "pwn新学习方案知识库/其他/额外知识学习/unlink攻击方法详细学习",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/其他/额外知识学习",
+    "seriesTitle": "额外知识学习"
+  },
+  {
+    "title": "FastbinAttack日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/FastbinAttack/FastbinAttack日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/FastbinAttack",
+    "seriesTitle": "FastbinAttack"
+  },
+  {
+    "title": "UAF日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/UAF/UAF日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/UAF",
+    "seriesTitle": "UAF"
+  },
+  {
+    "title": "格式化字符串漏洞",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/fmt/格式化字符串漏洞",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/fmt",
+    "seriesTitle": "fmt"
+  },
+  {
+    "title": "堆任意地址写日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/任意地址写/堆任意地址写日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/任意地址写",
+    "seriesTitle": "任意地址写"
+  },
+  {
+    "title": "关于攻击原语",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/关于攻击原语",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives",
+    "seriesTitle": "攻击原语Primitives"
+  },
+  {
+    "title": "堆溢出日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/堆溢出/堆溢出日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/堆溢出",
+    "seriesTitle": "堆溢出"
+  },
+  {
+    "title": "栈溢出日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/栈溢出/栈溢出日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/栈溢出",
+    "seriesTitle": "栈溢出"
+  },
+  {
+    "title": "栈迁移日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/栈迁移/栈迁移日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/栈迁移",
+    "seriesTitle": "栈迁移"
+  },
+  {
+    "title": "竞态条件日常题目",
+    "filename": "pwn新学习方案知识库/攻击原语Primitives/竞态条件/竞态条件日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击原语Primitives/竞态条件",
+    "seriesTitle": "竞态条件"
+  },
+  {
+    "title": "GOT劫持日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/GOT劫持/GOT劫持日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/GOT劫持",
+    "seriesTitle": "GOT劫持"
+  },
+  {
+    "title": "SROP介绍",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/SROP/SROP介绍",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/SROP",
+    "seriesTitle": "SROP"
+  },
+  {
+    "title": "csu_init日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/csu_init/csu_init日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/csu_init",
+    "seriesTitle": "csu_init"
+  },
+  {
+    "title": "linux指令漏洞",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/linux指令漏洞",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods",
+    "seriesTitle": "攻击方法Methods"
+  },
+  {
+    "title": "malloc_hook劫持日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/malloc_hook劫持/malloc_hook劫持日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/malloc_hook劫持",
+    "seriesTitle": "malloc_hook劫持"
+  },
+  {
+    "title": "mprotect利用日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/mprotect/mprotect利用日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/mprotect",
+    "seriesTitle": "mprotect"
+  },
+  {
+    "title": "ret2syscall日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/ret2syscall/ret2syscall日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/ret2syscall",
+    "seriesTitle": "ret2syscall"
+  },
+  {
+    "title": "sigreturn日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/sigreturn/sigreturn日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/sigreturn",
+    "seriesTitle": "sigreturn"
+  },
+  {
+    "title": "unlink日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/unlink/unlink日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/unlink",
+    "seriesTitle": "unlink"
+  },
+  {
+    "title": "fake_chunk日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/伪造chunk/fake_chunk日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/伪造chunk",
+    "seriesTitle": "伪造chunk"
+  },
+  {
+    "title": "堆重叠日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/堆重叠HeapOverlap/堆重叠日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/堆重叠HeapOverlap",
+    "seriesTitle": "堆重叠HeapOverlap"
+  },
+  {
+    "title": "指针劫持堆任意地址写日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/指针劫持堆任意地址写/指针劫持堆任意地址写日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/指针劫持堆任意地址写",
+    "seriesTitle": "指针劫持堆任意地址写"
+  },
+  {
+    "title": "数组越界日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/数组越界/数组越界日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/数组越界",
+    "seriesTitle": "数组越界"
+  },
+  {
+    "title": "栈迁移日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/栈迁移/栈迁移日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/栈迁移",
+    "seriesTitle": "栈迁移"
+  },
+  {
+    "title": "程序逻辑漏洞日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/程序逻辑漏洞/程序逻辑漏洞日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/程序逻辑漏洞",
+    "seriesTitle": "程序逻辑漏洞"
+  },
+  {
+    "title": "Return-to-libc日常题目",
+    "filename": "pwn新学习方案知识库/攻击方法Methods/返回导向到libc/Return-to-libc日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/攻击方法Methods/返回导向到libc",
+    "seriesTitle": "返回导向到libc"
+  },
+  {
+    "title": "新阶段启程，一些写在开头的话",
+    "filename": "pwn新学习方案知识库/新阶段启程，一些写在开头的话",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库",
+    "seriesTitle": "pwn新学习方案知识库"
+  },
+  {
+    "title": "堆入门必备基础知识",
+    "filename": "pwn新学习方案知识库/相关知识点概念讲解/堆入门必备基础知识",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/相关知识点概念讲解",
+    "seriesTitle": "相关知识点概念讲解"
+  },
+  {
+    "title": "笔记记录格式",
+    "filename": "pwn新学习方案知识库/笔记记录格式",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库",
+    "seriesTitle": "pwn新学习方案知识库"
+  },
+  {
+    "title": "CET-SHSTK&IBT绕过",
+    "filename": "pwn新学习方案知识库/防护机制Mitigations/CET控制流强制技术/CET-SHSTK&IBT绕过",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/防护机制Mitigations/CET控制流强制技术",
+    "seriesTitle": "CET控制流强制技术"
+  },
+  {
+    "title": "pie日常题目",
+    "filename": "pwn新学习方案知识库/防护机制Mitigations/PIE/pie日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/防护机制Mitigations/PIE",
+    "seriesTitle": "PIE"
+  },
+  {
+    "title": "canary相关机制",
+    "filename": "pwn新学习方案知识库/防护机制Mitigations/canary/canary相关机制",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/防护机制Mitigations/canary",
+    "seriesTitle": "canary"
+  },
+  {
+    "title": "canary绕过日常题目",
+    "filename": "pwn新学习方案知识库/防护机制Mitigations/canary/canary绕过日常题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/防护机制Mitigations/canary",
+    "seriesTitle": "canary"
+  },
+  {
+    "title": "绕过canary的六种方法",
+    "filename": "pwn新学习方案知识库/防护机制Mitigations/canary/绕过canary的六种方法",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/防护机制Mitigations/canary",
+    "seriesTitle": "canary"
+  },
+  {
+    "title": "calc",
+    "filename": "pwn新学习方案知识库/题目/pwnable.tw/calc",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/题目/pwnable.tw",
+    "seriesTitle": "pwnable.tw"
+  },
+  {
+    "title": "misalignment",
+    "filename": "pwn新学习方案知识库/题目/pwnable.xyz/misalignment",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/题目/pwnable.xyz",
+    "seriesTitle": "pwnable.xyz"
+  },
+  {
+    "title": "two targets",
+    "filename": "pwn新学习方案知识库/题目/pwnable.xyz/two targets",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/题目/pwnable.xyz",
+    "seriesTitle": "pwnable.xyz"
+  },
+  {
+    "title": "总题目",
+    "filename": "pwn新学习方案知识库/题目/总题目",
+    "date": "2026-12-04",
+    "tags": [],
+    "summary": "",
+    "series": "pwn新学习方案知识库/题目",
+    "seriesTitle": "题目"
+  },
+  {
     "title": "crypto",
     "filename": "question ctf 2026/crypto",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026",
@@ -38,7 +524,7 @@
   {
     "title": "pwn",
     "filename": "question ctf 2026/pwn",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026",
@@ -47,7 +533,7 @@
   {
     "title": "Floating-Star",
     "filename": "question ctf 2026/pwn/Floating-Star",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026/pwn",
@@ -56,7 +542,7 @@
   {
     "title": "SecureVault",
     "filename": "question ctf 2026/pwn/SecureVault",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026/pwn",
@@ -65,7 +551,7 @@
   {
     "title": "snake",
     "filename": "question ctf 2026/pwn/snake",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "tags": [],
     "summary": "",
     "series": "question ctf 2026/pwn",
