@@ -13,7 +13,7 @@
 
 # 老样子，先看IDA
 
-![[Pasted image 20260421190731.png]]
+![Pasted image 20260421190731.png](<../pictures/Pasted image 20260421190731.png>)
 
 很明显的一个栈溢出漏洞利用。
 
@@ -45,15 +45,15 @@ checksec，也是只开了NX
 
 在IDA中发现
 
-![[Pasted image 20260421191333.png]]
+![Pasted image 20260421191333.png](<../pictures/Pasted image 20260421191333.png>)
 
 - 有格式化字符串，查看地址，是
 
-![[Pasted image 20260421191359.png]]
+![Pasted image 20260421191359.png](<../pictures/Pasted image 20260421191359.png>)
 
 去gdb，
 
-![[Pasted image 20260421191429.png]]
+![Pasted image 20260421191429.png](<../pictures/Pasted image 20260421191429.png>)
 
 可以慢慢一步步把格式化字符串的地址给逼出来
 

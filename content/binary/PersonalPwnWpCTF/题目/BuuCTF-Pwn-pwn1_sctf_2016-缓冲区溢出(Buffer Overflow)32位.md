@@ -7,9 +7,9 @@ tags:
 ---
 
 
-![[Pasted image 20251228173345.png]]
+![Pasted image 20251228173345.png](<../pictures/Pasted image 20251228173345.png>)
 - 首先映入眼帘的是这些函数，先看main，发现main中引用了vuln，直接看vuln函数。
-![[Pasted image 20251228173516.png]]
+![Pasted image 20251228173516.png](<../pictures/Pasted image 20251228173516.png>)
 很复杂
 
 > [!TIP]
@@ -24,7 +24,7 @@ tags:
 
 ---
 首先s到ebp的距离为0x3C，也就是60字节，而我们的目标是输入若干个 I ，使其被替换为 you 。由于三倍关系，所以应当输入 60 // 3 = 20 个 I 。然后由于是32位程序
-![[Pasted image 20251228174808.png]]
+![Pasted image 20251228174808.png](<../pictures/Pasted image 20251228174808.png>)
 所以再加上个 p32(0xdeadbeaf) 即可覆盖ebp，再观察 程序 的栈结构，发现eip就在ebp附近，所以把eip修改为程序中的 get_flag 函数即可。
 下面是exp
 ```python

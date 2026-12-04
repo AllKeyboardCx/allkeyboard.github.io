@@ -54,24 +54,24 @@
 
 - 原反汇编没有函数名，不过可以适当自己外推
 
-![[Pasted image 20260429181442.png]]
+![Pasted image 20260429181442.png](<../pictures/Pasted image 20260429181442.png>)
 
 - 其中 input_longint 的作用是 一个个将缓冲区的输入读入某个指定位置，再将该输入进行 atol 转型成 long int 类型的数据，因此将其命名为 input_longint
 
 - v4 来自的函数是 ：
 
-![[Pasted image 20260429181706.png]]
+![Pasted image 20260429181706.png](<../pictures/Pasted image 20260429181706.png>)
 
 - v4 也就是 &addr\[v3]，而addr来自mmap（mmap用于动态申请一片空间，且能设置对该空间的权限），这里也就是 开辟一片空间 ，然后把这个空间返还给 v4，后续各种堆相关操作都是基于这个空间上进行的
 
 ## allocate函数
 
-![[Pasted image 20260429181956.png]]
+![Pasted image 20260429181956.png](<../pictures/Pasted image 20260429181956.png>)
 
 - 这里首先是让用户输入 动态 申请的空间的大小，并且最大只能申请4096，然后一开始的 `if ( !*(_DWORD *)(24LL * i + a1) )`  是用来判断这个堆块是否为空的，为空就进行分配。最后会打印出申请的堆块的索引
 
 这里的空白位置三个 8 字节会被如下布置：
-![[Pasted image 20260429182655.png]]
+![Pasted image 20260429182655.png](<../pictures/Pasted image 20260429182655.png>)
 
 
 ---
@@ -80,11 +80,11 @@
 
 ## Fill函数
 
-![[Pasted image 20260429182904.png]]
+![Pasted image 20260429182904.png](<../pictures/Pasted image 20260429182904.png>)
 
 - 这个result的范围得小于15，然后程序会把result定位到对应堆块的地址处（24LL即24字节）（整个程序有自己的一套索引系统），并判断如果这个堆块处于被分配状态（第一个8字节处为1）时，开始向用户寻求数据并进行读取，这里的sub_11B2大概率也是一个用户将read函数进行打包做的一个适配读取函数。
 
-![[Pasted image 20260429183443.png]]
+![Pasted image 20260429183443.png](<../pictures/Pasted image 20260429183443.png>)
 
 - 这个sub_11B2读取的长度是用户指定好的长度，这里存在   **堆溢出**
 
@@ -97,7 +97,7 @@
 
 ## Free函数
 
-![[Pasted image 20260429183609.png]]
+![Pasted image 20260429183609.png](<../pictures/Pasted image 20260429183609.png>)
 
 - 这里也就是把chunk释放，只不过对本程序的自定义堆块做了适配
 
@@ -109,7 +109,7 @@
 
 ## Dump
 
-![[Pasted image 20260429183713.png]]
+![Pasted image 20260429183713.png](<../pictures/Pasted image 20260429183713.png>)
 
 - 这里的 sub_130F 也是对write做了适配，然后大概就是输出一个chunk data 部分的内容
 
@@ -278,7 +278,7 @@ got劫持被ban了（Full RELRO），那么劫持__malloc_hook成onegadget就好
 - 本题的双指需要在Fast Bin中有两个chunk的前提下，再要一个未被free的chunk(chunk4)
 - 为了使得堆溢出更加灵活实用，我们在第一条提到的两个chunk前再加一个chunk(chunk0)，再第二条提到的一个chunk前再加一个chunk(chunk3)
 
-![[Pasted image 20260429185406.png]]
+![Pasted image 20260429185406.png](<../pictures/Pasted image 20260429185406.png>)
 
 ## 先把程序中的四个选项用python封装一下
 
@@ -431,13 +431,13 @@ if __name__ == "__main__":
 gdb指令：heap
 ```
 
-![[Pasted image 20260430123522.png]]
+![Pasted image 20260430123522.png](<../pictures/Pasted image 20260430123522.png>)
 
 能看出，fastbin中以及有两个chunk了，且根据 fd指针 单链表情况如下：
 
 [[babyheap_0ctf_2017  -  自己额外的探索#关于第一个fastbin的查看以及相关额外测试]]
 
-![[Pasted image 20260430123605.png]]
+![Pasted image 20260430123605.png](<../pictures/Pasted image 20260430123605.png>)
 
 
 ---
@@ -452,7 +452,7 @@ gdb指令：heap
 
 在上面的动态调试中查看溢出需要填充什么数据，这里chunk0用于溢出，从这里开始查看：
 
-![[Pasted image 20260430123740.png]]
+![Pasted image 20260430123740.png](<../pictures/Pasted image 20260430123740.png>)
 
 很明显：
 
@@ -479,16 +479,16 @@ fill(p,0,payload)
 
 最后的p8(0x80)的原因是：
 
-![[Pasted image 20260430123930.png]]
+![Pasted image 20260430123930.png](<../pictures/Pasted image 20260430123930.png>)
 
 [[babyheap_0ctf_2017  -  自己额外的探索#p8，低地址一字节]]
 
 继续动态调试，可以发现fd已被修改：
 
-![[Pasted image 20260430124145.png]]
+![Pasted image 20260430124145.png](<../pictures/Pasted image 20260430124145.png>)
 
 
-![[Pasted image 20260430124150.png]]
+![Pasted image 20260430124150.png](<../pictures/Pasted image 20260430124150.png>)
 
 此时chunk4虽然没有被free，但已经存在于bin中，若此时在此申请chunk，根据程序Allocate的功能，又会出现一个指向chunk4的结构，也就是完成了双指
 
@@ -533,7 +533,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 
 [[babyheap_0ctf_2017  -  自己额外的探索#堆分配、UAF与堆重叠、索引重叠前期工作解释]]
 
-![[Pasted image 20260430124320.png]]
+![Pasted image 20260430124320.png](<../pictures/Pasted image 20260430124320.png>)
 
 
 同样，动态调试验证一下：
@@ -545,7 +545,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 我们同样在动态调试界面，查看一下虚拟内存映射
 
 
-![[Pasted image 20260430124337.png]]
+![Pasted image 20260430124337.png](<../pictures/Pasted image 20260430124337.png>)
 
 
 我们知道，通过mmap动态申请的内存具有特点：
@@ -557,7 +557,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 
 
 
-![[Pasted image 20260430124348.png]]
+![Pasted image 20260430124348.png](<../pictures/Pasted image 20260430124348.png>)
 
 
 发现有明显变化的在上面部分，我们可以一点一点地查看
@@ -565,7 +565,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 
 直到发现：
 
-![[Pasted image 20260430124358.png]]
+![Pasted image 20260430124358.png](<../pictures/Pasted image 20260430124358.png>)
 
 
 1不就是标记吗？0x10不就是大小吗？
@@ -575,7 +575,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 而且可以看到，index2和index4所对应的chunk是同一个，都是chunk4
 
 
-![[Pasted image 20260430124414.png]]
+![Pasted image 20260430124414.png](<../pictures/Pasted image 20260430124414.png>)
 
 
 ---
@@ -599,7 +599,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 
 关于第二条，**由于chunk4是最晚申请的，他就挨着top chunk**，我们也可以通过动态调试来验证这一点
 
-![[Pasted image 20260430180234.png]]
+![Pasted image 20260430180234.png](<../pictures/Pasted image 20260430180234.png>)
 
 很明显，0x……090 + 0x90 = 0x……110，他们就是挨着的
 
@@ -627,7 +627,7 @@ allocate(p,0x10) # index2指向chunk4，由于chunk4并非常规free，还有原
 
 动态调试看看效果：
 
-![[Pasted image 20260430180310.png]]
+![Pasted image 20260430180310.png](<../pictures/Pasted image 20260430180310.png>)
 
 chunk4成功进入unsortedbin，且出现特征：“**如果usorted bin中只有一个bin ，那么它的fd和bk指针会指向同一个地址，就是unsorted bin链表的头部**”
 
@@ -652,7 +652,7 @@ chunk4成功进入unsortedbin，且出现特征：“**如果usorted bin中只�
 因此，如果我们知道上述情况中的**fd指针/bk指针**所指向的地址，那我们也就相当于知道了main_arena的基址（根据固定的偏移量），也就是知道了libc的基址（根据固定的偏移量）
 
 
-![[Pasted image 20260430180341.png]]
+![Pasted image 20260430180341.png](<../pictures/Pasted image 20260430180341.png>)
 
 
 很明显，接下来我们要做的就是偏移量的确定
@@ -661,11 +661,11 @@ chunk4成功进入unsortedbin，且出现特征：“**如果usorted bin中只�
 
 之前动态调试我们知道了fd指向的地址是0x751a6fd8eb78
 
-![[Pasted image 20260430182123.png]]
+![Pasted image 20260430182123.png](<../pictures/Pasted image 20260430182123.png>)
 
 通过命令：x/gx 0x751a6fd8eb78
 
-![[Pasted image 20260430181445.png]]
+![Pasted image 20260430181445.png](<../pictures/Pasted image 20260430181445.png>)
 
 可以看到，虽然我们使用的是查看内存中存储的数据的命令，但是在显示结果的同时，pwndbg插件还自动帮我们计算出来了该地址（我们访问的内存地址）与main_arena基址之间的差值
 
@@ -704,7 +704,7 @@ print(f'leaked_libc_base : {hex(int(libc_base))}')
 
 我们此时直接运行Poc，看一下效果：
 
-![[Pasted image 20260430181557.png]]
+![Pasted image 20260430181557.png](<../pictures/Pasted image 20260430181557.png>)
 
 可以看到libc的地址计算出来了，并且是一个页对齐的地址，很符合一个libc基址的样子
 
@@ -734,11 +734,11 @@ print(f'leaked_libc_base : {hex(int(libc_base))}')
 
 通过动态调试观察__malloc_hook附近是否有作为伪chunk的好地方
 
-![[Pasted image 20260430181629.png]]
+![Pasted image 20260430181629.png](<../pictures/Pasted image 20260430181629.png>)
 
 发现有连续的8字节可以作为我们的伪chunk的size，精确定位一下：
 
-![[Pasted image 20260430181648.png]]
+![Pasted image 20260430181648.png](<../pictures/Pasted image 20260430181648.png>)
 
 红线划着的地址就是伪chunk的地址，伪size就是0x7a了
 
@@ -748,13 +748,13 @@ print(f'leaked_libc_base : {hex(int(libc_base))}')
 
 `vmmap`查看内存映射
 
-![[Pasted image 20260430181658.png]]
+![Pasted image 20260430181658.png](<../pictures/Pasted image 20260430181658.png>)
 
 确定libc基址是0x7a01d628a000
 
 计算差值：
 
-![[Pasted image 20260430181710.png]]
+![Pasted image 20260430181710.png](<../pictures/Pasted image 20260430181710.png>)
 
 差值就是0x3c4aed
 

@@ -9,17 +9,17 @@
 
 # 挺诡异的这道题说实话
 - 先确认基本信息，32位，静态编译，NX，Partial RELRO
-![[Pasted image 20260322122656.png]]
+![Pasted image 20260322122656.png](<../pictures/Pasted image 20260322122656.png>)
 - 先确认漏洞：栈溢出，并且存在直接漏洞函数：
 
-![[Pasted image 20260322122944.png]]
+![Pasted image 20260322122944.png](<../pictures/Pasted image 20260322122944.png>)
 
 # 这里是第一个大坑
 <font size=7 color=yellow>这里是第一个大坑！！！</font>
 - **必须要注意的是，这里填充0x38字节后，不用再额外加4字节覆盖ebp了**，核心原因如下：
 
-![[Pasted image 20260322123855.png]]
-![[Pasted image 20260322123916.png]]
+![Pasted image 20260322123855.png](<../pictures/Pasted image 20260322123855.png>)
+![Pasted image 20260322123916.png](<../pictures/Pasted image 20260322123916.png>)
 
 <font size=6 color=lightgreen>可以看到这里的IDA注释是不一样的，有BYREF计算的是总偏移，没有的则是需要覆盖ebp的</font>
 
@@ -83,7 +83,7 @@ p.recv()
 
 在这里，我们也试着跟着师傅们的步伐，学习一下！
 
-![[Pasted image 20260322125417.png]]
+![Pasted image 20260322125417.png](<../pictures/Pasted image 20260322125417.png>)
 
 有这么一个函数，mprotect，我们先来学习一下。
 
@@ -116,7 +116,7 @@ p.recv()
 　　就这样，我们就可以将一段地址弄成可以执行的了。因为程序本身也是静态编译，所以地址是不会变的。
 
 
-![[Pasted image 20260322125459.png]]
+![Pasted image 20260322125459.png](<../pictures/Pasted image 20260322125459.png>)
 
 
 从这里找个地址就可以，我这里取0x80ea00这个地址，大小为0x1000

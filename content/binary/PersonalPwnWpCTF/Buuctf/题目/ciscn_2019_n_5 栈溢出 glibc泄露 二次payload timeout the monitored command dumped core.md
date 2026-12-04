@@ -6,21 +6,21 @@
 
 
 
-![[Pasted image 20260415181639.png]]
+![Pasted image 20260415181639.png](<../pictures/Pasted image 20260415181639.png>)
 
 
 - 很简单啊，直接gets经典栈溢出漏洞。
 - 看了一眼cheksec，我去，防护什么的一个没开，全是红灯
 
-![[Pasted image 20260415181800.png]]
+![Pasted image 20260415181800.png](<../pictures/Pasted image 20260415181800.png>)
 
 # 然后查看了一下没binsh没system，首先考虑到的就是glibc利用
 
-![[Pasted image 20260415181653.png]]
+![Pasted image 20260415181653.png](<../pictures/Pasted image 20260415181653.png>)
 
 本地验证可行，远程打靶的时候，发现timeout: the monitored command dumped core\n
 
-![[Pasted image 20260415182037.png]]
+![Pasted image 20260415182037.png](<../pictures/Pasted image 20260415182037.png>)
 
 需要找到目标服务器的glibc版本号，
 
@@ -31,7 +31,7 @@
 这里puts是 0x9c0， gets是 0x0b00a
 
 
-![[Pasted image 20260415181653.png]]
+![Pasted image 20260415181653.png](<../pictures/Pasted image 20260415181653.png>)
 
 
 

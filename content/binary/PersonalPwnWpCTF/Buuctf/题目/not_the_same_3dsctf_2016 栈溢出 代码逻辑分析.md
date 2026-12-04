@@ -22,13 +22,13 @@
 
 # 依旧第一步先分析IDA反汇编
 
-![[Pasted image 20260415211027.png]]
+![Pasted image 20260415211027.png](<../pictures/Pasted image 20260415211027.png>)
 
 观测到左侧还有一个挺值得关注的函数
 
-![[Pasted image 20260415211054.png]]
+![Pasted image 20260415211054.png](<../pictures/Pasted image 20260415211054.png>)
 
-![[Pasted image 20260415211104.png]]
+![Pasted image 20260415211104.png](<../pictures/Pasted image 20260415211104.png>)
 
 这里可以看出这个函数是获取 flag 的
 
@@ -60,7 +60,7 @@
 
 
 
-![[Pasted image 20260415184601.png]]
+![Pasted image 20260415184601.png](<../pictures/Pasted image 20260415184601.png>)
 
 
 

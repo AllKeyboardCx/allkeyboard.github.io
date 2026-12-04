@@ -1,10 +1,10 @@
 
 
 
-![[Pasted image 20260310202610.png]]
+![Pasted image 20260310202610.png](<../pictures/Pasted image 20260310202610.png>)
 
 
-![[Pasted image 20260310202630.png]]
+![Pasted image 20260310202630.png](<../pictures/Pasted image 20260310202630.png>)
 
 - 可以快速定位到read存在栈溢出
 

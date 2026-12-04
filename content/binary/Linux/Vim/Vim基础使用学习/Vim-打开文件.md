@@ -48,7 +48,7 @@ call plug#end()
 # 映射FZF快捷键：
 
 ## vimrc解释：  （打开方式：`vim ~/.vimrc`）
-![[Pasted image 20260101185622.png]]
+![Pasted image 20260101185622.png](<../content/binary/Linux/图片/Pasted image 20260101185622.png>)
 - 接着输入`nnoremap <C-p> :<C-u>FZF<CR>`
 **作用：将快捷键Crtl + P映射到:FZF命令上（在vim内）**
 

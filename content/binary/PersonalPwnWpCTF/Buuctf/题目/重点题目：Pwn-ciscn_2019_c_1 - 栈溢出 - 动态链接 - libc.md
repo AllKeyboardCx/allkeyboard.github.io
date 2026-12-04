@@ -20,7 +20,7 @@
 
 - x64，partial RELO，栈溢出
 
-![[Pasted image 20260320175953.png]]
+![Pasted image 20260320175953.png](<../pictures/Pasted image 20260320175953.png>)
 
 ```c
 int encrypt()

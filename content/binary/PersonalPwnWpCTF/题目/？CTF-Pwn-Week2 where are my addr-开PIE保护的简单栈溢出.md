@@ -8,11 +8,11 @@ tags:
 ---
 
 
-![[Pasted image 20251228184600.png]]
+![Pasted image 20251228184600.png](<../pictures/Pasted image 20251228184600.png>)
 先IDA看看vuln函数，发现有gets，想都不用像，**栈溢出点**肯定就在这里。然后再checksec一下
-![[Pasted image 20251228184704.png]]
+![Pasted image 20251228184704.png](<../pictures/Pasted image 20251228184704.png>)
 开了NX和PIE，说明地址随机化，可是没有fmt，先运行程序试试
-![[Pasted image 20251228184804.png]]
+![Pasted image 20251228184804.png](<../pictures/Pasted image 20251228184804.png>)
 可以看到题目给了main的地址，那这就好办了，首先目标是得到PIE基址，但是基址 = main运行时地址 - offset。可是不知道offset诶。
 - **这里有两种方法算PIE基址：**
 
@@ -25,7 +25,7 @@ tags:
 		用  运行时地址 - offset  即可得到PIE基址
 
 得到PIE基址就好办了，直接找到backdoor，
-![[Pasted image 20251228185341.png]]
+![Pasted image 20251228185341.png](<../pictures/Pasted image 20251228185341.png>)
 这里由于在尝试的过程中，发现从起始位置0x11c9不能提权，所以选用 `0x11D1` （binsh）成功！！！
 （似乎是push和mov操作会破坏构建好的栈，所以不会被运行，但是有的程序就行）
 

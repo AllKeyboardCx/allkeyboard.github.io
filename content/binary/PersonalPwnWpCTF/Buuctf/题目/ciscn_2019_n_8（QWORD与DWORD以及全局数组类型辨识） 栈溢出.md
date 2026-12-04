@@ -51,7 +51,7 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 
 # 坑：
 
-![[Pasted image 20260308202552.png]]
+![Pasted image 20260308202552.png](<../pictures/Pasted image 20260308202552.png>)
 
 通过查看bss段，可以发现var是_DWORD的类型，但是我一开始尝试的时候一直都是b'A' * 13
 所以一直不能通过

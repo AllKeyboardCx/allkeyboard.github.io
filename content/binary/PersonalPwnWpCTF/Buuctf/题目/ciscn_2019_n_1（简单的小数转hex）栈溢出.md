@@ -1,7 +1,7 @@
 
-![[Pasted image 20260303160610.png]]
+![Pasted image 20260303160610.png](<../pictures/Pasted image 20260303160610.png>)
 
-![[Pasted image 20260303161312.png]]
+![Pasted image 20260303161312.png](<../pictures/Pasted image 20260303161312.png>)
 
 小数转hex：
 

@@ -11,7 +11,7 @@
 # 这是一个新的议题，刚开始看到的时候也是感觉很难理解的，所幸现在终于完全弄明白了
 
 首先，我们先看一下IDA
-![[Pasted image 20260113183758.png]]
+![Pasted image 20260113183758.png](<../pictures/Pasted image 20260113183758.png>)
 
 - 有 gets ， 那太棒了，因为可以栈溢出，然后checksec一下，只开了NX。
 
@@ -21,7 +21,7 @@
 
 用 `objdump -d ./ret2libc2 | grep system` 命令可以发现存在 system 函数
 
-![[Pasted image 20260113184016.png]]
+![Pasted image 20260113184016.png](<../pictures/Pasted image 20260113184016.png>)
 
 # 这里提供几个用于查找特定字符串的方法：
 

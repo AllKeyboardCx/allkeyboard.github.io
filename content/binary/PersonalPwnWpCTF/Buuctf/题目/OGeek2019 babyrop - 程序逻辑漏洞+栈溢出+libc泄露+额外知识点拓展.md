@@ -11,15 +11,15 @@
 
 # 基础分析
 
-![[Pasted image 20260414211638.png]]
+![Pasted image 20260414211638.png](<../pictures/Pasted image 20260414211638.png>)
 
-![[Pasted image 20260414211646.png]]
+![Pasted image 20260414211646.png](<../pictures/Pasted image 20260414211646.png>)
 
-![[Pasted image 20260414211734.png]]
+![Pasted image 20260414211734.png](<../pictures/Pasted image 20260414211734.png>)
 
 观察leak，并分析程序逻辑，可以得出通过控制sub_804871F函数的v5就可以控制后续第二个函数可输入的字符数，从而实现栈溢出。
 
-![[26788ae78aad2c69bbea74534405998a.jpg]]
+![26788ae78aad2c69bbea74534405998a.jpg](<../pictures/26788ae78aad2c69bbea74534405998a.jpg>)
 
 部分分析可以见上：
 

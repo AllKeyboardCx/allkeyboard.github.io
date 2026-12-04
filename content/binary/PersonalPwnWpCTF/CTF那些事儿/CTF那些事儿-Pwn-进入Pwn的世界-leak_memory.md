@@ -72,7 +72,7 @@ r
 ```
 
 在这里输入`%p%p%p`，即可得到：
-![[Pasted image 20260124150045.png]]
+![Pasted image 20260124150045.png](<../pictures/Pasted image 20260124150045.png>)
 
 - 不难发现，stack 10时的栈上数据00 esp上是 printf 函数之后的返回地址（对应printf函数栈帧）01存储的是格式化字符串的地址。
 

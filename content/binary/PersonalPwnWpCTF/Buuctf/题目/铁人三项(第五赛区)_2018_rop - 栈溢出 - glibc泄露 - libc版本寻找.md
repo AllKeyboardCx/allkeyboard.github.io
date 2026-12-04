@@ -11,9 +11,9 @@
 
 # 依旧分析IDA
 
-![[Pasted image 20260416124540.png]]
+![Pasted image 20260416124540.png](<../pictures/Pasted image 20260416124540.png>)
 
-![[Pasted image 20260416124547.png]]
+![Pasted image 20260416124547.png](<../pictures/Pasted image 20260416124547.png>)
 
 - **明显得不能再明显了**
 
@@ -30,7 +30,7 @@
 
 - **刚开始寻找的时候用的是read，不行，很多，然后又加了一条 write，定位很明显了，是2.27版本的glibc**
 
-![[Snipaste_2026-04-16_12-43-52.png]]
+![Snipaste_2026-04-16_12-43-52.png](<../pictures/Snipaste_2026-04-16_12-43-52.png>)
 
 
 

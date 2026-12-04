@@ -60,7 +60,7 @@ csu_init标准题目见：[[jarvisoj_level3_x64 - csu_init - 栈迁移]]
 
 # IDA 反汇编
 
-![[Pasted image 20260423183548.png]]
+![Pasted image 20260423183548.png](<../pictures/Pasted image 20260423183548.png>)
 
 有溢出点，可惜都是系统调用
 
@@ -68,7 +68,7 @@ csu_init标准题目见：[[jarvisoj_level3_x64 - csu_init - 栈迁移]]
 
 这里能发现有个gadgets函数：
 
-![[Pasted image 20260423184013.png]]
+![Pasted image 20260423184013.png](<../pictures/Pasted image 20260423184013.png>)
 
 有 mov rax, 0Fh，基本可以确定思路是 SROP  [^1]
 [[#1，为什么有 mov rax, 0Fh，基本就能确定思路是 SROP？]] ^35f4ba
@@ -151,7 +151,7 @@ frame.rip = syscall
 
 1. /bin/sh字符串即read输入地址与rbp之间的距离
    注意这里：
-   ![[Pasted image 20260423193619.png]]
+   ![Pasted image 20260423193619.png](<../pictures/Pasted image 20260423193619.png>)
 2. 只有 retn，没有leave，所以push rbp入栈后，mov 让rbp等于rsp后，返回的其实是rbp
 3. 不知道syscall地址
 
@@ -162,10 +162,10 @@ frame.rip = syscall
 
 ## 完整利用链：
 
-syscall地址好找，![[Pasted image 20260423193933.png]]
-![[Pasted image 20260423194011.png]]
+syscall地址好找，![Pasted image 20260423193933.png](<../pictures/Pasted image 20260423193933.png>)
+![Pasted image 20260423194011.png](<../pictures/Pasted image 20260423194011.png>)
 
-![[Pasted image 20260423194033.png]]
+![Pasted image 20260423194033.png](<../pictures/Pasted image 20260423194033.png>)
 
 read函数这里，读取和存储都是同一个buf数组，我们想伪造frame，但是没地方写binsh，便可以考虑将binsh存储在buf数组中，然后通过后续sys_write泄露出buf数组（write也存在溢出，0x30>16），就能泄露出rbp（得到了一个栈地址）
 
@@ -294,7 +294,7 @@ payload = p64(pop_rax) + p64(15) + p64(syscall) + fake_sigframe
 
 这里泄露的是vuln函数的地址，在main的asm中，有以下几行asm
 
-![[Pasted image 20260424204320.png]]
+![Pasted image 20260424204320.png](<../pictures/Pasted image 20260424204320.png>)
 
 可以看到在调用vuln前，有让rbp+var_4 = edi ,   rbp+var_10 = rsi
 
@@ -302,11 +302,11 @@ payload = p64(pop_rax) + p64(15) + p64(syscall) + fake_sigframe
 
 rbp-0x10存储的就是binsh：
 
-![[Pasted image 20260424205118.png]]
+![Pasted image 20260424205118.png](<../pictures/Pasted image 20260424205118.png>)
 
 第一个payload的地方，写完后栈结构是这样的：
 
-![[Pasted image 20260424205518.png]]
+![Pasted image 20260424205518.png](<../pictures/Pasted image 20260424205518.png>)
 
 ```asm
 binsh  第一个8字节

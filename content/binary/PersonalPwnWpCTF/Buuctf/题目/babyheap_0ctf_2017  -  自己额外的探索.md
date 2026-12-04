@@ -4,9 +4,9 @@
 
 在没有释放chunk的时候，这时候的堆布局是这样的：
 
-![[Pasted image 20260430130918.png]]
+![Pasted image 20260430130918.png](<../pictures/Pasted image 20260430130918.png>)
 
-![[Pasted image 20260430131146.png]]
+![Pasted image 20260430131146.png](<../pictures/Pasted image 20260430131146.png>)
 
 free 1 2 后可以看到二者的fd，并且是被分配到fastbin的
 
@@ -15,9 +15,9 @@ free 1 2 后可以看到二者的fd，并且是被分配到fastbin的
 
 # 堆结构
 
-![[Pasted image 20260430131921.png]]
+![Pasted image 20260430131921.png](<../pictures/Pasted image 20260430131921.png>)
 
-![[Pasted image 20260430131950.png]]
+![Pasted image 20260430131950.png](<../pictures/Pasted image 20260430131950.png>)
 
 
 
@@ -25,7 +25,7 @@ free 1 2 后可以看到二者的fd，并且是被分配到fastbin的
 
 # p8，低地址一字节
 
-![[Pasted image 20260430132147.png]]
+![Pasted image 20260430132147.png](<../pictures/Pasted image 20260430132147.png>)
 
 这里用p8去覆盖的时候，是覆盖的最低地址的一字节，而这里一个字节就是两个字符，所以最低地址一字节便是96020的20
 
@@ -36,7 +36,7 @@ free 1 2 后可以看到二者的fd，并且是被分配到fastbin的
 # 申请 5 个堆块后的堆布局：
 
 
-![[Pasted image 20260430170312.png]]
+![Pasted image 20260430170312.png](<../pictures/Pasted image 20260430170312.png>)
 
 | 内存地址范围                 | 对应 chunk | 程序索引    | 状态  | glibc chunk 大小 | 归属 bin（free 后） |
 | ---------------------- | -------- | ------- | --- | -------------- | -------------- |
@@ -103,15 +103,15 @@ chunk0 chunk2  chunk4 chunk3 chunk4
 
 # 自己查看vmmap的结果
 
-![[Pasted image 20260430175711.png]]
+![Pasted image 20260430175711.png](<../pictures/Pasted image 20260430175711.png>)
 
-![[Pasted image 20260430175718.png]]
+![Pasted image 20260430175718.png](<../pictures/Pasted image 20260430175718.png>)
 
-![[Pasted image 20260430175727.png]]
+![Pasted image 20260430175727.png](<../pictures/Pasted image 20260430175727.png>)
 
-![[Pasted image 20260430175942.png]]
+![Pasted image 20260430175942.png](<../pictures/Pasted image 20260430175942.png>)
 
-![[Pasted image 20260430180157.png]]
+![Pasted image 20260430180157.png](<../pictures/Pasted image 20260430180157.png>)
 
 
 

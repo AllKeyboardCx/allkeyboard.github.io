@@ -41,8 +41,8 @@ print(p.recvline())
 输出：
 `b'AAAA0xffec80e0.0xf7f2fa60.0xf7ca2668.0xf63d4e2e.0xf7f02b5e.0x1.0xdeadbeef.0x41414141.0x252e7025.0x70252e70'`
 能得出，距离为 8，结合IDA：
-![[Pasted image 20260125194350.png]]
-![[Pasted image 20260125194402.png]]
+![Pasted image 20260125194350.png](<../pictures/Pasted image 20260125194350.png>)
+![Pasted image 20260125194402.png](<../pictures/Pasted image 20260125194402.png>)
 由于0xdeadbeaf在后续地址值中的第7个位置，而%p从格式化字符串指针之后的栈位置开始打印
 
 

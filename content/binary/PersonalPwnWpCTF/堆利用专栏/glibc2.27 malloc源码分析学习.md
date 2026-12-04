@@ -10,14 +10,14 @@ malloc.h、malloc.c、malloc-internal.h、arena.c
 
 # malloc_chunk
 
-![[Pasted image 20260525145122.png]]
+![Pasted image 20260525145122.png](<../pictures/Pasted image 20260525145122.png>)
 
 
 # 申请的堆块布局图
 
-![[Pasted image 20260525150207.png]]
+![Pasted image 20260525150207.png](<../pictures/Pasted image 20260525150207.png>)
 
-![[Pasted image 20260525151208.png]]
+![Pasted image 20260525151208.png](<../pictures/Pasted image 20260525151208.png>)
 
 
 
@@ -48,16 +48,16 @@ malloc.h、malloc.c、malloc-internal.h、arena.c
 
 
 
-![[Pasted image 20260525154514.png]]
+![Pasted image 20260525154514.png](<../pictures/Pasted image 20260525154514.png>)
 
 
 
 ## 第一个if语句处
 
-![[Pasted image 20260525161919.png]]
+![Pasted image 20260525161919.png](<../pictures/Pasted image 20260525161919.png>)
 
 chunksize：
-![[Pasted image 20260525161952.png]]
+![Pasted image 20260525161952.png](<../pictures/Pasted image 20260525161952.png>)
 
 chunksize_nomask：直接取出堆块p的mchunk_size原始值（包含末尾3个标志位：PREV_INUSE、IS_MMAPED、NON_MAIN_ARENA）
 chunksize：把末尾3个标志位清零，得到堆块真正的内存大小
@@ -73,7 +73,7 @@ __builtin_expect：__builtin_expect(条件, 期望的值)，告诉编译器：�
 
 ## 第二个if
 
-![[Pasted image 20260525163010.png]]
+![Pasted image 20260525163010.png](<../pictures/Pasted image 20260525163010.png>)
 
 - 如果P的前向指针的后向指针不等于P，P的后向指针的前向指针不指向P，就报错
 - 否则
@@ -88,7 +88,7 @@ __builtin_expect：__builtin_expect(条件, 期望的值)，告诉编译器：�
 
 ## 第三个if（针对largebin的处理）（以上if均判断为假即可到这一步）
 
-![[Pasted image 20260525163930.png]]
+![Pasted image 20260525163930.png](<../pictures/Pasted image 20260525163930.png>)
 
 如果P的下一个堆块的下一个堆块为空，就进行下一步：
 如果P的下一个堆块是P，则：

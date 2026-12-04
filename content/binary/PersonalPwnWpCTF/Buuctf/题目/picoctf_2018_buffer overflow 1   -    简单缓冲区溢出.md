@@ -1,7 +1,7 @@
 
 
 
-![[Pasted image 20260506152139.png]]
+![Pasted image 20260506152139.png](<../pictures/Pasted image 20260506152139.png>)
 
 exp:
 

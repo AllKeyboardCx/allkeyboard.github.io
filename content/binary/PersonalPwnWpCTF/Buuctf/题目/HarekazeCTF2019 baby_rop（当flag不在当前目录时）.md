@@ -64,7 +64,7 @@ p.interactive()
 
 ### 关键区别对比
 
-![[Pasted image 20260412160833.png]]
+![Pasted image 20260412160833.png](<../pictures/Pasted image 20260412160833.png>)
 
 
 >[!ERROR]

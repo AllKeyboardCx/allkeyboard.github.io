@@ -24,17 +24,17 @@
 
 # 照样先看 IDA 反汇编
 
-![[Pasted image 20260427205708.png]]
+![Pasted image 20260427205708.png](<../pictures/Pasted image 20260427205708.png>)
 
 
 # 查看gadget
 
-![[Pasted image 20260427205932.png]]
+![Pasted image 20260427205932.png](<../pictures/Pasted image 20260427205932.png>)
 
 
 # 查看可利用的 plt 和 got
 
-![[Pasted image 20260427210000.png]]
+![Pasted image 20260427210000.png](<../pictures/Pasted image 20260427210000.png>)
 
 
 
@@ -42,7 +42,7 @@
 
 - 从以上资料中可以看出，参数构造gadgets并不完整，所以我们考虑用csu_init来解题
 
-![[Pasted image 20260427210108.png]]
+![Pasted image 20260427210108.png](<../pictures/Pasted image 20260427210108.png>)
 
 - 这里的利用原理是，先调用0x4006AA（注意不是0x4006A6），把参数弹到对应的寄存器上，然后再调用0x400690对rdi，rsi，rdx进行赋值。
 - 但是我们这里的栈不太稳定，无法进行大批量的出栈和入栈（我们csu_init后面还要继续泄露地址计算基址，payload会很长），所以先进行栈迁移，把主要的gadgets写在上面
@@ -61,7 +61,7 @@ payload1=payload1.ljust(0x200,b'\x00')
 
 这里先栈溢出，然后执行read，接着继续接上pop rsp，并找到一个可用的地址，用于存储第一个用于泄露libc函数got地址的payload，这里rop_addr - 0x18是因为 rsp_ret 这条语句是这样的：
 
-![[Pasted image 20260427210726.png]]
+![Pasted image 20260427210726.png](<../pictures/Pasted image 20260427210726.png>)
 
 后面还有三个会出栈的pop语句，为了让栈顺利迁移到rop_addr上，并执行之前写在这个地址上的第一个payload，所以需要 - 0x18，这样pop后刚好就到 rop_addr 这里。
 
@@ -73,29 +73,29 @@ ljust和题目给的read最大输入字符数相匹配即可
 
 在gdb中执行    `maintenance info sections`
 
-![[Pasted image 20260427211027.png]]
+![Pasted image 20260427211027.png](<../pictures/Pasted image 20260427211027.png>)
 
 这里发现 0x600a90 是一个 bss 段，先看看是否被占用：
 
-![[Pasted image 20260427211320.png]]
+![Pasted image 20260427211320.png](<../pictures/Pasted image 20260427211320.png>)
 
 很好，没被占用，再试试能不能写：
 
-![[Pasted image 20260427211405.png]]
+![Pasted image 20260427211405.png](<../pictures/Pasted image 20260427211405.png>)
 
-![[Pasted image 20260427211426.png]]
+![Pasted image 20260427211426.png](<../pictures/Pasted image 20260427211426.png>)
 
 很好，能写，看看能存多少东西：
 
-![[Pasted image 20260427211452.png]]
+![Pasted image 20260427211452.png](<../pictures/Pasted image 20260427211452.png>)
 
 很好，大概后面全是空的，用来存储第一个payload的地方找到了，然后找第二个用于存储system提权payload的地址，这里我们估计一下直接给第一个payload 0x300 的空间，应该够了，浅算一下 下一个地址应该是 0x600a90 + 0x300 = 0x600d90
 
 查看检查一下：
 
-![[Pasted image 20260427211648.png]]
+![Pasted image 20260427211648.png](<../pictures/Pasted image 20260427211648.png>)
 
-![[Pasted image 20260427211702.png]]
+![Pasted image 20260427211702.png](<../pictures/Pasted image 20260427211702.png>)
 
 可以写，现在两个地址都找到了！！！
 

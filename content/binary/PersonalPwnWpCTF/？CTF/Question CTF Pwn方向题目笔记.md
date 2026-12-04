@@ -87,22 +87,22 @@
 >[题目附件](/attach/pwn)
 
 - 先运行一下，试着试着可以找出规律
-- ![](CTF/PersonalPwnWpCTF/？CTF/img/1.png)
-- ![](sp20251210_151340_398.png)
+- ![1.png](<../content/binary/PersonalPwnWpCTF/？CTF/img/1.png>)
+- ![sp20251210_151340_398.png](<../content/binary/PersonalPwnWpCTF/？CTF/img/sp20251210_151340_398.png>)
 
 - **可以发现，在最后的那里存在栈溢出漏洞**
 - 逆向后用字符串查找(shift+F12),找到存在漏洞的地方
-- ![3](CTF/PersonalPwnWpCTF/？CTF/img/3.png)
+- ![3](<../content/binary/PersonalPwnWpCTF/？CTF/img/3.png>)
 
 $\color{yellow}{ps: 这里就不会了}$
 
 - 看一下wp, wp提示有两条路径
 
-![4](CTF/PersonalPwnWpCTF/？CTF/img/4.png)
-![5](CTF/PersonalPwnWpCTF/？CTF/img/6.png)
+![4](<../content/binary/PersonalPwnWpCTF/？CTF/img/4.png>)
+![5](<../content/binary/PersonalPwnWpCTF/？CTF/img/6.png>)
 ps:可以找到偏移量(与rbp(栈基址)的位置关系)
 
-![7](7.png)
+![7](<../content/binary/PersonalPwnWpCTF/？CTF/img/7.png>)
 $\color{red}{ps:这里当时无法理解}$
 
 - 去了解了一下，自己的理解如下:
@@ -111,17 +111,17 @@ $\color{red}{ps:这里当时无法理解}$
 >
 > > 补充：0x12F怎么知道是多少字节？
 > > 用python print打印出来即可
-> > ![8](8.png)
+> > ![8](<../content/binary/PersonalPwnWpCTF/？CTF/img/8.png>)
 >
-> ![9](9.png)
+> ![9](<../content/binary/PersonalPwnWpCTF/？CTF/img/9.png>)
 >
 > > ## $\color{yellow}{** 误区与自己的疑惑点解决 **}$
 > >
 > > 1. 栈基址(rbp)在一个函数内通常是固定的，而栈顶在随pop和push不断变化
 > > 2. 栈在内存中向低地址增长
 > > 3. rbp指向高地址，位于栈中偏下的位置，栈顶在上方（低地址），栈向下生长就是rsp向低地址移动。
-> > 4. ![8](10.png)
-> > 5. ![8](11.png)
+> > 4. ![8](<../content/binary/PersonalPwnWpCTF/？CTF/img/10.png>)
+> > 5. ![8](<../content/binary/PersonalPwnWpCTF/？CTF/img/11.png>)
 > > 6. **ret** 是返回地址，在调用函数时被压入栈中，位于rbp上方（低地址处）（**这里的上方指的是更靠近原始栈顶（低地址）**，我服了，**在压栈顺序上 `ret` 先于`rbp`被压入**）
 
 
@@ -133,7 +133,7 @@ $\color{red}{ps:这里当时无法理解}$
 
 #### exploit利用
 
-![8](12.png)
+![8](<../content/binary/PersonalPwnWpCTF/？CTF/img/12.png>)
 
 ```python
 from pwn import *
@@ -234,18 +234,18 @@ ROPgadget --binary ./file | grep "pop rdi"   # Linux环境下的指令
 
 
 
-![图片1](13.png)
+![图片1](<../content/binary/PersonalPwnWpCTF/？CTF/img/13.png>)
 
 <font size=5 color=yellow>**自己的额外思维拓展**</font>
 
 - 若先放system地址: pop rdi会把它当成数据弹出到rdi, 然后ret执行bin_sh地址(不是代码)
 - **如果程序中没有"/bin/sh"字符串怎么办**，解决方法见下:
-  ![5](14.png)
+  ![5](<../content/binary/PersonalPwnWpCTF/？CTF/img/14.png>)
 
 #### 2025.12.18补充：第二次看这道题，依然不知道怎么写代码。只好慢慢地以第一人称视角进行攻击的思路撰写：
 
 首先，拿到这道题，我们可以看到有一个64位的elf文件，先检查一下防护机制，可以发现，除了NX，其他防护都没开，结合题目，可以初步结合IDA判断是栈溢出，溢出点在buf1与buf2。
-![](CTF/PersonalPwnWpCTF/？CTF/img/2/1.png)
+![1.png](<../content/binary/PersonalPwnWpCTF/？CTF/img/1.png>)
 
 > [!TIP]
 >
@@ -303,7 +303,7 @@ objdump -d ./pwn | grep 'system'
 
 ### fmt
 
-> **题目附件: ** [fmt](fmt.zip)
+> **题目附件: ** [fmt](<../content/binary/PersonalPwnWpCTF/？CTF/attach/fmt.zip>)
 
 #### 关于查防护工具的使用
 
@@ -371,10 +371,10 @@ objdump -d ./pwn | grep 'system'
 在greet函数中，发现有返回printf(a1)，推测这里为漏洞点。
 #### 试运行
 
-![4](15.png)
+![4](<../content/binary/PersonalPwnWpCTF/？CTF/img/15.png>)
 #### 思考如何利用这个漏洞中...
 
-![8](16.png)
+![8](<../content/binary/PersonalPwnWpCTF/？CTF/img/16.png>)
 
 | **Canary**    | 泄露             | 覆盖时填回原值   |
 | ------------- | ---------------- | ---------------- |
@@ -718,11 +718,11 @@ io.interactive()
 > pause()
 > ```
 >
-> ![5](5.png)
+> ![5](<../content/binary/PersonalPwnWpCTF/？CTF/img/1/5.png>)
 >
 > 最后能通过符号信息得到程序泄露的地址是main函数+247，最后，因为main函数自己距离二进制开头也有偏移，所以还要减去IDA中main函数的偏移。记住，都是十六进制。**这很重要**
 >
-> ![](CTF/PersonalPwnWpCTF/？CTF/img/1/6.png)
+> ![6.png](<../content/binary/PersonalPwnWpCTF/？CTF/img/6.png>)
 >
 > 最后，终上所述，得到PIE基址为：泄露地址 - hex(247) - 0x1200
 >
@@ -769,7 +769,7 @@ vmmap看到的代码段起始位置就是PIE基址，只是exp要自动化攻击
 我们可以先在gdb中调试计算出固定偏移，然后再把它写进exp中就行了
 p/x 泄露地址 - 代码段起始（在gdb中执行）
 
-![](CTF/PersonalPwnWpCTF/？CTF/img/2/2.png)
+![2.png](<../content/binary/PersonalPwnWpCTF/？CTF/img/1/2.png>)
 
 so easy！
 

@@ -14,11 +14,11 @@
 
 # 依旧checksec
 
-![[Pasted image 20260506195730.png]]
+![Pasted image 20260506195730.png](<../pictures/Pasted image 20260506195730.png>)
 
 # `main`函数里的`vulnerable_function`函数存在溢出
 
-![[Pasted image 20260506195803.png]]
+![Pasted image 20260506195803.png](<../pictures/Pasted image 20260506195803.png>)
 
 
 # 思考思路：
