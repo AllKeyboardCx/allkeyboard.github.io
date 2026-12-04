@@ -1,8 +1,8 @@
 
 
-![[Pasted image 20260913200934.png]]
+![Pasted image 20260913200934.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260913200934.png>)
 
-![[Pasted image 20260913200941.png]]
+![Pasted image 20260913200941.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260913200941.png>)
 
 
 ```python

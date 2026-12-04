@@ -6,13 +6,13 @@
 
 由于存在fmt漏洞，然后就是先用%1\$p.%2$p慢慢泄露，直到发现%15\$p和gdb调试中的__libc_start_main 的地址是一致的，将断点下在printf的位置，可以发现和main地址的偏移是4，这样就也可以得到main的实际地址了，然后将实际泄露出来的地址，libc的就减去对应的libc中__libc_start_main的偏移，main的地址就减去IDA中main函数的偏移
 
-![[Pasted image 20260727071548.png]]
+![Pasted image 20260727071548.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260727071548.png>)
 - 下断点到printf@plt的位置
 
-![[Pasted image 20260727071818.png]]
+![Pasted image 20260727071818.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260727071818.png>)
 - 查看此处的栈结构
 
-![[Pasted image 20260727071935.png]]
+![Pasted image 20260727071935.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260727071935.png>)
 - 对比得到libc的泄露地址，计算偏移，得到main的泄露偏移
 
 ---
@@ -42,7 +42,7 @@
 > 这里为什么会变成 0 呢
 
 - 这里需要注意第二个chunk是0xf8，因为如果也是0x88的话，在修改其prev_size为0x80后其size会莫名奇妙变成0x00，这里是个疑问
-![[Pasted image 20260828083620.png]]
+![Pasted image 20260828083620.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260828083620.png>)
 
 
 

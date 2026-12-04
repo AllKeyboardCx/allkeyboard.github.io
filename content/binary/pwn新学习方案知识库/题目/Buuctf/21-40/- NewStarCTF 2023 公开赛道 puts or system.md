@@ -1,6 +1,6 @@
 
 
-![[Pasted image 20260826162541.png]]
+![Pasted image 20260826162541.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260826162541.png>)
 
 
 

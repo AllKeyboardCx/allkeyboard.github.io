@@ -29,13 +29,13 @@
 最后再edit这个heap，使得该地址(free@got)内容为system@plt，才可以在调用free的时候，调用的是system函数
 
 
-![[Pasted image 20260713143448.png]]
+![Pasted image 20260713143448.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260713143448.png>)
 
 这里可以看到，heaparray后面又几个地址，因为我们在malloc时要校验size，所以这个地址下存储的必须要是0x7x，而0x6020b0就是我们想要的，这里不选用0x6020a0可能是因为用户输入的数据会覆盖stdin的值，导致系统出错。既然找到了0x6020b0，又需要0x7x，所以0x6020b5就是很合适的选择，又因为分配是从-0x8的位置开始分配的，所以还要减0x8
 
-![[Pasted image 20260713144050.png]]
+![Pasted image 20260713144050.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260713144050.png>)
 
-![[Pasted image 20260713144144.png]]
+![Pasted image 20260713144144.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260713144144.png>)
 
 修改成功，这样我们申请的第二个堆块就是在0x6020ad（我们主要申请的还是0x71）
 
@@ -43,7 +43,7 @@
 
 首先chunk2向前溢出，
 
-![[Pasted image 20260713144754.png]]
+![Pasted image 20260713144754.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260713144754.png>)
 
 这里从申请堆的位置到heaparray的距离是0x23，所以先填充0x23的junk value
 然后将heaparray的值修改为free_got，

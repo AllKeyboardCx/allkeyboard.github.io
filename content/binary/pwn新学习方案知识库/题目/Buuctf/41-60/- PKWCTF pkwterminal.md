@@ -11,9 +11,9 @@
 
 
 
-![[Pasted image 20260923173258.png]]
+![Pasted image 20260923173258.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923173258.png>)
 
-![[Pasted image 20260923173311.png]]
+![Pasted image 20260923173311.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923173311.png>)
 
 > [!TIP]
 > 本地调试不会开....   所以直接开远程打的
@@ -22,7 +22,7 @@
 
 # 程序源码(程序是stripped的)
 
-![[Pasted image 20260923174032.png]]
+![Pasted image 20260923174032.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174032.png>)
 
 
 ```c++
@@ -426,68 +426,68 @@ int sub_1474()
 
 # 第一步
 
-![[Pasted image 20260923174126.png]]
+![Pasted image 20260923174126.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174126.png>)
 
 先得想办法能进入backdoor_f函数，但是这个前提就是a1+0x58得不为空，也就是qword_52A0+0x58的地方不为空，
 
-![[Pasted image 20260923174224.png]]
+![Pasted image 20260923174224.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174224.png>)
 
 结合这个函数，可以发现初始值是为0的，
 
-![[Pasted image 20260923174250.png]]
+![Pasted image 20260923174250.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174250.png>)
 
-![[Pasted image 20260923174255.png]]
+![Pasted image 20260923174255.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174255.png>)
 
 观察到这个刚好可以覆盖，于是先覆盖，再输入4进入entrance函数
 
 
 # 第二步
 
-![[Pasted image 20260923174353.png]]
+![Pasted image 20260923174353.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174353.png>)
 
 主要有这四个函数，
 
-![[Pasted image 20260923174407.png]]
+![Pasted image 20260923174407.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174407.png>)
 
 观察到这里会调用 0x4090 + 12 * v2 地址作为函数运行(execute_task)，所以可以想办法让这个地址等于system函数
 
-![[Pasted image 20260923174515.png]]
+![Pasted image 20260923174515.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174515.png>)
 
 观察到 create_task 函数中，会把v3存储的地址赋值给这个位置，
 
-![[Pasted image 20260923174551.png]]
+![Pasted image 20260923174551.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174551.png>)
 
-![[Pasted image 20260923174559.png|679]]
+<img src="../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174559.png" width="679" alt="Pasted image 20260923174559.png" loading="lazy" decoding="async">
 
-![[Pasted image 20260923174610.png]]
+![Pasted image 20260923174610.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174610.png>)
 
 观察到 v3 一共存在3个状态，
 
 先试试simple_puts, 发现并没有按照这个函数的预期运行，后续根据打印出的地址判断出其实是这个函数：
 
-![[Pasted image 20260923174913.png]]
+![Pasted image 20260923174913.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923174913.png>)
 
 > [!IMPORTANT]
 > 然后我们就破解了第一关：PIE
 
-![[Pasted image 20260923175244.png]]
+![Pasted image 20260923175244.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175244.png>)
 
-![[Pasted image 20260923175257.png]]
+![Pasted image 20260923175257.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175257.png>)
 
 我们发现 add_description 中存在超长的写入，刚好当v1等于0的时候可以对4090进行覆盖，
 
-![[Pasted image 20260923175334.png]]
+![Pasted image 20260923175334.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175334.png>)
 
 接着我们覆盖这个地址为
-![[Pasted image 20260923175355.png]]
+![Pasted image 20260923175355.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175355.png>)
 > [!TIP]
 > 这里不覆盖为return_input_num_and_root_input是因为这里覆盖后不能成功执行，所以用这个函数作为跳板
 
-![[Pasted image 20260923175441.png]]
+![Pasted image 20260923175441.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175441.png>)
 
 这里刚好可以覆盖0x5270，从而通过检查，进入函数：
 
-![[Pasted image 20260923175506.png]]
+![Pasted image 20260923175506.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260923175506.png>)
 
 # 第三步：
 

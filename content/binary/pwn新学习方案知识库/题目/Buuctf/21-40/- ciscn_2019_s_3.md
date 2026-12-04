@@ -3,15 +3,15 @@
 
 这道题有gadgets，可以先考虑一下常规的csu_init
 
-![[Pasted image 20260825172716.png]]
+![Pasted image 20260825172716.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260825172716.png>)
 
 而且还是64位的execve的59的rax，说明考虑 syscall。
 
 看了一下只有rdi和rsi的pop，考虑 csu_init
 
-![[Pasted image 20260825172945.png]]
+![Pasted image 20260825172945.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260825172945.png>)
 
-![[Pasted image 20260825172954.png]]
+![Pasted image 20260825172954.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260825172954.png>)
 
 这里直接把/bin/sh写在buf上，然后通过泄露其中的一个地址（利用puts不会遇到\x00才截断的原理能读取到rbp之后的地址），然后调试得出距离buf数组的偏移（在系统调用read的时候查看buf参数的地址即可）
 

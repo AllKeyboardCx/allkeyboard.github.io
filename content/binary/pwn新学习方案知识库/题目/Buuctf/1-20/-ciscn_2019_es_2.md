@@ -2,7 +2,7 @@
 
 # 解析
 
-![[Pasted image 20260808103828.png]]
+![Pasted image 20260808103828.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260808103828.png>)
 
 
 # 栈迁移

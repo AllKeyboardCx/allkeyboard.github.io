@@ -3,33 +3,33 @@
 - [[#exp:|exp:]]
 
 
-![[Pasted image 20260817171120.png]]
+![Pasted image 20260817171120.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171120.png>)
 
 
 # 先查看程序反编译结果
 
-![[Pasted image 20260817171203.png]]
+![Pasted image 20260817171203.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171203.png>)
 
 这里能发现这个程序是先申请一个大小为8字节的堆块来存储后续print_note函数所使用的puts函数的
-![[Pasted image 20260817171238.png]]
+![Pasted image 20260817171238.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171238.png>)
 
 也就是说如果我们能用某种方法在这个第一个8字节堆块中写入程序自带的后门函数就能成功执行了
 
-![[Pasted image 20260817171323.png]]
+![Pasted image 20260817171323.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171323.png>)
 
 # 过程分析
 
 先申请两个堆块，可以看到程序果然存在四个堆块
 
-![[Pasted image 20260817171411.png]]
+![Pasted image 20260817171411.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171411.png>)
 
 再依次释放这两个堆块
 
-![[Pasted image 20260817171457.png]]
+![Pasted image 20260817171457.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171457.png>)
 
 接着又申请一个大小为8字节的堆块，由于用于存储函数的两个小堆块也属于堆，所以只要申请大小合适就会被分配出去，这里我们申请8字节，由于程序本身会申请一个8字节的堆来存储函数，所以是先分配出chunk2，再分配出chunk0，这时候我们写入的地址会被存进chunk0中，这时候再print chunk0 就能执行chunk0所保存的函数
 
-![[Pasted image 20260817171759.png]]
+![Pasted image 20260817171759.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260817171759.png>)
 
 
 # exp:

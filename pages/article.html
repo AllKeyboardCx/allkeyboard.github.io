@@ -734,10 +734,14 @@
                 /* 文章属于专栏时，在信息头末尾补一个专栏 chip（只加不改，原有排版不动） */
                 const currentPost = allPosts.find(post => post.filename === file);
                 if (currentPost && currentPost.series) {
+                    const seriesParts = String(currentPost.series).split('/');
+                    const seriesLabel = seriesParts.length > 1
+                        ? seriesParts.slice(-2).join(' › ')
+                        : (currentPost.seriesTitle || currentPost.series);
                     const metaEl = document.querySelector('#article-content .article-meta');
                     if (metaEl) {
                         metaEl.insertAdjacentHTML('beforeend',
-                            `<a class="badge bg-secondary text-decoration-none" href="series.html?category=${encodeURIComponent(category)}&series=${encodeURIComponent(currentPost.series)}">专栏：${currentPost.seriesTitle || currentPost.series}</a>`);
+                            `<a class="badge bg-secondary text-decoration-none" href="series.html?category=${encodeURIComponent(category)}&series=${encodeURIComponent(currentPost.series)}">专栏：${seriesLabel}</a>`);
                     }
                 }
                 const allTags = allPosts.reduce((tags, post) => [...tags, ...post.tags], []);

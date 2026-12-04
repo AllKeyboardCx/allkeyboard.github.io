@@ -16,7 +16,7 @@
 
 # 思考过程：
 
-![[微信图片_20260627121557_445_36.jpg]]
+![微信图片_20260627121557_445_36.jpg](<../content/binary/pwn新学习方案知识库/图片/微信图片_20260627121557_445_36.jpg>)
 
 
 
@@ -33,11 +33,11 @@
 静态编译，partial RELRO，只有NX保护，32位，没有system函数，没有/bin/sh字符串
 
 ## 溢出点：
-![[Pasted image 20260627122555.png]]
+![Pasted image 20260627122555.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260627122555.png>)
 
 ## 后门函数
-![[Pasted image 20260627122719.png]]
-![[Pasted image 20260627122746.png]]
+![Pasted image 20260627122719.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260627122719.png>)
+![Pasted image 20260627122746.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260627122746.png>)
 
 ## exp：
 
@@ -142,7 +142,7 @@ prot：制定新的内存访问权限（二级制100为可读，010为可写，1
 - 要求：十六进制后三个是000
 
 用readelf来找：readelf -S 程序名
-![[Pasted image 20260627125546.png]]
+![Pasted image 20260627125546.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260627125546.png>)
 
 可以把.got.plt修改为shellcode
 

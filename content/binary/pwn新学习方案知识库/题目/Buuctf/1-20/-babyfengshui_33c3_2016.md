@@ -15,13 +15,13 @@ DATE 2026-07-03 SUMMARY 深入探讨...
 
 
 
-![[Pasted image 20260630155845.png]]
+![Pasted image 20260630155845.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260630155845.png>)
 
 - 这里先释放了chunk2指向的chunk1，然后再释放了chunk2
 - \*(void \*\*)\*(&ptr+a1) 的意思是对地址解引用两次
 
 
-![[Pasted image 20260630162322.png]]
+![Pasted image 20260630162322.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260630162322.png>)
 
 - ptr是全局数组首地址，作用是存放所有用户自定义堆的堆指针
 

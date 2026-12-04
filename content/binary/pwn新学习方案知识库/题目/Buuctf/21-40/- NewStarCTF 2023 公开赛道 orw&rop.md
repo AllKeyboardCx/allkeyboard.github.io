@@ -2,11 +2,11 @@
 
 # 先观察源代码
 
-![[Pasted image 20260911212434.png]]
+![Pasted image 20260911212434.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911212434.png>)
 
-![[Pasted image 20260911212442.png]]
+![Pasted image 20260911212442.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911212442.png>)
 
-![[Pasted image 20260911212453.png|700]]
+<img src="../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911212453.png" width="700" alt="Pasted image 20260911212453.png" loading="lazy" decoding="async">
 
 这里可以发现源代码存在 fmt 漏洞，然后这里的沙箱说的是允许系统调用，然后禁止一切有关调用号和59（execve）有关的系统调用，有的话就直接杀死进程。
 
@@ -15,17 +15,17 @@
 
 # 阻碍
 
-![[Pasted image 20260911212716.png]]
+![Pasted image 20260911212716.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911212716.png>)
 
 可以看到，并没有太多的gadgets给我们使用，这里可以考虑栈迁移
 
 由于程序返回时会恢复 rbp ，所以考虑先覆写 rbp，再次调用read：
 
-![[Pasted image 20260911212850.png]]
+![Pasted image 20260911212850.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911212850.png>)
 
 然后就开始往这个数据区域写入 shellcode，
 
-![[Pasted image 20260911213013.png]]
+![Pasted image 20260911213013.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260911213013.png>)
 
 > [!CAUTION]
 > 这里需要了解的一点是，在 x86-64 中，函数的返回值会被存储在 rax 中，所以也就是说这里的read的第一个参数那里实际上是引用上一个open函数返回的文件描述符，rsp 也就是说 写入到 rsp 这个地方

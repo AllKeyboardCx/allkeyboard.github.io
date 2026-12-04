@@ -1,8 +1,8 @@
 
 
-![[Pasted image 20260912191826.png]]
+![Pasted image 20260912191826.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260912191826.png>)
 
-![[Pasted image 20260912191841.png]]
+![Pasted image 20260912191841.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260912191841.png>)
 
 能看到第一处输入没什么用，然后第二处输入可以栈溢出两个字，考虑栈迁移
 

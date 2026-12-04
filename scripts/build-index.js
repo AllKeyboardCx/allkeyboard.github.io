@@ -3,7 +3,7 @@ const path = require('path');
 
 const CONTENT_DIR = path.join(__dirname, '../content');
 const REPO_DIR = path.join(__dirname, '..');
-const MAX_SERIES_DEPTH = 3;
+const MAX_SERIES_DEPTH = 12;   // 安全上限（防意外成环），不是功能限制：目录套目录就是子专栏
 const MAX_PDF_DEPTH = 4;
 
 const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|bmp)$/i;
@@ -457,13 +457,11 @@ function listSeries(parentDir, parentSlug, depth) {
         const posts = collectPosts(dir, slug);
         posts.forEach(function (post) { post.seriesTitle = meta.title; });
 
+        /* 目录套目录就是子专栏，层级不设限；只在碰到安全上限时才停手 */
         let children = [];
         if (level < MAX_SERIES_DEPTH) {
             children = listSeries(dir, slug, level + 1);
-        } else if (subdirs(dir).some(function (child) {
-            return !isAssetDir(path.join(dir, child)) &&
-                readDirSafe(path.join(dir, child)).some(function (entry) { return entry.isFile() && /\.md$/i.test(entry.name); });
-        })) {
+        } else {
             console.warn('  ! ' + slug + ': 超过 ' + MAX_SERIES_DEPTH + ' 层，更深的部分没收录');
         }
 

@@ -18,7 +18,7 @@
 
 ## 主函数
 
-![[Pasted image 20261009194959.png]]
+![Pasted image 20261009194959.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261009194959.png>)
 
 ```c
 void __fastcall __noreturn main(__int64 a1, char **a2, char **a3)
@@ -203,7 +203,7 @@ struct gundam *factory[9]
 
 这是一个堆的布局，仅供参考
 
-![[Pasted image 20261010162526.png]]
+![Pasted image 20261010162526.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010162526.png>)
 
 包含一个结构体，命名为gundam,一个指向该结构体的指针factory。实际上在建立gundam的过程中，有两次malloc过程：
 
@@ -318,36 +318,36 @@ pwnit()
 
 ## 第一步：
 
-![[Pasted image 20261010161328.png]]
+![Pasted image 20261010161328.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010161328.png>)
 
 - 一共申请了九个堆
 
-![[Pasted image 20261010161433.png]]
+![Pasted image 20261010161433.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010161433.png>)
 
 接着释放八个堆，由于释放函数只是对gundam结构体的自定义标志位进行置零以及释放内容区域的堆块，所以如下：
 
-![[Pasted image 20261010161708.png]]
+![Pasted image 20261010161708.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010161708.png>)
 
 而超出7就会进入unsorted bin
 
-![[Pasted image 20261010161736.png]]
+![Pasted image 20261010161736.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010161736.png>)
 
 接着将释放的全部清除
 
-![[Pasted image 20261010162041.png]]
+![Pasted image 20261010162041.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010162041.png>)
 
-![[Pasted image 20261010162126.png]]
+![Pasted image 20261010162126.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010162126.png>)
 
 前七个都理所应当的进去了tcachebins，而后面的则是进入fastbin，此时仍有一个堆存在
 
 然后又申请了一个堆
 
-![[Pasted image 20261010162320.png]]
+![Pasted image 20261010162320.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010162320.png>)
 
 接着访问结构体
 `data=visit()`
 
-![[Pasted image 20261010162949.png]]
+![Pasted image 20261010162949.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20261010162949.png>)
 
 ```text
 b'\nGundam[0] :a\xf8\x87\xac,V      Type[0] :Strike Freedom\n\n

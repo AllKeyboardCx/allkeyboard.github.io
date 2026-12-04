@@ -87,18 +87,18 @@ unsigned __int64 edit_heap()
 }
 ```
 
-![[Pasted image 20260822120616.png]]
+![Pasted image 20260822120616.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260822120616.png>)
 
-![[Pasted image 20260822120625.png]]
+![Pasted image 20260822120625.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260822120625.png>)
 
 # 第一步，伪造fake_chunk
 
-![[Pasted image 20260822120127.png]]
+![Pasted image 20260822120127.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260822120127.png>)
 
-![[Pasted image 20260822120210.png]]
+![Pasted image 20260822120210.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260822120210.png>)
 # 申请伪造chunk，进行堆溢出，修改信息堆，打印出free_got地址
 
-![[Pasted image 20260822120446.png]]
+![Pasted image 20260822120446.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260822120446.png>)
 
 `0x7f04b3ae6540`
 

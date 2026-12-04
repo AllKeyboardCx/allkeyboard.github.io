@@ -7,7 +7,7 @@
 `payload = p64(extra) + p64(rbx) + p64(rbp) + p64(r12) + p64(r13) + p64(r14) + p64(r15)`
 
 这是因为有一个add rsp, 0x8
-![[Pasted image 20260806113350.png]]
+![Pasted image 20260806113350.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260806113350.png>)
 
 为了抵消这里造成的栈减少，所以要用一个垃圾值
 后面的csu_args(0,0,0,0,0,0,0)是为了维持栈平衡

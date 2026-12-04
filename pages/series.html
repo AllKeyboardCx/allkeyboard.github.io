@@ -191,7 +191,10 @@
                 }
 
                 document.title = `${series.title} - AllKeyboardCx`;
-                document.getElementById('crumb-series').textContent = series.title;
+                const crumbParts = String(slug || '').split('/').filter(Boolean);
+                document.getElementById('crumb-series').textContent = crumbParts.length > 1
+                    ? crumbParts.join(' › ')
+                    : series.title;
                 document.getElementById('series-title').textContent = `${series.title}`;
                 document.getElementById('series-summary').textContent = series.summary || '';
 
@@ -214,20 +217,28 @@
                             </div>
                         </a>`;
                 }).join('');
-                /* 子专栏：这一级下面还有专栏时，分区继续列出来 */
-                if (Array.isArray(series.children) && series.children.length) {
-                    listContainer.innerHTML += series.children.map(function (child) {
+                /* 子专栏：递归列出整棵子树，任意层级都在这一页能看到 */
+                const renderChildTree = function renderTree(nodes, depth) {
+                    if (!Array.isArray(nodes) || !nodes.length || depth > 8) return '';
+                    return nodes.map(function (child) {
                         const childHref = 'series.html?category=' + encodeURIComponent(category) + '&series=' + encodeURIComponent(child.slug);
                         const items = (child.articles || []).map(function (article) {
                             return '<a href="article.html?category=' + encodeURIComponent(category) + '&file=' + encodeURIComponent(article.filename) + '" class="list-group-item list-group-item-action bg-dark text-light border-gray">' +
                                 '<div class="d-flex w-100 justify-content-between"><h5 class="mb-1">' + escapeHtml(article.title) + '</h5><small class="text-muted">' + escapeHtml(article.date) + '</small></div>' +
                                 '<p class="mb-1">' + escapeHtml(article.summary || '') + '</p></a>';
                         }).join('');
-                        return '<div class="series-child">' +
+                        const deeper = renderTree(child.children, depth + 1);
+                        const emptyHint = (!items && !deeper)
+                            ? '<div class="text-muted small p-3">这一级暂时没有直接放文章</div>'
+                            : '';
+                        return '<div class="series-child series-child-l' + depth + '">' +
                             '<a class="series-child-head" href="' + childHref + '">└ ' + escapeHtml(child.title) + '<span class="text-muted"> · ' + child.count + ' 篇</span></a>' +
-                            (items || '<div class="text-muted small p-3">这一级暂时没有直接放文章</div>') +
+                            items + deeper + emptyHint +
                             '</div>';
                     }).join('');
+                };
+                if (Array.isArray(series.children) && series.children.length) {
+                    listContainer.innerHTML += renderChildTree(series.children, 1);
                 }
 
                 document.getElementById('series-count').textContent = series.count || series.articles.length;

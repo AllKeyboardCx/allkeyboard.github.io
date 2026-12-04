@@ -4,7 +4,7 @@
 泄露libc地址:
 
 main函数是由__libc_start_main函数调用的，所以main执行时,ebp下面那个就是__libc_start_main中的地址,而__libc_start_main函数是位于libc中的，利用printf把返回地址打出来就可以泄露libc基址了.
-![[Pasted image 20260803202614.png]]
+![Pasted image 20260803202614.png](<../content/binary/pwn新学习方案知识库/图片/Pasted image 20260803202614.png>)
 从AAAA处顺延下来，libc_start_main是在偏移为35的位置
 
 ---
