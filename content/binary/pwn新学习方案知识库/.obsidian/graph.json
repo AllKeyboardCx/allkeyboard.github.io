@@ -1,0 +1,51 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:攻击方法Methods  ",
+      "color": {
+        "a": 1,
+        "rgb": 2085317
+      }
+    },
+    {
+      "query": "path:攻击原语Primitives  ",
+      "color": {
+        "a": 1,
+        "rgb": 1722577
+      }
+    },
+    {
+      "query": "path:防护机制Mitigations  ",
+      "color": {
+        "a": 1,
+        "rgb": 14475050
+      }
+    },
+    {
+      "query": "path:题目  ",
+      "color": {
+        "a": 1,
+        "rgb": 12207429
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.9485059632354899,
+  "close": true
+}

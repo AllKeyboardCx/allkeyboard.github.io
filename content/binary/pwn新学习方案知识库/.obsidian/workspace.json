@@ -1,0 +1,237 @@
+{
+  "main": {
+    "id": "9215fb799882cb7f",
+    "type": "split",
+    "children": [
+      {
+        "id": "9ecb458ac8c84425",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1d68dd82747a8dd8",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "ab6d6c0333cad6a9",
+    "type": "split",
+    "children": [
+      {
+        "id": "f17e82232ec495e1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0fd2226a9edcb859",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "2af063fb83392129",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "unlink",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "e4e32c88d098bfa3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "a393011a5df68736",
+    "type": "split",
+    "children": [
+      {
+        "id": "8e504e683dfd94f8",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1693260c467256ed",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/02_Entorno/requirements.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "e731165a1eb52414",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "笔记记录格式.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "笔记记录格式 的出链列表"
+            }
+          },
+          {
+            "id": "a5e1185b554b9486",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "c7b9a51594dfbfd2",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "ac2b07d10048870d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "笔记记录格式.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "笔记记录格式 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "0fd2226a9edcb859",
+  "lastOpenFiles": [
+    "CTF库/XSWCTF2026_Writeup.pdf",
+    "CTF库/XSWCTF_Writeup.pdf",
+    "CTF库/xswctf初赛2026.md",
+    "A计算机与网安相关证书了解/网安证书.md",
+    "CTF库/img/Snipaste_2026-11-15_20-59-33.png",
+    "CTF库/img/Snipaste_2026-11-15_20-30-28.png",
+    "CTF库/img/Snipaste_2026-11-15_20-19-46.png",
+    "CTF库/img/Snipaste_2026-11-15_20-13-26.png",
+    "CTF库/img/Snipaste_2026-11-15_20-05-59.png",
+    "CTF库/img/Snipaste_2026-11-15_16-55-41.png",
+    "CTF库/img/Snipaste_2026-11-15_16-53-31.png",
+    "CTF库/img/Snipaste_2026-11-15_16-35-40.png",
+    "CTF库/img/Snipaste_2026-11-15_16-33-36.png",
+    "CTF库/img/Snipaste_2026-11-15_16-17-51.png",
+    "CTF库/img",
+    "A计算机与网安相关证书了解/计算机证书.md",
+    "A计算机与网安相关证书了解",
+    "新建文件夹",
+    "未命名",
+    "CTF库/2025xswctf/encoder.md",
+    "防护机制Mitigations/AAA计算机与网安专业证书",
+    "攻击方法Methods/数组越界/数组越界日常题目.md",
+    "攻击方法Methods/程序逻辑漏洞/程序逻辑漏洞日常题目.md",
+    "CTF库/2025xswctf",
+    "攻击方法Methods/数组越界",
+    "题目/pwnable.xyz/1 - 20/two targets.md",
+    "攻击方法Methods/程序逻辑漏洞",
+    "CTF库/question ctf 2026/pwn.md",
+    "题目/Buuctf/21-40/- ciscn_2019_s_3.md",
+    "攻击方法Methods/csu_init/csu_init日常题目.md",
+    "题目/总题目.md",
+    "题目/pwnable.xyz/1 - 20",
+    "攻击原语Primitives/栈溢出/栈溢出日常题目.md",
+    "CTF库/question ctf 2026/crypto.md",
+    "题目/Buuctf/1-20/-jarvisoj_level3_x64.md",
+    "题目/Buuctf/21-40/- NewStarCTF 公开赛赛道 ret2csu1.md",
+    "题目/Buuctf/41-60/hitb2018_gundam.md",
+    "题目/Buuctf/41-60/- 逐字节爆破flag question ctf 星辰.md",
+    "blind pwn/blind pwn学习 2.md",
+    "blind pwn/blind pwn学习1.md",
+    "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/03_Explotacion_CVE-2025-5548/README.md",
+    "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/04_Cheatsheets/README.md",
+    "笔记记录格式.md",
+    "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/02_Entorno/dynamic_debuggers.md",
+    "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/02_Entorno/disassemblers_decompilers.md",
+    "CVE研究/CVE/Explotando-FreeFloatFTP-CVE-2025-5548-main/02_Entorno/exploit_development.md",
+    "未命名.canvas"
+  ]
+}
