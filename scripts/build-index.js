@@ -4,7 +4,7 @@ const path = require('path');
 const CONTENT_DIR = path.join(__dirname, '../content');
 const REPO_DIR = path.join(__dirname, '..');
 const MAX_SERIES_DEPTH = 12;   // 安全上限（防意外成环），不是功能限制：目录套目录就是子专栏
-const MAX_PDF_DEPTH = 4;
+const MAX_PDF_DEPTH = 12;   // 与专栏一致的安全上限，PDF 放多深都能收到
 
 const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|bmp)$/i;
 const PDF_EXT = /\.pdf$/i;
@@ -505,17 +505,24 @@ function listSeries(parentDir, parentSlug, depth) {
 
 /* ---------- PDF 清单 ---------- */
 
+/* 取名规则：只在分类「之下」的目录里找手写的 series.json；
+ * 分类目录自己的 series.json 是脚本生成物，绝不能当元数据读（之前所有 PDF 都因此被标成 "binary"）。
+ * 都找不到就用文件所在目录名，直接躺在分类根目录时返回空串。 */
 function seriesTitleFor(dir, categoryDir) {
+    if (path.resolve(dir) === path.resolve(categoryDir)) return '';
     let current = dir;
     while (current && current.indexOf(categoryDir) === 0) {
+        if (path.resolve(current) === path.resolve(categoryDir)) break;
         const metaPath = path.join(current, 'series.json');
-        if (fs.existsSync(metaPath)) return readSeriesMeta(current).title;
-        if (current === categoryDir) break;
+        if (fs.existsSync(metaPath)) {
+            const meta = readSeriesMeta(current);
+            if (meta && meta.title) return meta.title;
+        }
         const parent = path.dirname(current);
         if (parent === current) break;
         current = parent;
     }
-    return path.basename(dir) === path.basename(categoryDir) ? '' : path.basename(dir);
+    return path.basename(dir) || '';
 }
 
 function collectPdfs() {

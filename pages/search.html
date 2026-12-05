@@ -66,6 +66,7 @@
                         </div>
                     </div>
                     <div class="scrollable-list-container">
+                        <h2 class="h6 mb-2 text-light" id="article-heading">文章与资料 <span class="text-muted small" id="article-heading-count"></span></h2>
                         <div class="list-group" id="search-results">
                             <div class="text-center py-4">
                                 <div class="spinner-border text-primary" role="status">
@@ -73,13 +74,17 @@
                                 </div>
                             </div>
                         </div>
+                        <h2 class="h6 mt-4 mb-2 text-light" id="series-heading" style="display:none">专栏 <span class="text-muted small" id="series-heading-count"></span></h2>
+                        <div class="list-group" id="series-results"></div>
                     </div>
                 </div>
                 <div class="col-lg-3">
                     <div class="card mb-4 bg-dark border-gray">
                         <div class="card-header text-light">搜索统计</div>
                         <div class="card-body">
-                            <p class="text-light">找到 <span class="text-primary" id="result-count">0</span> 篇文章</p>
+                            <p class="text-light mb-1">文章 <span class="text-primary" id="result-count">0</span> 篇</p>
+                            <p class="text-light mb-1">资料 <span class="text-primary" id="pdf-count">0</span> 份</p>
+                            <p class="text-light mb-0">专栏 <span class="text-primary" id="series-count">0</span> 个</p>
                         </div>
                     </div>
                     <div class="card mb-4 bg-dark border-gray">
@@ -97,116 +102,223 @@
     </div>
     <script src="../js/sidebar.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const query = urlParams.get('q') || '';
-            const category = urlParams.get('category') || '';
-            
-            document.getElementById('search-input').value = query;
-            
-            performSearch(query, category);
-            
-            document.getElementById('search-btn').addEventListener('click', function() {
-                const newQuery = document.getElementById('search-input').value.trim();
-                if (newQuery) {
-                    performSearch(newQuery, '');
-                }
+        const CATEGORY_LABELS = { security: '安全研究', binary: '二进制/Pwn', 'web-security': 'Web安全' };
+        const CATEGORIES = ['security', 'binary', 'web-security'];
+
+        const DATA = { posts: [], pdfs: [], series: [] };
+        let currentQuery = '';
+        let currentCategory = '';
+        let searchTimer = null;
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function fetchJson(url, fallback) {
+            const sep = url.indexOf('?') === -1 ? '?' : '&';
+            return fetch(url + sep + 't=' + Date.now())
+                .then(function (r) { return r.ok ? r.json() : fallback; })
+                .catch(function () { return fallback; });
+        }
+
+        /* 把专栏树压平成列表：每个节点记下自己的文件夹名、完整 slug、含子孙的篇数 */
+        function flattenSeries(nodes, category, depth, parents, out) {
+            (nodes || []).forEach(function (node) {
+                const chain = parents.concat([node.title]);
+                out.push({
+                    category: category,
+                    slug: node.slug,
+                    title: node.title,
+                    count: node.count || 0,
+                    depth: depth,
+                    pathText: chain.join(' › ')
+                });
+                flattenSeries(node.children, category, depth + 1, chain, out);
             });
-            
-            document.getElementById('search-input').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    const newQuery = document.getElementById('search-input').value.trim();
-                    if (newQuery) {
-                        performSearch(newQuery, '');
-                    }
-                }
+            return out;
+        }
+
+        function articleCard(post) {
+            return '<a href="article.html?category=' + encodeURIComponent(post.category) + '&file=' + encodeURIComponent(post.filename) + '" class="list-group-item list-group-item-action bg-dark text-light border-gray">' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<h5 class="mb-1">' + escapeHtml(post.title) + '</h5>' +
+                '<small class="badge bg-primary text-white">' + escapeHtml(CATEGORY_LABELS[post.category] || post.category) + '</small>' +
+                '</div>' +
+                '<p class="mb-1">' + escapeHtml(post.summary || '') + '</p>' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<small class="text-muted">' + (post.tags || []).map(function (t) { return '#' + escapeHtml(t); }).join(' ') + '</small>' +
+                '<small class="text-muted">' + escapeHtml(post.date) + '</small>' +
+                '</div></a>';
+        }
+
+        function pdfCard(item) {
+            const href = 'pdf.html?src=' + encodeURIComponent(item.path) + '&title=' + encodeURIComponent(item.title);
+            const meta = [item.seriesTitle || '板块根目录', item.date].filter(Boolean).join(' · ');
+            return '<a href="' + href + '" class="list-group-item list-group-item-action bg-dark text-light border-gray">' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<h5 class="mb-1">' + escapeHtml(item.title) + '</h5>' +
+                '<small class="badge bg-secondary text-white">PDF</small>' +
+                '</div>' +
+                '<p class="mb-1 text-muted small">' + escapeHtml(item.series || item.title) + '</p>' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<small class="text-muted">' + escapeHtml(CATEGORY_LABELS[item.category] || item.category) + '</small>' +
+                '<small class="text-muted">' + escapeHtml(meta) + '</small>' +
+                '</div></a>';
+        }
+
+        function seriesCard(node) {
+            const href = 'series.html?category=' + encodeURIComponent(node.category) + '&series=' + encodeURIComponent(node.slug);
+            return '<a href="' + href + '" class="list-group-item list-group-item-action bg-dark text-light border-gray">' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<h5 class="mb-1">' + escapeHtml(node.title) + '</h5>' +
+                '<small class="badge bg-primary text-white">' + escapeHtml(CATEGORY_LABELS[node.category] || node.category) + '</small>' +
+                '</div>' +
+                '<p class="mb-1 text-muted small">' + escapeHtml(node.pathText) + '</p>' +
+                '<div class="d-flex w-100 justify-content-between">' +
+                '<small class="text-muted">专栏</small>' +
+                '<small class="text-muted">' + node.count + ' 篇</small>' +
+                '</div></a>';
+        }
+
+        function render(query, category) {
+            const kw = (query || '').trim().toLowerCase();
+            const hit = function (text) { return String(text == null ? '' : text).toLowerCase().indexOf(kw) !== -1; };
+
+            const posts = DATA.posts.filter(function (post) {
+                if (category && post.category !== category) return false;
+                if (!kw) return true;
+                if (hit(post.title) || hit(post.summary)) return true;
+                return (post.tags || []).some(function (tag) { return hit(tag); });
             });
-        });
-        
+
+            const pdfs = DATA.pdfs.filter(function (item) {
+                if (category && item.category !== category) return false;
+                if (!kw) return true;
+                return hit(item.title) || hit(item.series) || hit(item.category);
+            });
+
+            const series = DATA.series.filter(function (node) {
+                if (category && node.category !== category) return false;
+                if (!kw) return node.depth === 0;
+                return hit(node.title);
+            }).sort(function (a, b) {
+                if (a.count !== b.count) return b.count - a.count;
+                return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+            });
+
+            const results = document.getElementById('search-results');
+            const seriesBox = document.getElementById('series-results');
+            const articleHeading = document.getElementById('article-heading');
+            const seriesHeading = document.getElementById('series-heading');
+
+            document.getElementById('result-count').textContent = posts.length;
+            document.getElementById('pdf-count').textContent = pdfs.length;
+            document.getElementById('series-count').textContent = series.length;
+
+            if (!posts.length && !pdfs.length) {
+                results.innerHTML = '<div class="text-center py-5 text-muted"><h3 class="h5">没有匹配的文章或资料</h3><p class="mb-0">换个关键词试试，或者去左侧分类里翻</p></div>';
+            } else {
+                results.innerHTML = posts.map(articleCard).join('') + pdfs.map(pdfCard).join('');
+            }
+            articleHeading.style.display = '';
+
+            if (!series.length) {
+                seriesHeading.style.display = 'none';
+                seriesBox.innerHTML = '';
+            } else {
+                seriesHeading.style.display = '';
+                seriesBox.innerHTML = series.map(seriesCard).join('');
+            }
+
+            document.getElementById('article-heading-count').textContent = '(' + posts.length + ' 篇 / ' + pdfs.length + ' 份 PDF)';
+            document.getElementById('series-heading-count').textContent = series.length ? '(' + series.length + ' 个)' : '';
+        }
+
         function performSearch(query, filterCategory) {
-            const resultsContainer = document.getElementById('search-results');
-            const resultCount = document.getElementById('result-count');
-            
-            
-            
-            resultsContainer.innerHTML = `
-                <div class="text-center py-4">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">搜索中...</span>
-                    </div>
-                </div>
-            `;
-            
-            Promise.all([
-                fetch('../content/security/index.json?t=' + Date.now()).then(r => r.json()),
-                fetch('../content/binary/index.json?t=' + Date.now()).then(r => r.json()),
-                fetch('../content/web-security/index.json?t=' + Date.now()).then(r => r.json())
-            ])
-            .then(([securityPosts, binaryPosts, webPosts]) => {
-                const allPosts = [
-                    ...securityPosts.map(p => ({ ...p, category: 'security' })),
-                    ...binaryPosts.map(p => ({ ...p, category: 'binary' })),
-                    ...webPosts.map(p => ({ ...p, category: 'web-security' }))
-                ];
-                
-                const filteredPosts = allPosts.filter(post => {
-                    if (filterCategory && post.category !== filterCategory) return false;
-                    if (!query) return true;
-                    const searchText = `${post.title} ${post.summary} ${post.tags.join(' ')}`.toLowerCase();
-                    return searchText.includes(query.toLowerCase());
+            currentQuery = query || '';
+            if (typeof filterCategory === 'string') currentCategory = filterCategory;
+            render(currentQuery, currentCategory);
+        }
+
+        function loadData() {
+            const indexTasks = CATEGORIES.map(function (cat) {
+                return fetchJson('../content/' + cat + '/index.json', []).then(function (list) {
+                    return (Array.isArray(list) ? list : []).map(function (post) {
+                        post.category = cat;
+                        return post;
+                    });
                 });
-                
-                resultCount.textContent = filteredPosts.length;
-                
-                if (filteredPosts.length === 0) {
-                    resultsContainer.innerHTML = `
-                        <div class="text-center py-8 text-muted">
-                            <h3>未找到相关文章</h3>
-                            <p>尝试使用其他关键词搜索</p>
-                        </div>
-                    `;
-                } else {
-                    const categoryNames = {
-                        'security': '安全研究',
-                        'binary': '二进制/Pwn',
-                        'web-security': 'Web安全'
-                    };
-                    
-                    resultsContainer.innerHTML = filteredPosts.map(post => `
-                        <a href="article.html?category=${encodeURIComponent(post.category)}&file=${encodeURIComponent(post.filename)}" class="list-group-item list-group-item-action bg-dark text-light border-gray">
-                            <div class="d-flex w-100 justify-content-between">
-                                <h5 class="mb-1">${post.title}</h5>
-                                <small class="badge bg-primary text-white">${categoryNames[post.category]}</small>
-                            </div>
-                            <p class="mb-1">${post.summary}</p>
-                            <div class="d-flex w-100 justify-content-between">
-                                <small class="text-muted">#${post.tags.join(' #')}</small>
-                                <small class="text-muted">${post.date}</small>
-                            </div>
-                        </a>
-                    `).join('');
-                }
-                
-                const allTags = allPosts.reduce((tags, post) => [...tags, ...post.tags], []);
-                const tagCounts = {};
-                allTags.forEach(tag => {
-                    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+            });
+            const seriesTasks = CATEGORIES.map(function (cat) {
+                return fetchJson('../content/' + cat + '/series.json', []).then(function (roots) {
+                    return flattenSeries(Array.isArray(roots) ? roots : [], cat, 0, [], []);
                 });
-                const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
-                const hotTags = document.getElementById('hot-tags');
-                hotTags.innerHTML = sortedTags.map(([tag, count]) => 
-                    `<a href="search.html?q=${encodeURIComponent(tag)}" class="badge bg-secondary me-1 mb-1 text-decoration-none">${tag} (${count})</a>`
-                ).join('');
-            })
-            .catch(error => {
-                console.error('搜索失败:', error);
-                resultsContainer.innerHTML = `
-                    <div class="text-center py-4 text-muted">
-                        搜索失败，请稍后重试
-                    </div>
-                `;
+            });
+            return Promise.all([
+                Promise.all(indexTasks),
+                Promise.all(seriesTasks),
+                fetchJson('../content/pdf-index.json', [])
+            ]).then(function (res) {
+                DATA.posts = res[0].reduce(function (acc, list) { return acc.concat(list); }, []);
+                DATA.series = res[1].reduce(function (acc, list) { return acc.concat(list); }, []);
+                DATA.pdfs = Array.isArray(res[2]) ? res[2] : [];
             });
         }
+
+        function renderHotTags() {
+            const tagCounts = {};
+            DATA.posts.forEach(function (post) {
+                (post.tags || []).forEach(function (tag) {
+                    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+                });
+            });
+            const sorted = Object.keys(tagCounts).map(function (tag) {
+                return [tag, tagCounts[tag]];
+            }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
+            document.getElementById('hot-tags').innerHTML = sorted.length
+                ? sorted.map(function (pair) {
+                    return '<a href="search.html?q=' + encodeURIComponent(pair[0]) + '" class="badge bg-secondary me-1 mb-1 text-decoration-none">' + escapeHtml(pair[0]) + ' (' + pair[1] + ')</a>';
+                }).join('')
+                : '<span class="text-muted">还没有标签</span>';
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            currentQuery = params.get('q') || '';
+            currentCategory = params.get('category') || '';
+            document.getElementById('search-input').value = currentQuery;
+
+            const results = document.getElementById('search-results');
+            results.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">加载中...</span></div></div>';
+
+            loadData()
+                .then(function () {
+                    renderHotTags();
+                    render(currentQuery, currentCategory);
+                })
+                .catch(function (error) {
+                    console.error('搜索数据加载失败:', error);
+                    results.innerHTML = '<div class="text-center py-4 text-muted">搜索数据加载失败，请刷新重试</div>';
+                });
+
+            function submit() {
+                const value = document.getElementById('search-input').value.trim();
+                currentCategory = '';
+                currentQuery = value;
+                render(currentQuery, currentCategory);
+            }
+
+            document.getElementById('search-btn').addEventListener('click', submit);
+            document.getElementById('search-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') submit();
+            });
+            document.getElementById('search-input').addEventListener('input', function () {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(submit, 200);
+            });
+        });
     </script>
     <script src="../js/stars.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>

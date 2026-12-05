@@ -89,7 +89,7 @@
         function render(list, keyword) {
             const kw = (keyword || '').trim().toLowerCase();
             const filtered = kw ? list.filter(function (item) {
-                return (item.title + ' ' + (item.seriesTitle || '') + ' ' + item.category + ' ' + (item.series || '')).toLowerCase().indexOf(kw) !== -1;
+                return (item.title + ' ' + (item.seriesTitle || '') + ' ' + item.category + ' ' + (item.series || '') + ' ' + (item.path || '')).toLowerCase().indexOf(kw) !== -1;
             }) : list;
 
             document.getElementById('resource-count').textContent = filtered.length;
@@ -115,7 +115,7 @@
                 Object.keys(byCategory[cat]).sort().forEach(function (seriesKey) {
                     const group = byCategory[cat][seriesKey];
                     const label = seriesKey ? (group[0].seriesTitle || seriesKey) : '（板块根目录）';
-                    html += '<div class="resource-group"><div class="resource-group-head">' + esc(label) + '<span class="text-muted"> · ' + group.length + ' 份</span></div>' +
+                    html += '<div class="resource-group"><div class="resource-group-head" title="' + esc(seriesKey || '（分类根目录）') + '">' + esc(label) + '<span class="text-muted"> · ' + group.length + ' 份</span></div>' +
                         '<div class="pdf-grid">' + group.map(card).join('') + '</div></div>';
                 });
             });

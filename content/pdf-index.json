@@ -6,8 +6,8 @@
     "file": "XSWCTF 2026 初赛 · 官方 Writeup.pdf",
     "category": "binary",
     "series": "XSWCTF系列比赛 2026/初赛",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "初赛",
+    "date": "2026-12-03",
     "size": 21158649
   },
   {
@@ -17,8 +17,8 @@
     "file": "XSWCTF2026_Writeup.pdf",
     "category": "binary",
     "series": "XSWCTF系列比赛 2026/初赛",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "初赛",
+    "date": "2026-12-03",
     "size": 15443036
   },
   {
@@ -28,8 +28,8 @@
     "file": "php2shell事件复盘.pdf",
     "category": "binary",
     "series": "pwn新学习方案知识库/其他/自己的一些文档",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "自己的一些文档",
+    "date": "2026-10-24",
     "size": 984445
   },
   {
@@ -39,8 +39,8 @@
     "file": "cryptowp.pdf",
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "qctf2026wp",
+    "date": "2026-12-03",
     "size": 1539601
   },
   {
@@ -50,8 +50,8 @@
     "file": "miscwp.pdf",
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "qctf2026wp",
+    "date": "2026-12-03",
     "size": 19885902
   },
   {
@@ -61,8 +61,8 @@
     "file": "pwnwp.pdf",
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "qctf2026wp",
+    "date": "2026-12-03",
     "size": 13368985
   },
   {
@@ -72,8 +72,8 @@
     "file": "reversewp.pdf",
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "qctf2026wp",
+    "date": "2026-12-03",
     "size": 4237996
   },
   {
@@ -83,8 +83,8 @@
     "file": "webwp.pdf",
     "category": "binary",
     "series": "question ctf 2026/qctf2026wp",
-    "seriesTitle": "binary",
-    "date": "2026-12-04",
+    "seriesTitle": "qctf2026wp",
+    "date": "2026-12-03",
     "size": 7274255
   }
 ]
